@@ -1,1161 +1,2220 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI WEARABLE STUDIO</title>
-  <style>
-    :root {
-      --bg: #0c0f14;
-      --panel: #151922;
-      --panel-2: #1c222e;
-      --line: #2b3446;
-      --text: #f5f7fa;
-      --muted: #9aa5b8;
-      --accent: #f5b400;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
-      padding: 16px;
-    }
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
-      display: grid;
-      gap: 14px;
-    }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-    .topbar h1 { font-size: 1.15rem; letter-spacing: 0.04em; }
-    .topbar p { color: var(--muted); font-size: 0.85rem; }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 16px;
-    }
-    .sec-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: #e5e9f0;
-    }
-    .sub-label {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    .btn {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(245, 180, 0, 0.14);
-    }
-    .btn.primary {
-      background: var(--accent);
-      color: #111;
-      border: none;
-      width: 100%;
-      padding: 12px;
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-    .btn.light {
-      background: #fff;
-      color: #111;
-      border: none;
-      width: 100%;
-      padding: 11px;
-      font-weight: 700;
-    }
-    .btn.sm {
-      padding: 6px 11px;
-      font-size: 0.78rem;
-      border-radius: 8px;
-    }
-    textarea {
-      width: 100%;
-      min-height: 76px;
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      color: var(--text);
-      padding: 10px;
-      font-size: 0.88rem;
-      margin-bottom: 10px;
-      resize: vertical;
-    }
-    .render-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    .viewer-box {
-      position: relative;
-      height: 360px;
-      border-radius: 12px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f1f5f9 75%, #e2e8f0 100%);
-      border: 1px solid #334155;
-      margin-bottom: 14px;
-    }
-    #canvas3d { width: 100%; height: 100%; display: block; }
-    .badge {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(17, 24, 39, 0.88);
-      color: #f8fafc;
-      border: 1px solid rgba(255,255,255,0.14);
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-    .hud-bottom {
-      position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 10px;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.75rem;
-      color: #475569;
-      font-weight: 600;
-      pointer-events: none;
-    }
-    #styleLabel {
-      text-align: right;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 65%;
-    }
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .cat-btn, .opt-btn {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      color: var(--text);
-      padding: 9px 10px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-    .cat-btn.active, .opt-btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(245, 180, 0, 0.13);
-    }
-    .opt-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .slider-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-    .slider-val { color: var(--accent); font-weight: 700; font-size: 0.95rem; }
-    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-    .bom-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .bom-head h2 { font-size: 0.95rem; }
-    .bom-ok { color: #38bdf8; font-size: 0.8rem; font-weight: 600; }
-    .bom-list { list-style: none; display: grid; gap: 5px; font-size: 0.86rem; color: #d6dde8; }
-    .bom-list li::before { content: "• "; color: var(--accent); }
-    .order-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-    .qty-box { display: flex; align-items: center; gap: 10px; }
-    .qty-btn {
-      width: 32px; height: 32px; border-radius: 8px;
-      border: 1px solid var(--line); background: var(--panel-2);
-      color: var(--text); font-size: 1rem; font-weight: 700; cursor: pointer;
-    }
-    .price { font-size: 1.35rem; font-weight: 800; color: var(--accent); text-align: right; }
-    .status-box {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #bbf7d0;
-      font-size: 0.84rem;
-    }
-    .json-wrap {
-      margin-top: 10px;
-      background: #0b0e14;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-    .json-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    pre {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.76rem;
-      color: #e2e8f0;
-      overflow-x: auto;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
-    .hidden { display: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI WEARABLE STUDIO</title>
+
+<style>
+:root {
+  --bg: #f8f7f3;
+  --white: #ffffff;
+  --dark: #242722;
+  --green: #243d34;
+  --gold: #b49a65;
+  --muted: #7c7e75;
+  --line: #deded5;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--dark);
+  font-family: Arial, "Noto Sans KR", sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img, svg {
+  width: 100%;
+  display: block;
+}
+
+.container {
+  width: 92%;
+  max-width: 1440px;
+  margin: auto;
+}
+
+.announcement {
+  padding: 10px 15px;
+  background: var(--green);
+  color: white;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  min-height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  line-height: 1.3;
+}
+
+.logo-mark {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--dark);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: italic 29px Georgia, serif;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 12px;
+}
+
+nav a {
+  white-space: nowrap;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font-size: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 22px;
+  min-height: 44px;
+  background: var(--dark);
+  color: white;
+  border: 1px solid var(--dark);
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .25s;
+}
+
+.btn:hover {
+  background: var(--green);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--dark);
+}
+
+.btn-outline:hover {
+  background: #deded5;
+}
+
+.btn-white {
+  background: #ffffff;
+  color: var(--green);
+  border-color: white;
+}
+
+.btn-white:hover {
+  background: #e4e4da;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.hero {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #ebe8df;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.hero-copy {
+  padding: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(48px, 6vw, 90px);
+  line-height: .99;
+  letter-spacing: -4px;
+}
+
+.hero h1 em {
+  color: #526557;
+  font-weight: 400;
+}
+
+.hero p {
+  color: #65685f;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 26px 0;
+  max-width: 420px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-visual {
+  position: relative;
+  background: radial-gradient(
+    ellipse at center,
+    #f2eee5,
+    #c8c0ae
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+  overflow: hidden;
+}
+
+.hero-visual svg {
+  width: 85%;
+  height: 90%;
+  max-height: 540px;
+  filter: drop-shadow(15px 20px 20px #00000025);
+}
+
+.hero-number {
+  position: absolute;
+  right: 25px;
+  top: 25px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  border: 1px solid #77796c;
+  padding: 9px 13px;
+}
+
+.hero-caption {
+  position: absolute;
+  bottom: 22px;
+  left: 25px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line);
+  padding: 24px 0;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-size: 12px;
+}
+
+.feature + .feature {
+  border-left: 1px solid var(--line);
+}
+
+.feature span {
+  color: var(--gold);
+  font-family: Georgia, serif;
+  font-size: 25px;
+}
+
+.feature small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+section.content {
+  padding-top: 75px;
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.section-header h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 400;
+  letter-spacing: -1.8px;
+  line-height: 1.2;
+}
+
+.section-header p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 9px;
+}
+
+.text-link {
+  font-size: 12px;
+  border-bottom: 1px solid var(--dark);
+  padding-bottom: 4px;
+  white-space: nowrap;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+}
+
+.category {
+  min-width: 0;
+}
+
+.category-image {
+  aspect-ratio: 1 / 1;
+  background: #e8e5dd;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-image svg {
+  height: 88%;
+  width: 88%;
+  transition: transform .4s;
+}
+
+.category:hover svg {
+  transform: scale(1.08);
+}
+
+.category-info {
+  padding: 13px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.category-info small {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+.category-info h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.collection {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 18px;
+}
+
+.product {
+  min-width: 0;
+}
+
+.product-image {
+  aspect-ratio: 1.3;
+  position: relative;
+  background: radial-gradient(
+    ellipse at center,
+    #f1eee7,
+    #dcd7cd
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-image svg {
+  width: 80%;
+  height: 85%;
+  filter: drop-shadow(7px 12px 9px #00000016);
+  transition: transform .4s;
+}
+
+.product:hover .product-image svg {
+  transform: scale(1.07);
+}
+
+.product-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 9px;
+  font-size: 10px;
+  background: #ffffffdd;
+}
+
+.product-heart {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 22px;
+}
+
+.product-info {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.designer {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+.product-info h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: 19px;
+  margin: 5px 0;
+}
+
+.product-info p {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.product-info small {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 10px;
+}
+
+.creator-banner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--green);
+  color: white;
+  margin-top: 75px;
+}
+
+.creator-copy {
+  padding: 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.creator-copy .eyebrow {
+  color: #b4c1b1;
+}
+
+.creator-copy h2 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(40px, 5vw, 70px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+.creator-copy p {
+  color: #c8d1c5;
+  margin: 24px 0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.creator-visual {
+  background: #cbd1c4;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.studio-preview {
+  background: #f8f7f3;
+  color: var(--dark);
+  width: 100%;
+  box-shadow: 0 15px 40px #00000025;
+}
+
+.studio-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.studio-header span {
+  color: var(--muted);
+}
+
+.studio-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 9px;
+  border-bottom: 1px solid var(--line);
+}
+
+.studio-tab {
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  font-size: 10px;
+}
+
+.studio-tab.active {
+  background: var(--green);
+  color: white;
+}
+
+.studio-body {
+  display: grid;
+  grid-template-columns: 1fr 130px;
+}
+
+.studio-canvas {
+  background: radial-gradient(
+    circle, #ffffff, #dce0da
+  );
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.studio-canvas svg {
+  height: 245px;
+  max-width: 100%;
+}
+
+.studio-tools {
+  border-left: 1px solid var(--line);
+  padding: 12px;
+}
+
+.studio-tools h4 {
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.studio-tools label {
+  display: block;
+  font-size: 10px;
+  color: var(--muted);
+  margin: 12px 0 6px;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.option {
+  border: 1px solid var(--line);
+  padding: 5px 7px;
+  font-size: 9px;
+}
+
+.swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #00000018;
+}
+
+.fake-slider {
+  height: 4px;
+  margin-top: 12px;
+  background: linear-gradient(
+    90deg,
+    var(--green) 65%,
+    #dddddd 65%
+  );
+}
+
+.studio-submit {
+  background: var(--green);
+  color: white;
+  padding: 10px 4px;
+  text-align: center;
+  font-size: 10px;
+  margin-top: 17px;
+}
+
+.studio-footer {
+  color: var(--muted);
+  font-size: 10px;
+  padding: 10px 13px;
+  border-top: 1px solid var(--line);
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.step {
+  padding: 25px;
+}
+
+.step + .step {
+  border-left: 1px solid var(--line);
+}
+
+.step-number {
+  font: 32px Georgia, serif;
+  color: var(--gold);
+}
+
+.step h3 {
+  font-size: 15px;
+  margin: 10px 0;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pricing {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.plan {
+  padding: 25px;
+  background: white;
+  border: 1px solid var(--line);
+}
+
+.plan.highlight {
+  background: #e9ede5;
+  border-color: #9baa99;
+}
+
+.plan-name {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.plan h3 {
+  font: 30px Georgia, serif;
+  margin: 12px 0;
+}
+
+.plan-price {
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.plan-price small {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.plan-slots {
+  padding: 15px 0;
+  margin: 15px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.plan ul {
+  list-style: none;
+  color: #686c62;
+  font-size: 12px;
+  line-height: 2.1;
+}
+
+.plan li:before {
+  content: "✓";
+  margin-right: 8px;
+  color: var(--green);
+}
+
+.plan .btn {
+  margin-top: 22px;
+  width: 100%;
+}
+
+.policy {
+  margin-top: 35px;
+  background: #ece9df;
+  padding: 30px;
+  text-align: center;
+}
+
+.policy h3 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.policy p {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.notice {
+  margin-top: 16px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+footer {
+  background: var(--dark);
+  color: white;
+  margin-top: 75px;
+  padding: 50px 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 30px;
+}
+
+.footer-brand {
+  font: 34px Georgia, serif;
+  line-height: 1.1;
+}
+
+footer p {
+  margin-top: 16px;
+  font-size: 12px;
+  color: #b8c0b5;
+}
+
+footer h4 {
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+footer a {
+  display: block;
+  color: #b8c0b5;
+  font-size: 12px;
+  margin: 8px 0;
+}
+
+.footer-bottom {
+  border-top: 1px solid #4d534a;
+  margin-top: 35px;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 10px;
+  color: #b8c0b5;
+}
+
+.svg-library {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+@media(max-width: 1050px) {
+  .nav {
+    flex-wrap: wrap;
+    padding: 15px 0;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .hero-copy {
+    padding: 35px;
+  }
+
+  .hero {
+    min-height: 470px;
+  }
+
+  .pricing {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 700px) {
+  .container {
+    width: calc(100% - 30px);
+  }
+
+  .announcement {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .logo {
+    font-size: 11px;
+  }
+
+  .logo-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nav {
+    gap: 12px;
+  }
+
+  .nav-actions {
+    margin-left: auto;
+  }
+
+  .nav-actions .btn {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+
+  nav {
+    gap: 18px;
+    padding: 5px 0;
+    scrollbar-width: none;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    margin-top: 15px;
+  }
+
+  .hero-copy {
+    padding: 35px 25px;
+  }
+
+  .hero h1 {
+    font-size: 54px;
+    letter-spacing: -2px;
+  }
+
+  .hero-visual {
+    min-height: 320px;
+  }
+
+  .hero-visual svg {
+    height: 290px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .hero-actions .btn {
+    font-size: 10px;
+    padding: 11px 13px;
+  }
+
+  .features {
+    padding: 15px 0;
+  }
+
+  .feature {
+    flex-direction: column;
+    text-align: center;
+    gap: 3px;
+    font-size: 10px;
+  }
+
+  .feature small {
+    font-size: 9px;
+  }
+
+  section.content {
+    padding-top: 48px;
+  }
+
+  .section-header h2 {
+    font-size: 36px;
+  }
+
+  .section-header p {
+    font-size: 12px;
+  }
+
+  .text-link {
+    font-size: 10px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px 10px;
+  }
+
+  .collection {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 10px;
+  }
+
+  .product-image {
+    aspect-ratio: 1;
+  }
+
+  .product-info h3 {
+    font-size: 15px;
+  }
+
+  .designer {
+    font-size: 8px;
+  }
+
+  .product-info p {
+    font-size: 12px;
+  }
+
+  .creator-banner {
+    grid-template-columns: 1fr;
+    margin-top: 50px;
+  }
+
+  .creator-copy {
+    padding: 35px 25px;
+  }
+
+  .creator-visual {
+    padding: 15px;
+  }
+
+  .studio-body {
+    grid-template-columns: 1fr 110px;
+  }
+
+  .studio-canvas {
+    min-height: 220px;
+  }
+
+  .studio-canvas svg {
+    height: 200px;
+  }
+
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .step {
+    padding: 18px 12px;
+  }
+
+  .step:nth-child(3) {
+    border-left: 0;
+  }
+
+  .step:nth-child(n+3) {
+    border-top: 1px solid var(--line);
+  }
+
+  .pricing {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  footer {
+    margin-top: 50px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+</style>
 </head>
+
 <body>
-  <div class="wrap">
-    <div class="topbar">
-      <div>
-        <h1>AI WEARABLE STUDIO</h1>
-        <p>프롬프트 디자인 · 3D 렌더링 툴 · 내부 부품(BOM) 자동 구성</p>
-      </div>
+
+<!-- ===================================
+     제품 이미지 SVG 라이브러리
+==================================== -->
+
+<svg class="svg-library"
+     xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+
+<defs>
+
+  <linearGradient id="steel"
+    x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#62676c"/>
+    <stop offset="25%" stop-color="#e6e8e8"/>
+    <stop offset="48%" stop-color="#929ba0"/>
+    <stop offset="70%" stop-color="#fafafa"/>
+    <stop offset="100%" stop-color="#737b80"/>
+  </linearGradient>
+
+  <linearGradient id="gold"
+    x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#82612d"/>
+    <stop offset="25%" stop-color="#e9d5a1"/>
+    <stop offset="48%" stop-color="#b59550"/>
+    <stop offset="72%" stop-color="#f6e6b6"/>
+    <stop offset="100%" stop-color="#9b783c"/>
+  </linearGradient>
+
+  <linearGradient id="rose"
+    x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#8d5b4c"/>
+    <stop offset="35%" stop-color="#e9b7a2"/>
+    <stop offset="70%" stop-color="#f3d8c7"/>
+    <stop offset="100%" stop-color="#ae7764"/>
+  </linearGradient>
+
+  <radialGradient id="greenDial">
+    <stop offset="0%" stop-color="#487362"/>
+    <stop offset="55%" stop-color="#284c3e"/>
+    <stop offset="100%" stop-color="#11271f"/>
+  </radialGradient>
+
+  <radialGradient id="blackLens">
+    <stop offset="0%" stop-color="#6a6e70"/>
+    <stop offset="60%" stop-color="#34393c"/>
+    <stop offset="100%" stop-color="#101314"/>
+  </radialGradient>
+
+  <radialGradient id="gem">
+    <stop offset="0%" stop-color="#76b49a"/>
+    <stop offset="50%" stop-color="#28664f"/>
+    <stop offset="100%" stop-color="#133b2b"/>
+  </radialGradient>
+
+  <linearGradient id="leather"
+    x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#302923"/>
+    <stop offset="50%" stop-color="#54463b"/>
+    <stop offset="100%" stop-color="#25221e"/>
+  </linearGradient>
+
+</defs>
+
+<!-- 시계 -->
+
+<symbol id="art-watch" viewBox="0 0 400 400">
+
+  <rect x="154" y="5" width="92" height="390"
+    rx="17" fill="url(#leather)"/>
+
+  <path d="M164 18V380 M236 18V380"
+    stroke="#a79884" stroke-width="1.6"
+    stroke-dasharray="4 5"/>
+
+  <rect x="137" y="86" width="24" height="45"
+    rx="6" fill="url(#steel)"/>
+
+  <rect x="239" y="86" width="24" height="45"
+    rx="6" fill="url(#steel)"/>
+
+  <rect x="137" y="269" width="24" height="45"
+    rx="6" fill="url(#steel)"/>
+
+  <rect x="239" y="269" width="24" height="45"
+    rx="6" fill="url(#steel)"/>
+
+  <rect x="295" y="183" width="24" height="34"
+    rx="7" fill="url(#steel)"/>
+
+  <circle cx="200" cy="200" r="108"
+    fill="url(#steel)" stroke="#858a8c"/>
+
+  <circle cx="200" cy="200" r="96"
+    fill="#202c28" stroke="#dedbd1"
+    stroke-width="2"/>
+
+  <circle cx="200" cy="200" r="88"
+    fill="url(#greenDial)"/>
+
+  <g stroke="#e5dfcb" stroke-width="4">
+    <path d="M200 120V132"/>
+    <path d="M200 268V280"/>
+    <path d="M120 200H132"/>
+    <path d="M268 200H280"/>
+    <path d="M240 131L234 141"/>
+    <path d="M269 160L259 166"/>
+    <path d="M269 240L259 234"/>
+    <path d="M240 269L234 259"/>
+    <path d="M160 269L166 259"/>
+    <path d="M131 240L141 234"/>
+    <path d="M131 160L141 166"/>
+    <path d="M160 131L166 141"/>
+  </g>
+
+  <text x="200" y="158" fill="#f0e9d8"
+    font-size="11" letter-spacing="3"
+    text-anchor="middle">STUDIO</text>
+
+  <text x="200" y="241" fill="#d5cfbf"
+    font-size="8" letter-spacing="2"
+    text-anchor="middle">AUTOMATIC</text>
+
+  <path d="M200 200L160 168"
+    stroke="#e9e5da" stroke-width="9"
+    stroke-linecap="round"/>
+
+  <path d="M200 200L247 154"
+    stroke="#e9e5da" stroke-width="5"
+    stroke-linecap="round"/>
+
+  <path d="M200 200L220 272"
+    stroke="#d6b575" stroke-width="1.5"/>
+
+  <circle cx="200" cy="200" r="5"
+    fill="#e9d5a1"/>
+
+  <path d="M142 143 Q200 110 260 145"
+    stroke="#ffffff" stroke-opacity=".12"
+    stroke-width="9" fill="none"/>
+
+</symbol>
+
+<!-- 선글라스 -->
+
+<symbol id="art-glasses" viewBox="0 0 400 400">
+
+  <path d="M50 170L22 78L70 63"
+    stroke="#252421" stroke-width="17"
+    stroke-linecap="round" fill="none"/>
+
+  <path d="M350 170L378 78L330 63"
+    stroke="#252421" stroke-width="17"
+    stroke-linecap="round" fill="none"/>
+
+  <path d="M178 170Q200 151 222 170"
+    stroke="#252421" stroke-width="13"
+    fill="none"/>
+
+  <path d="
+    M40 143
+    Q92 129 165 147
+    Q184 154 181 177
+    L168 236
+    Q160 253 108 253
+    Q62 253 51 230
+    L34 166
+    Q29 149 40 143Z"
+    fill="url(#blackLens)"
+    stroke="#262420" stroke-width="13"/>
+
+  <path d="
+    M235 147
+    Q308 129 360 143
+    Q371 149 366 166
+    L349 230
+    Q338 253 292 253
+    Q240 253 232 236
+    L219 177
+    Q216 154 235 147Z"
+    fill="url(#blackLens)"
+    stroke="#262420" stroke-width="13"/>
+
+  <path d="M60 159L140 159L80 223"
+    fill="#ffffff" opacity=".08"/>
+
+  <path d="M240 159L320 159L260 223"
+    fill="#ffffff" opacity=".08"/>
+
+  <circle cx="48" cy="153" r="3"
+    fill="#d2c29c"/>
+
+  <circle cx="352" cy="153" r="3"
+    fill="#d2c29c"/>
+
+</symbol>
+
+<!-- 팔찌 -->
+
+<symbol id="art-bracelet" viewBox="0 0 400 400">
+
+  <ellipse cx="200" cy="210"
+    rx="135" ry="102"
+    fill="none" stroke="#6d5837"
+    stroke-width="38"/>
+
+  <ellipse cx="200" cy="195"
+    rx="135" ry="102"
+    fill="none" stroke="url(#gold)"
+    stroke-width="38"/>
+
+  <ellipse cx="200" cy="195"
+    rx="135" ry="102"
+    fill="none" stroke="#f8e8bd"
+    stroke-width="2"/>
+
+  <path d="M65 195Q200 330 335 195"
+    fill="none" stroke="url(#gold)"
+    stroke-width="45"/>
+
+  <path d="M75 210Q200 316 325 210"
+    fill="none" stroke="#82662e"
+    stroke-width="2"/>
+
+  <rect x="174" y="277" width="52" height="30"
+    rx="9" fill="url(#gold)"
+    stroke="#8b733d"/>
+
+</symbol>
+
+<!-- 목걸이 -->
+
+<symbol id="art-necklace" viewBox="0 0 400 400">
+
+  <path d="M85 8Q80 165 165 224
+           Q200 244 235 224
+           Q320 165 315 8"
+    fill="none"
+    stroke="#8d7748"
+    stroke-width="7"/>
+
+  <path d="M85 8Q80 165 165 224
+           Q200 244 235 224
+           Q320 165 315 8"
+    fill="none"
+    stroke="url(#gold)"
+    stroke-width="5"
+    stroke-dasharray="5 3"/>
+
+  <ellipse cx="200" cy="237"
+    rx="12" ry="19"
+    fill="none"
+    stroke="url(#gold)"
+    stroke-width="8"/>
+
+  <circle cx="200" cy="302" r="56"
+    fill="url(#gold)"
+    stroke="#876b36"/>
+
+  <circle cx="200" cy="302" r="43"
+    fill="#1d4036"
+    stroke="#e5d1a0"
+    stroke-width="3"/>
+
+  <path d="M200 268L225 302L200 336L175 302Z"
+    fill="url(#gem)"
+    stroke="#b6cdb2"
+    stroke-width="2"/>
+
+</symbol>
+
+<!-- 반지 -->
+
+<symbol id="art-ring" viewBox="0 0 400 400">
+
+  <ellipse cx="200" cy="238"
+    rx="96" ry="112"
+    fill="none"
+    stroke="#8d713f"
+    stroke-width="36"/>
+
+  <ellipse cx="200" cy="228"
+    rx="96" ry="112"
+    fill="none"
+    stroke="url(#gold)"
+    stroke-width="36"/>
+
+  <path d="M107 220L130 150L270 150L293 220"
+    fill="url(#gold)"/>
+
+  <rect x="125" y="62" width="150" height="130"
+    rx="28" fill="url(#gold)"
+    stroke="#9e8044"
+    stroke-width="2"/>
+
+  <rect x="141" y="76" width="118" height="101"
+    rx="21" fill="#173d2d"
+    stroke="#ead5a3"
+    stroke-width="3"/>
+
+  <path d="M160 89H240L248 105
+           V148L231 164H169
+           L152 148V105Z"
+    fill="url(#gem)"/>
+
+  <path d="M160 89L200 112L240 89
+           M200 112V145
+           M152 148L200 145L248 148
+           M169 164L200 145L231 164"
+    fill="none"
+    stroke="#a1c8b0"
+    stroke-opacity=".5"/>
+
+</symbol>
+
+<!-- 로즈골드 시계 -->
+
+<symbol id="art-rose-watch" viewBox="0 0 400 400">
+
+  <rect x="157" y="8" width="86" height="384"
+    rx="16" fill="#34332f"/>
+
+  <path d="M165 20V380M235 20V380"
+    stroke="#9f9180" stroke-width="1.3"
+    stroke-dasharray="4 4"/>
+
+  <rect x="293" y="183" width="23" height="34"
+    rx="5" fill="url(#rose)"/>
+
+  <rect x="139" y="85" width="23" height="45"
+    rx="5" fill="url(#rose)"/>
+
+  <rect x="238" y="85" width="23" height="45"
+    rx="5" fill="url(#rose)"/>
+
+  <rect x="139" y="270" width="23" height="45"
+    rx="5" fill="url(#rose)"/>
+
+  <rect x="238" y="270" width="23" height="45"
+    rx="5" fill="url(#rose)"/>
+
+  <circle cx="200" cy="200" r="107"
+    fill="url(#rose)"/>
+
+  <circle cx="200" cy="200" r="92"
+    fill="#f4eee0"
+    stroke="#b5907c"
+    stroke-width="2"/>
+
+  <g fill="#a77a61" font-size="12"
+    text-anchor="middle">
+    <text x="200" y="132">XII</text>
+    <text x="270" y="204">III</text>
+    <text x="200" y="277">VI</text>
+    <text x="131" y="204">IX</text>
+  </g>
+
+  <g stroke="#b29884" stroke-width="2">
+    <path d="M160 130L166 141"/>
+    <path d="M130 160L141 166"/>
+    <path d="M130 240L141 234"/>
+    <path d="M160 270L166 259"/>
+    <path d="M240 270L234 259"/>
+    <path d="M270 240L259 234"/>
+    <path d="M270 160L259 166"/>
+    <path d="M240 130L234 141"/>
+  </g>
+
+  <text x="200" y="162" font-size="10"
+    fill="#87705e" text-anchor="middle"
+    letter-spacing="2">STUDIO</text>
+
+  <path d="M200 200L164 171"
+    stroke="#ab806b"
+    stroke-width="7"
+    stroke-linecap="round"/>
+
+  <path d="M200 200L247 158"
+    stroke="#ab806b"
+    stroke-width="4"
+    stroke-linecap="round"/>
+
+  <path d="M200 200L222 268"
+    stroke="#956f58"
+    stroke-width="1.4"/>
+
+  <circle cx="200" cy="200" r="4"
+    fill="#b28b73"/>
+
+</symbol>
+
+</svg>
+
+<!-- ===================================
+     상단 메뉴
+==================================== -->
+
+<div class="announcement">
+  DESIGN WITHOUT BOUNDARIES
+  &nbsp; · &nbsp;
+  창작자 3개 작품 무료 판매 등록
+</div>
+
+<header>
+  <div class="container nav">
+
+    <a href="#home" class="logo">
+      <span class="logo-mark">A</span>
+      <span>AI WEARABLE<br>STUDIO</span>
+    </a>
+
+    <nav>
+      <a href="#categories">카테고리</a>
+      <a href="#collection">디자이너 컬렉션</a>
+      <a href="#studio">디자인 스튜디오</a>
+      <a href="#process">이용 방법</a>
+      <a href="#membership">멤버십</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn" href="#studio">
+        창작자 시작하기 ↗
+      </a>
     </div>
 
-    <div class="card">
-      <div class="sec-title">1. 원하는 디자인 &amp; AI 기능 설명</div>
-      <textarea id="promptInput" placeholder="예: 레이벤 뿔테. 호피무늬의 파란색으로 만들어줘"></textarea>
-      <button id="applyAiBtn" class="btn light">AI 디자인 &amp; 부품 반영하기</button>
+  </div>
+</header>
+
+<main id="home" class="container">
+
+<!-- ===================================
+     메인 배너
+==================================== -->
+
+<section class="hero">
+
+  <div class="hero-copy">
+
+    <div class="eyebrow">
+      The Creator-Made Collection
     </div>
 
-    <div class="card">
-      <div class="render-head">
-        <div class="sec-title" style="margin:0;">2. 3D 렌더링 툴 &amp; 사이즈 커스텀</div>
-        <button id="xrayBtn" class="btn">X-Ray 내부 부품 보기: OFF</button>
-      </div>
+    <h1>
+      Designed<br>
+      by people.<br>
+      <em>Made for you.</em>
+    </h1>
 
-      <div class="viewer-box" id="viewerBox">
-        <canvas id="canvas3d"></canvas>
-        <div class="badge" id="modelBadge">선택: AI 선글라스 | M (138mm)</div>
-        <div class="hud-bottom">
-          <span>드래그: 회전 / 핀치: 확대</span>
-          <span id="styleLabel">스타일: 웨이페어러 블랙</span>
-        </div>
-      </div>
+    <p>
+      전 세계 창작자가 디자인한 시계,
+      선글라스 그리고 주얼리.<br>
+      당신의 취향을 발견하고 새로운 디자인이
+      실제 제품이 되는 순간을 만나보세요.
+    </p>
 
-      <div class="sub-label">웨어러블 카테고리</div>
-      <div class="cat-grid" id="catGrid">
-        <button class="cat-btn active" data-cat="glasses">선글라스</button>
-        <button class="cat-btn" data-cat="watch">스마트워치</button>
-        <button class="cat-btn" data-cat="bracelet">스마트 팔찌</button>
-        <button class="cat-btn" data-cat="ring">스마트링</button>
-        <button class="cat-btn" data-cat="necklace">목걸이 펜던트</button>
-      </div>
+    <div class="hero-actions">
 
-      <div id="watchControls" class="hidden">
-        <div class="sub-label">다이얼 사이즈 선택</div>
-        <div class="opt-row" id="dialRow">
-          <button class="opt-btn" data-dial="33">33mm</button>
-          <button class="opt-btn active" data-dial="38">38mm</button>
-          <button class="opt-btn" data-dial="42">42mm</button>
-        </div>
-        <div class="sub-label">스트랩 사이즈 선택</div>
-        <div class="opt-row" id="strapRow">
-          <button class="opt-btn active" data-strap="S/M" data-val="155">S/M (140~175mm)</button>
-          <button class="opt-btn" data-strap="M/L" data-val="185">M/L (170~210mm)</button>
-        </div>
-      </div>
+      <a class="btn" href="#collection">
+        컬렉션 둘러보기 ↗
+      </a>
 
-      <div id="presetBlock">
-        <div class="sub-label" id="presetLabel">사이즈 프리셋</div>
-        <div class="opt-row" id="presetRow"></div>
-      </div>
+      <a class="btn btn-outline" href="#studio">
+        나만의 디자인 만들기
+      </a>
 
-      <div class="slider-row">
-        <span class="sub-label" id="fitTitle" style="margin:0;">세부 치수 조정</span>
-        <span class="slider-val" id="fitValue">138 mm</span>
-      </div>
-      <input type="range" id="fitSlider" min="120" max="160" step="1" value="138" />
     </div>
 
-    <div class="card">
-      <div class="bom-head">
-        <h2>내부 탑재 부품 &amp; 공장 배분 (BOM)</h2>
-        <span class="bom-ok" id="bomAddonTag">모듈 호환 검증 완료</span>
-      </div>
-      <ul class="bom-list" id="bomList"></ul>
+  </div>
+
+  <div class="hero-visual">
+
+    <div class="hero-number">
+      VOL. 01 — 005
     </div>
 
-    <div class="card">
-      <div class="order-row">
-        <span class="sec-title" style="margin:0;">3. 제작 수량</span>
-        <div class="qty-box">
-          <button class="qty-btn" id="qtyMinus">-</button>
-          <span id="qtyVal" style="font-weight:700; min-width:20px; text-align:center;">1</span>
-          <button class="qty-btn" id="qtyPlus">+</button>
-        </div>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px;">
-        <span style="color:var(--muted); font-size:0.9rem;">예상 제작 견적</span>
-        <span class="price" id="priceVal">$290</span>
-      </div>
-      <button id="orderBtn" class="btn primary">주문 &amp; 공장 오더 시뮬레이션</button>
-      <div id="orderStatus" class="status-box hidden"></div>
-      <div id="jsonWrap" class="json-wrap hidden">
-        <div class="json-head">
-          <span>공장 발주 명세 (JSON)</span>
-          <button id="copyJsonBtn" class="btn sm">JSON 복사</button>
-        </div>
-        <pre id="jsonOutput"></pre>
-      </div>
+    <svg viewBox="0 0 400 400">
+      <use href="#art-watch"/>
+    </svg>
+
+    <div class="hero-caption">
+      THE ATELIER EDIT
+    </div>
+
+  </div>
+
+</section>
+
+<div class="features">
+
+  <div class="feature">
+    <span>01</span>
+    <div>
+      <strong>전 세계 창작자</strong>
+      <small>독창적인 디자인</small>
     </div>
   </div>
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-      }
-    }
-  </script>
-  <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-
-    const SPECS = {
-      glasses: {
-        name: 'AI 선글라스',
-        fitLabel: '프레임 폭 미세 조정 (mm)',
-        unit: 'mm', min: 120, max: 160, step: 1, def: 138,
-        presets: [
-          { label: 'S (130mm)', val: 130 },
-          { label: 'M (138mm)', val: 138 },
-          { label: 'L (146mm)', val: 146 }
-        ],
-        price: 290,
-        bom: [
-          '외관 프레임 하우징 (CNC/아세테이트 가공 공장) — 1식',
-          '편광/광학 렌즈 페어 (광학 렌즈 공장) — 2매',
-          'BLE 칩셋 + 듀얼 마이크 + 템플 스피커 모듈 — 1세트',
-          '템플 내장 초소형 리튬폴리머 배터리 — 1개'
-        ]
-      },
-      watch: {
-        name: '스마트워치',
-        fitLabel: '스트랩 손목 둘레 조정 (mm)',
-        unit: 'mm', min: 140, max: 210, step: 1, def: 155,
-        presets: [],
-        price: 340,
-        bom: [
-          'CNC 메탈 케이스 & 사파이어 크리스탈 — 1식',
-          'AMOLED 터치 디스플레이 모듈 — 1개',
-          '심박/SpO2/가속도 바이오 센서 코어 — 1세트',
-          '고밀도 배터리 & 마그네틱 충전 모듈 — 1개'
-        ]
-      },
-      bracelet: {
-        name: '스마트 팔찌',
-        fitLabel: '팔찌 둘레 사이즈 (cm)',
-        unit: 'cm', min: 14.0, max: 21.0, step: 0.5, def: 17.0,
-        presets: [
-          { label: '15.5cm', val: 15.5 },
-          { label: '17.0cm', val: 17.0 },
-          { label: '18.5cm', val: 18.5 }
-        ],
-        price: 220,
-        bom: [
-          '커스텀 밴드 & 힌지 모듈 — 1식',
-          '피부 온도/활동량 센서 코어 — 1세트',
-          '초저전력 BLE 통신 보드 — 1개',
-          '커브드 마이크로 배터리 — 1개'
-        ]
-      },
-      ring: {
-        name: '스마트링',
-        fitLabel: '손가락 내경 사이즈 (mm)',
-        unit: 'mm', min: 15, max: 23, step: 1, def: 18,
-        presets: [
-          { label: '16mm', val: 16 },
-          { label: '18mm', val: 18 },
-          { label: '20mm', val: 20 }
-        ],
-        price: 250,
-        bom: [
-          '내마모 티타늄/세라믹 링 쉘 — 1개',
-          '광학 PPG & 수면/체온 센서 링 보드 — 1세트',
-          '링 전용 마이크로 코일 배터리 — 1개'
-        ]
-      },
-      necklace: {
-        name: '목걸이 펜던트',
-        fitLabel: '체인 길이 선택 (cm)',
-        unit: 'cm', min: 40, max: 70, step: 1, def: 50,
-        presets: [
-          { label: '45cm', val: 45 },
-          { label: '50cm', val: 50 },
-          { label: '60cm', val: 60 }
-        ],
-        price: 260,
-        bom: [
-          'CNC 펜던트 하우징 & 체인 — 1식',
-          '음성 입력 마이크 + AI 코어 모듈 — 1세트',
-          '초소형 배터리 & 마그네틱 도킹 모듈 — 1개'
-        ]
-      }
-    };
-
-    let currentCat = 'glasses';
-    let currentFit = 138;
-    let watchDial = 38;
-    let watchStrap = 'S/M';
-    let currentQty = 1;
-    let xrayOn = false;
-
-    let designSpec = {
-      prompt: '',
-      shellColor: 0x15181e,
-      lensColor: 0x22382b,
-      roughness: 0.16,
-      metalness: 0.22,
-      pattern: 'solid',
-      colorKey: 'black',
-      frameThickness: 1.15,
-      wayfarerRatio: 1.12,
-      styleLabel: '웨이페어러 블랙',
-      addonBom: [],
-      addonPrice: 0
-    };
-
-    function createPatternTexture(pattern, colorKey) {
-      const c = document.createElement('canvas');
-      c.width = 256;
-      c.height = 256;
-      const ctx = c.getContext('2d');
-
-      if (pattern === 'leopard') {
-        const palettes = {
-          blue: { base: '#2563eb', dark: '#0f172a', inner: '#60a5fa' },
-          gold: { base: '#eab308', dark: '#422006', inner: '#fde047' },
-          silver: { base: '#94a3b8', dark: '#1e293b', inner: '#e2e8f0' },
-          green: { base: '#16a34a', dark: '#052e16', inner: '#4ade80' },
-          brown: { base: '#b97a3d', dark: '#3b1e0a', inner: '#d99b52' },
-          black: { base: '#475569', dark: '#090d16', inner: '#94a3b8' }
-        };
-        const pal = palettes[colorKey] || palettes.brown;
-
-        ctx.fillStyle = pal.base;
-        ctx.fillRect(0, 0, 256, 256);
-
-        const spots = [
-          [38, 42, 22], [112, 34, 18], [192, 52, 24],
-          [72, 112, 20], [152, 108, 25], [222, 128, 17],
-          [34, 182, 21], [108, 192, 23], [182, 188, 20], [138, 232, 16]
-        ];
-        spots.forEach(([x, y, r]) => {
-          ctx.fillStyle = pal.dark;
-          ctx.beginPath();
-          ctx.ellipse(x, y, r * 1.15, r * 0.85, 0.35, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = pal.inner;
-          ctx.beginPath();
-          ctx.ellipse(x + 2, y - 1, r * 0.56, r * 0.4, 0.2, 0, Math.PI * 2);
-          ctx.fill();
-        });
-      } else if (pattern === 'carbon') {
-        ctx.fillStyle = '#1f242d';
-        ctx.fillRect(0, 0, 256, 256);
-        for (let y = 0; y < 256; y += 16) {
-          for (let x = 0; x < 256; x += 16) {
-            ctx.fillStyle = ((x + y) / 16) % 2 === 0 ? '#2d3542' : '#141820';
-            ctx.fillRect(x, y, 8, 8);
-            ctx.fillStyle = ((x + y) / 16) % 2 === 0 ? '#141820' : '#364152';
-            ctx.fillRect(x + 8, y + 8, 8, 8);
-          }
-        }
-      } else {
-        return null;
-      }
-
-      const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = THREE.RepeatWrapping;
-      tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(2, 2);
-      return tex;
-    }
-
-    function parsePromptIntoSpec(rawText) {
-      const text = rawText.trim();
-      const lower = text.toLowerCase();
-
-      let colorKey = 'black';
-      let shellColor = 0x15181e;
-      let colorName = '블랙';
-
-      if (lower.includes('파란') || lower.includes('파랑') || lower.includes('블루') || lower.includes('네이비')) {
-        colorKey = 'blue';
-        shellColor = 0x2563eb;
-        colorName = '블루';
-      } else if (lower.includes('골드') || lower.includes('금색') || lower.includes('금')) {
-        colorKey = 'gold';
-        shellColor = 0xd4af37;
-        colorName = '골드';
-      } else if (lower.includes('실버') || lower.includes('은색') || lower.includes('메탈') || lower.includes('티타늄')) {
-        colorKey = 'silver';
-        shellColor = 0xcbd5e1;
-        colorName = '실버';
-      } else if (lower.includes('그린') || lower.includes('초록')) {
-        colorKey = 'green';
-        shellColor = 0x16a34a;
-        colorName = '그린';
-      } else if (lower.includes('화이트') || lower.includes('흰색')) {
-        colorKey = 'silver';
-        shellColor = 0xf1f5f9;
-        colorName = '화이트';
-      } else if (lower.includes('브라운') || lower.includes('갈색') || lower.includes('토터스')) {
-        colorKey = 'brown';
-        shellColor = 0xb97a3d;
-        colorName = '브라운';
-      }
-
-      let pattern = 'solid';
-      let patternName = '';
-      if (lower.includes('호피') || lower.includes('레오파드') || lower.includes('표범') || lower.includes('토터스')) {
-        pattern = 'leopard';
-        patternName = '호피무늬';
-      } else if (lower.includes('카본')) {
-        pattern = 'carbon';
-        patternName = '카본';
-      }
-
-      let frameThickness = 1.15;
-      let wayfarerRatio = 1.12;
-      let shapeName = '웨이페어러';
-      if (lower.includes('뿔테') || lower.includes('두꺼') || lower.includes('레이벤')) {
-        frameThickness = 1.32;
-        wayfarerRatio = 1.18;
-        shapeName = '웨이페어러 뿔테';
-      } else if (lower.includes('얇은') || lower.includes('슬림')) {
-        frameThickness = 0.82;
-        wayfarerRatio = 1.0;
-        shapeName = '슬림';
-      }
-
-      let roughness = pattern === 'solid' ? 0.16 : 0.3;
-      let metalness = (colorKey === 'gold' || colorKey === 'silver') && pattern === 'solid' ? 0.85 : 0.18;
-      let finishName = '';
-      if (lower.includes('무광') || lower.includes('매트')) {
-        roughness = 0.65;
-        metalness = Math.min(metalness, 0.3);
-        finishName = '무광';
-      } else if (lower.includes('유광') || lower.includes('글로시')) {
-        roughness = 0.1;
-        finishName = '유광';
-      }
-
-      let lensColor = 0x22382b;
-      if (lower.includes('블루 렌즈') || lower.includes('틴트')) lensColor = 0x1e3a5f;
-      else if (lower.includes('다크') || lower.includes('스모크')) lensColor = 0x111827;
-
-      const addonBom = [];
-      let addonPrice = 0;
-      if (lower.includes('통역') || lower.includes('번역')) {
-        addonBom.push('실시간 양방향 AI 통역 DSP 모듈 — 1세트');
-        addonPrice += 35;
-      }
-      if (lower.includes('음성') || lower.includes('비서') || lower.includes('ai')) {
-        addonBom.push('노이즈 캔슬링 AI 음성 비서 코어 — 1세트');
-        addonPrice += 25;
-      }
-      if (lower.includes('센서') || lower.includes('헬스') || lower.includes('심박') || lower.includes('수면')) {
-        addonBom.push('멀티 바이오(심박/수면/체온) 센서 보드 — 1세트');
-        addonPrice += 30;
-      }
-      if (lower.includes('배터리') || lower.includes('대용량')) {
-        addonBom.push('고밀도 확장 배터리 셀 업그레이드 — 1개');
-        addonPrice += 20;
-      }
-
-      const styleLabel = [shapeName, finishName, patternName, colorName]
-        .filter(Boolean)
-        .join(' ') + (addonBom.length ? ` (+${addonBom.length}기능)` : '');
-
-      designSpec = {
-        prompt: text,
-        shellColor,
-        lensColor,
-        roughness,
-        metalness,
-        pattern,
-        colorKey,
-        frameThickness,
-        wayfarerRatio,
-        styleLabel,
-        addonBom,
-        addonPrice
-      };
-    }
-
-    const container = document.getElementById('viewerBox');
-    const canvas = document.getElementById('canvas3d');
-    const scene = new THREE.Scene();
-
-    const camera = new THREE.PerspectiveCamera(34, container.clientWidth / container.clientHeight, 0.05, 100);
-    camera.position.set(1.35, 0.72, 4.1);
-
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
-
-    scene.add(new THREE.AmbientLight(0xffffff, 1.6));
-    const dir1 = new THREE.DirectionalLight(0xffffff, 2.3);
-    dir1.position.set(2.5, 4.5, 5.0);
-    scene.add(dir1);
-    const dir2 = new THREE.DirectionalLight(0xffffff, 1.5);
-    dir2.position.set(-3.5, 2.0, 3.0);
-    scene.add(dir2);
-
-    const rootGroup = new THREE.Group();
-    const shellGroup = new THREE.Group();
-    const coreGroup = new THREE.Group();
-    rootGroup.add(shellGroup);
-    rootGroup.add(coreGroup);
-    scene.add(rootGroup);
-
-    function makeShellMaterial() {
-      const tex = createPatternTexture(designSpec.pattern, designSpec.colorKey);
-      return new THREE.MeshStandardMaterial({
-        color: tex ? 0xffffff : designSpec.shellColor,
-        map: tex,
-        roughness: designSpec.roughness,
-        metalness: designSpec.metalness,
-        transparent: true,
-        opacity: xrayOn ? 0.22 : 1.0
-      });
-    }
-
-    function makeLensMaterial() {
-      return new THREE.MeshPhysicalMaterial({
-        color: designSpec.lensColor,
-        roughness: 0.08,
-        metalness: 0.05,
-        clearcoat: 0.7,
-        transparent: true,
-        opacity: xrayOn ? 0.15 : 0.88
-      });
-    }
-
-    function makeWayfarerShape(wTop, h, taper, cornerR) {
-      const s = new THREE.Shape();
-      const wBot = wTop * (1 - taper);
-      const yTop = h * 0.5;
-      const yBot = -h * 0.5;
-      const r = Math.min(wBot * 0.4, h * 0.28, cornerR);
-
-      s.moveTo(-wTop + r, yTop);
-      s.lineTo(wTop - r, yTop);
-      s.quadraticCurveTo(wTop, yTop, wTop * 0.98, yTop - r);
-      s.lineTo(wBot, yBot + r);
-      s.quadraticCurveTo(wBot, yBot, wBot - r, yBot);
-      s.lineTo(-wBot + r, yBot);
-      s.quadraticCurveTo(-wBot, yBot, -wBot, yBot + r);
-      s.lineTo(-wTop * 0.98, yTop - r);
-      s.quadraticCurveTo(-wTop, yTop, -wTop + r, yTop);
-      return s;
-    }
-
-    function buildGlasses() {
-      const t = designSpec.frameThickness;
-      const wTop = 0.58 * designSpec.wayfarerRatio;
-      const h = 0.46;
-      const taper = 0.18;
-      const rim = 0.072 * t;
-      const depth = 0.085 * t;
-
-      const shellMat = makeShellMaterial();
-      const lensMat = makeLensMaterial();
-      const pinMat = new THREE.MeshStandardMaterial({
-        color: 0xf8fafc,
-        roughness: 0.15,
-        metalness: 0.9,
-        transparent: true,
-        opacity: xrayOn ? 0.22 : 1.0
-      });
-
-      const eyeSpacing = 0.62 + ((currentFit - 120) / 40) * 0.08;
-      const g = new THREE.Group();
-
-      // 상단 브로우 바
-      const browBar = new THREE.Mesh(
-        new THREE.BoxGeometry(eyeSpacing * 2.1, 0.08 * t, depth),
-        shellMat
-      );
-      browBar.position.set(0, h * 0.47, 0.76);
-      g.add(browBar);
-
-      // 브릿지 (키홀 느낌)
-      const bridge = new THREE.Mesh(
-        new THREE.BoxGeometry(0.22, 0.11 * t, depth * 0.9),
-        shellMat
-      );
-      bridge.position.set(0, h * 0.24, 0.76);
-      g.add(bridge);
-
-      const outerShape = makeWayfarerShape(wTop, h, taper, 0.13);
-      const innerShape = makeWayfarerShape(
-        Math.max(0.24, wTop - rim),
-        Math.max(0.2, h - rim * 1.15),
-        taper,
-        0.1
-      );
-      outerShape.holes.push(innerShape);
-
-      const rimGeo = new THREE.ExtrudeGeometry(outerShape, {
-        depth,
-        bevelEnabled: true,
-        bevelThickness: 0.014 * t,
-        bevelSize: 0.012 * t,
-        bevelSegments: 3,
-        curveSegments: 24
-      });
-      rimGeo.translate(0, 0, -depth * 0.5);
-
-      const lensGeo = new THREE.ExtrudeGeometry(innerShape, {
-        depth: 0.018,
-        bevelEnabled: false,
-        curveSegments: 24
-      });
-      lensGeo.translate(0, 0, -0.009);
-
-      [-1, 1].forEach((side) => {
-        const lensHolder = new THREE.Group();
-        lensHolder.position.set(side * eyeSpacing, 0.02, 0.76);
-        // 얼굴을 감싸듯 뒤로 살짝 휘는 각도 + 웨이페어러 기울기
-        lensHolder.rotation.y = side * -0.14;
-        lensHolder.rotation.z = side * -0.025;
-
-        const rimMesh = new THREE.Mesh(rimGeo, shellMat);
-        lensHolder.add(rimMesh);
-
-        const lensMesh = new THREE.Mesh(lensGeo, lensMat);
-        lensHolder.add(lensMesh);
-
-        // 코받침
-        const pad = new THREE.Mesh(
-          new THREE.SphereGeometry(0.055 * t, 14, 14),
-          shellMat
-        );
-        pad.scale.set(0.7, 1.3, 0.5);
-        pad.position.set(-side * (wTop * 0.78), -h * 0.22, -0.06);
-        lensHolder.add(pad);
-
-        // 은색 리벳 핀 2개
-        [-0.045, 0.045].forEach((dy) => {
-          const pin = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.012, 0.012, depth + 0.025, 10),
-            pinMat
-          );
-          pin.rotation.x = Math.PI / 2;
-          pin.position.set(side * (wTop * 0.84), h * 0.34 + dy, 0);
-          lensHolder.add(pin);
-        });
-
-        g.add(lensHolder);
-
-        // 연속 곡선 다리(템플): 힌지 -> 뒤로 뻗음 -> 귀 뒤로 자연스럽게 휘어 내려옴
-        const startX = side * (eyeSpacing + wTop * 0.94);
-        const startY = h * 0.34;
-        const startZ = 0.68;
-
-        const curve = new THREE.CatmullRomCurve3([
-          new THREE.Vector3(startX, startY, startZ),
-          new THREE.Vector3(startX + side * 0.04, startY - 0.02, 0.22),
-          new THREE.Vector3(startX + side * 0.05, startY - 0.08, -0.32),
-          new THREE.Vector3(startX + side * 0.03, startY - 0.26, -0.66),
-          new THREE.Vector3(startX + side * 0.01, startY - 0.46, -0.78)
-        ]);
-
-        const tubeGeo = new THREE.TubeGeometry(curve, 36, 0.045 * t, 14, false);
-        // 다리 옆면이 납작한 안경다리 느낌 나도록 살짝 납작하게 스케일
-        tubeGeo.scale(0.62, 1.15, 1.0);
-        const templeMesh = new THREE.Mesh(tubeGeo, shellMat);
-        g.add(templeMesh);
-      });
-
-      return g;
-    }
-
-    function buildWatch() {
-      const g = new THREE.Group();
-      const dialScale = watchDial === 33 ? 0.86 : watchDial === 42 ? 1.1 : 0.98;
-      const bodyMat = makeShellMaterial();
-      const screenMat = new THREE.MeshStandardMaterial({
-        color: 0x0f172a,
-        roughness: 0.12,
-        metalness: 0.3,
-        transparent: true,
-        opacity: xrayOn ? 0.2 : 1.0
-      });
-
-      const caseMesh = new THREE.Mesh(new THREE.BoxGeometry(0.9 * dialScale, 1.06 * dialScale, 0.24), bodyMat);
-      g.add(caseMesh);
-      const screen = new THREE.Mesh(new THREE.BoxGeometry(0.78 * dialScale, 0.94 * dialScale, 0.26), screenMat);
-      g.add(screen);
-      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.12, 16), bodyMat);
-      crown.rotation.z = Math.PI / 2;
-      crown.position.set(0.49 * dialScale, 0.2 * dialScale, 0);
-      g.add(crown);
-
-      const strapLen = 0.72 + ((currentFit - 140) / 70) * 0.35;
-      [-1, 1].forEach((dir) => {
-        const band = new THREE.Mesh(new THREE.BoxGeometry(0.7 * dialScale, strapLen, 0.06), bodyMat);
-        band.position.set(0, dir * (0.52 * dialScale + strapLen * 0.48), -0.04);
-        g.add(band);
-      });
-      return g;
-    }
-
-    function buildOtherWearable(cat) {
-      const g = new THREE.Group();
-      const mat = makeShellMaterial();
-      const thick = 0.11 * designSpec.frameThickness;
-
-      if (cat === 'bracelet') {
-        const r = 0.75 + ((currentFit - 14) / 7) * 0.22;
-        const torus = new THREE.Mesh(new THREE.TorusGeometry(r, thick, 20, 48), mat);
-        torus.rotation.x = Math.PI / 2.4;
-        g.add(torus);
-      } else if (cat === 'ring') {
-        const r = 0.56 + ((currentFit - 15) / 8) * 0.2;
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(r, thick * 1.15, 24, 48), mat);
-        ring.rotation.x = Math.PI / 3;
-        g.add(ring);
-      } else {
-        const chain = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.025, 14, 48), mat);
-        chain.position.set(0, 0.22, 0);
-        g.add(chain);
-        const pendant = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.08 * designSpec.frameThickness, 32), mat);
-        pendant.rotation.x = Math.PI / 2;
-        pendant.position.set(0, -0.52, 0);
-        g.add(pendant);
-      }
-      return g;
-    }
-
-    function buildCoreModule(scale = 1) {
-      coreGroup.clear();
-      const group = new THREE.Group();
-
-      const pcb = new THREE.Mesh(
-        new THREE.BoxGeometry(0.9 * scale, 0.05 * scale, 0.32 * scale),
-        new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.35, metalness: 0.4 })
-      );
-      group.add(pcb);
-
-      const shield = new THREE.Mesh(
-        new THREE.BoxGeometry(0.4 * scale, 0.08 * scale, 0.24 * scale),
-        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.2, metalness: 0.92 })
-      );
-      shield.position.set(-0.15 * scale, 0.05 * scale, 0);
-      group.add(shield);
-
-      const battery = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.09 * scale, 0.09 * scale, 0.3 * scale, 18),
-        new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.28, metalness: 0.7 })
-      );
-      battery.rotation.z = Math.PI / 2;
-      battery.position.set(0.1 * scale, -0.05 * scale, 0);
-      group.add(battery);
-
-      coreGroup.add(group);
-      coreGroup.visible = xrayOn;
-    }
-
-    function fitAndCenterModel(obj, targetSize = 1.95) {
-      const box = new THREE.Box3().setFromObject(obj);
-      const size = box.getSize(new THREE.Vector3());
-      const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const scale = targetSize / maxDim;
-      obj.scale.multiplyScalar(scale);
-
-      const scaledBox = new THREE.Box3().setFromObject(obj);
-      const center = scaledBox.getCenter(new THREE.Vector3());
-      obj.position.sub(center);
-      controls.target.set(0, 0, 0);
-      controls.update();
-    }
-
-    function rebuildModel() {
-      try {
-        shellGroup.clear();
-        buildCoreModule(0.75);
-
-        let model;
-        if (currentCat === 'glasses') model = buildGlasses();
-        else if (currentCat === 'watch') model = buildWatch();
-        else model = buildOtherWearable(currentCat);
-
-        fitAndCenterModel(model, 1.95);
-        shellGroup.add(model);
-      } catch (err) {
-        console.error(err);
-      }
-      updateHud();
-    }
-
-    function renderSizeControls() {
-      const spec = SPECS[currentCat];
-      const watchControls = document.getElementById('watchControls');
-      const presetBlock = document.getElementById('presetBlock');
-      const presetRow = document.getElementById('presetRow');
-
-      if (currentCat === 'watch') {
-        watchControls.classList.remove('hidden');
-        presetBlock.classList.add('hidden');
-      } else {
-        watchControls.classList.add('hidden');
-        presetBlock.classList.remove('hidden');
-        presetRow.innerHTML = '';
-        spec.presets.forEach((p) => {
-          const b = document.createElement('button');
-          b.className = 'opt-btn' + (Number(currentFit) === Number(p.val) ? ' active' : '');
-          b.textContent = p.label;
-          b.addEventListener('click', () => {
-            currentFit = p.val;
-            document.getElementById('fitSlider').value = p.val;
-            renderSizeControls();
-            updateHud();
-          });
-          presetRow.appendChild(b);
-        });
-      }
-    }
-
-    function getSizeSummaryText() {
-      const spec = SPECS[currentCat];
-      if (currentCat === 'watch') {
-        return `다이얼 ${watchDial}mm · 스트랩 ${watchStrap} (${currentFit}mm)`;
-      }
-      if (currentCat === 'glasses') {
-        const tag = currentFit <= 133 ? 'S' : currentFit >= 143 ? 'L' : 'M';
-        return `${tag} (${currentFit}mm)`;
-      }
-      return `${currentFit}${spec.unit}`;
-    }
-
-    function getCombinedBom() {
-      return [...SPECS[currentCat].bom, ...designSpec.addonBom];
-    }
-
-    function getUnitPrice() {
-      return SPECS[currentCat].price + designSpec.addonPrice;
-    }
-
-    function updateHud() {
-      const spec = SPECS[currentCat];
-      const summary = getSizeSummaryText();
-      const bom = getCombinedBom();
-
-      document.getElementById('fitTitle').textContent = spec.fitLabel;
-      document.getElementById('fitValue').textContent = `${currentFit} ${spec.unit}`;
-      document.getElementById('modelBadge').textContent = `선택: ${spec.name} | ${summary}`;
-      document.getElementById('styleLabel').textContent = `스타일: ${designSpec.styleLabel}`;
-
-      document.getElementById('bomAddonTag').textContent = designSpec.addonBom.length
-        ? `AI 옵션 +${designSpec.addonBom.length}종 반영`
-        : '모듈 호환 검증 완료';
-
-      const bomList = document.getElementById('bomList');
-      bomList.innerHTML = '';
-      bom.forEach((item) => {
-        const li = document.createElement('li');
-        li.textContent = item;
-        bomList.appendChild(li);
-      });
-
-      document.getElementById('qtyVal').textContent = currentQty;
-      document.getElementById('priceVal').textContent = `$${getUnitPrice() * currentQty}`;
-    }
-
-    document.querySelectorAll('.cat-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.cat-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentCat = btn.dataset.cat;
-        const spec = SPECS[currentCat];
-        const slider = document.getElementById('fitSlider');
-        slider.min = spec.min;
-        slider.max = spec.max;
-        slider.step = spec.step;
-        slider.value = spec.def;
-        currentFit = spec.def;
-        renderSizeControls();
-        rebuildModel();
-      });
-    });
-
-    document.querySelectorAll('#dialRow .opt-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#dialRow .opt-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        watchDial = Number(btn.dataset.dial);
-        rebuildModel();
-      });
-    });
-
-    document.querySelectorAll('#strapRow .opt-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#strapRow .opt-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        watchStrap = btn.dataset.strap;
-        currentFit = Number(btn.dataset.val);
-        document.getElementById('fitSlider').value = currentFit;
-        rebuildModel();
-      });
-    });
-
-    document.getElementById('fitSlider').addEventListener('input', (e) => {
-      currentFit = Number(e.target.value);
-      renderSizeControls();
-      rebuildModel();
-    });
-
-    document.getElementById('xrayBtn').addEventListener('click', (e) => {
-      xrayOn = !xrayOn;
-      e.target.textContent = `X-Ray 내부 부품 보기: ${xrayOn ? 'ON' : 'OFF'}`;
-      e.target.classList.toggle('active', xrayOn);
-      rebuildModel();
-    });
-
-    document.getElementById('applyAiBtn').addEventListener('click', () => {
-      parsePromptIntoSpec(document.getElementById('promptInput').value);
-      rebuildModel();
-    });
-
-    document.getElementById('qtyMinus').addEventListener('click', () => {
-      if (currentQty > 1) {
-        currentQty--;
-        updateHud();
-      }
-    });
-
-    document.getElementById('qtyPlus').addEventListener('click', () => {
-      currentQty++;
-      updateHud();
-    });
-
-    document.getElementById('orderBtn').addEventListener('click', () => {
-      const spec = SPECS[currentCat];
-      const unitPrice = getUnitPrice();
-      const totalPrice = unitPrice * currentQty;
-      const bom = getCombinedBom();
-
-      const statusBox = document.getElementById('orderStatus');
-      statusBox.classList.remove('hidden');
-      statusBox.textContent = `오더 생성 완료: ${spec.name} ${currentQty}개 (${getSizeSummaryText()}, ${designSpec.styleLabel}) · 총 $${totalPrice}`;
-
-      const orderPayload = {
-        orderId: `AW-${Date.now().toString().slice(-6)}`,
-        category: currentCat,
-        productName: spec.name,
-        quantity: currentQty,
-        sizing: currentCat === 'watch'
-          ? { dialMm: watchDial, strap: watchStrap, wristMm: currentFit }
-          : { value: currentFit, unit: spec.unit, summary: getSizeSummaryText() },
-        designPrompt: designSpec.prompt,
-        parameters: {
-          pattern: designSpec.pattern,
-          colorKey: designSpec.colorKey,
-          frameThickness: designSpec.frameThickness,
-          wayfarerRatio: designSpec.wayfarerRatio,
-          styleSummary: designSpec.styleLabel
-        },
-        unitPriceUsd: unitPrice,
-        totalPriceUsd: totalPrice,
-        bom
-      };
-
-      const jsonWrap = document.getElementById('jsonWrap');
-      jsonWrap.classList.remove('hidden');
-      document.getElementById('jsonOutput').textContent = JSON.stringify(orderPayload, null, 2);
-    });
-
-    document.getElementById('copyJsonBtn').addEventListener('click', async () => {
-      const text = document.getElementById('jsonOutput').textContent;
-      try {
-        await navigator.clipboard.writeText(text);
-        document.getElementById('copyJsonBtn').textContent = '복사 완료';
-      } catch {
-        document.getElementById('copyJsonBtn').textContent = '복사 실패';
-      }
-      setTimeout(() => {
-        document.getElementById('copyJsonBtn').textContent = 'JSON 복사';
-      }, 1500);
-    });
-
-    window.addEventListener('resize', () => {
-      if (!container.clientWidth || !container.clientHeight) return;
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
-    });
-
-    renderSizeControls();
-    rebuildModel();
-
-    function animate() {
-      requestAnimationFrame(animate);
-      rootGroup.rotation.y += 0.005;
-      controls.update();
-      renderer.render(scene, camera);
-    }
-    animate();
-  </script>
+  <div class="feature">
+    <span>02</span>
+    <div>
+      <strong>주문형 제조</strong>
+      <small>디자인을 실제 제품으로</small>
+    </div>
+  </div>
+
+  <div class="feature">
+    <span>03</span>
+    <div>
+      <strong>창작자 수익 공유</strong>
+      <small>창의력을 경제적 가치로</small>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================================
+     5대 제품 카테고리
+==================================== -->
+
+<section class="content" id="categories">
+
+  <div class="section-header">
+    <div>
+      <div class="eyebrow">Explore by Object</div>
+      <h2>Find your form.</h2>
+      <p>다섯 가지 카테고리, 무한한 디자인 가능성.</p>
+    </div>
+
+    <a class="text-link" href="#collection">
+      전체 작품 보기 ↗
+    </a>
+  </div>
+
+  <div class="categories">
+
+    <a href="#product-watch" class="category">
+
+      <div class="category-image">
+        <svg viewBox="0 0 400 400">
+          <use href="#art-watch"/>
+        </svg>
+      </div>
+
+      <div class="category-info">
+        <div>
+          <small>01 / WATCH</small>
+          <h3>시계</h3>
+        </div>
+        <span>↗</span>
+      </div>
+
+    </a>
+
+    <a href="#product-glasses" class="category">
+
+      <div class="category-image"
+        style="background:#dfdcd2">
+        <svg viewBox="0 0 400 400">
+          <use href="#art-glasses"/>
+        </svg>
+      </div>
+
+      <div class="category-info">
+        <div>
+          <small>02 / EYEWEAR</small>
+          <h3>선글라스</h3>
+        </div>
+        <span>↗</span>
+      </div>
+
+    </a>
+
+    <a href="#product-bracelet" class="category">
+
+      <div class="category-image"
+        style="background:#e8e0ce">
+        <svg viewBox="0 0 400 400">
+          <use href="#art-bracelet"/>
+        </svg>
+      </div>
+
+      <div class="category-info">
+        <div>
+          <small>03 / BRACELET</small>
+          <h3>팔찌</h3>
+        </div>
+        <span>↗</span>
+      </div>
+
+    </a>
+
+    <a href="#product-necklace" class="category">
+
+      <div class="category-image"
+        style="background:#dddcd3">
+        <svg viewBox="0 0 400 400">
+          <use href="#art-necklace"/>
+        </svg>
+      </div>
+
+      <div class="category-info">
+        <div>
+          <small>04 / NECKLACE</small>
+          <h3>목걸이</h3>
+        </div>
+        <span>↗</span>
+      </div>
+
+    </a>
+
+    <a href="#product-ring" class="category">
+
+      <div class="category-image"
+        style="background:#e8e2d4">
+        <svg viewBox="0 0 400 400">
+          <use href="#art-ring"/>
+        </svg>
+      </div>
+
+      <div class="category-info">
+        <div>
+          <small>05 / RING</small>
+          <h3>반지</h3>
+        </div>
+        <span>↗</span>
+      </div>
+
+    </a>
+
+  </div>
+
+</section>
+
+<!-- ===================================
+     디자이너 마켓플레이스
+==================================== -->
+
+<section class="content" id="collection">
+
+  <div class="section-header">
+
+    <div>
+      <div class="eyebrow">The Marketplace</div>
+      <h2>Creator collection.</h2>
+      <p>전 세계 창작자의 개성이 담긴 디자인.</p>
+    </div>
+
+    <span class="text-link">
+      CURATED EDIT
+    </span>
+
+  </div>
+
+  <div class="collection">
+
+    <article class="product" id="product-watch">
+
+      <div class="product-image">
+        <span class="product-tag">WATCH</span>
+        <span class="product-heart">♡</span>
+
+        <svg viewBox="0 0 400 400">
+          <use href="#art-watch"/>
+        </svg>
+      </div>
+
+      <div class="product-info">
+        <div class="designer">
+          DESIGNED BY STUDIO N°7
+        </div>
+        <h3>VERDE AUTOMATIC</h3>
+        <p>₩289,000</p>
+        <small>기계식 시계 · 예시 상품</small>
+      </div>
+
+    </article>
+
+    <article class="product" id="product-glasses">
+
+      <div class="product-image">
+        <span class="product-tag">EYEWEAR</span>
+        <span class="product-heart">♡</span>
+
+        <svg viewBox="0 0 400 400">
+          <use href="#art-glasses"/>
+        </svg>
+      </div>
+
+      <div class="product-info">
+        <div class="designer">
+          DESIGNED BY LUNE ATELIER
+        </div>
+        <h3>THE NOIR FRAME</h3>
+        <p>₩119,000</p>
+        <small>패션 선글라스 · 예시 상품</small>
+      </div>
+
+    </article>
+
+    <article class="product" id="product-bracelet">
+
+      <div class="product-image">
+        <span class="product-tag">BRACELET</span>
+        <span class="product-heart">♡</span>
+
+        <svg viewBox="0 0 400 400">
+          <use href="#art-bracelet"/>
+        </svg>
+      </div>
+
+      <div class="product-info">
+        <div class="designer">
+          DESIGNED BY M. KIM
+        </div>
+        <h3>SCULPTURE 01</h3>
+        <p>₩159,000</p>
+        <small>디자이너 팔찌 · 예시 상품</small>
+      </div>
+
+    </article>
+
+    <article class="product" id="product-ring">
+
+      <div class="product-image">
+        <span class="product-tag">RING</span>
+        <span class="product-heart">♡</span>
+
+        <svg viewBox="0 0 400 400">
+          <use href="#art-ring"/>
+        </svg>
+      </div>
+
+      <div class="product-info">
+        <div class="designer">
+          DESIGNED BY OFFLINE STUDIO
+        </div>
+        <h3>SIGNET / FOREST</h3>
+        <p>₩98,000</p>
+        <small>디자이너 반지 · 예시 상품</small>
+      </div>
+
+    </article>
+
+    <article class="product" id="product-necklace">
+
+      <div class="product-image">
+        <span class="product-tag">NECKLACE</span>
+        <span class="product-heart">♡</span>
+
+        <svg viewBox="0 0 400 400">
+          <use href="#art-necklace"/>
+        </svg>
+      </div>
+
+      <div class="product-info">
+        <div class="designer">
+          DESIGNED BY J. MORI
+        </div>
+        <h3>ORBIT PENDANT</h3>
+        <p>₩129,000</p>
+        <small>디자이너 목걸이 · 예시 상품</small>
+      </div>
+
+    </article>
+
+    <article class="product">
+
+      <div class="product-image">
+        <span class="product-tag">WATCH</span>
+        <span class="product-heart">♡</span>
+
+        <svg viewBox="0 0 400 400">
+          <use href="#art-rose-watch"/>
+        </svg>
+      </div>
+
+      <div class="product-info">
+        <div class="designer">
+          DESIGNED BY STUDIO N°7
+        </div>
+        <h3>ROSE HOUR</h3>
+        <p>₩239,000</p>
+        <small>클래식 시계 · 예시 상품</small>
+      </div>
+
+    </article>
+
+  </div>
+
+  <p class="notice">
+    모든 작품과 디자이너 이름, 가격은
+    웹사이트 디자인 검토를 위한 가상 예시입니다.
+  </p>
+
+</section>
+
+<!-- ===================================
+     창작자 디자인 스튜디오
+==================================== -->
+
+<section class="creator-banner" id="studio">
+
+  <div class="creator-copy">
+
+    <div class="eyebrow">For Creators</div>
+
+    <h2>
+      You design.<br>
+      We make.<br>
+      <em>You earn.</em>
+    </h2>
+
+    <p>
+      전문 디자이너부터 처음 디자인하는 일반인까지.
+      누구나 자신의 아이디어를 실제 제품으로
+      만들 수 있습니다.<br><br>
+      복잡한 기술 설계와 제조는 우리가 담당합니다.
+      당신은 창의력에 집중하세요.
+    </p>
+
+    <a href="#membership" class="btn btn-white">
+      창작자 멤버십 보기 ↗
+    </a>
+
+  </div>
+
+  <div class="creator-visual">
+
+    <div class="studio-preview">
+
+      <div class="studio-header">
+        DESIGN STUDIO
+        <span>UI PREVIEW</span>
+      </div>
+
+      <div class="studio-tabs">
+        <div class="studio-tab active">WATCH</div>
+        <div class="studio-tab">EYEWEAR</div>
+        <div class="studio-tab">BRACELET</div>
+        <div class="studio-tab">NECKLACE</div>
+        <div class="studio-tab">RING</div>
+      </div>
+
+      <div class="studio-body">
+
+        <div class="studio-canvas">
+          <svg viewBox="0 0 400 400">
+            <use href="#art-watch"/>
+          </svg>
+        </div>
+
+        <div class="studio-tools">
+
+          <h4>외관 디자인</h4>
+
+          <label>케이스 형태</label>
+
+          <div class="options">
+            <div class="option">원형</div>
+            <div class="option">사각</div>
+            <div class="option">팔각</div>
+          </div>
+
+          <label>소재</label>
+
+          <div class="options">
+            <div class="swatch"
+              style="background:#b9c0c3"></div>
+            <div class="swatch"
+              style="background:#b89b58"></div>
+            <div class="swatch"
+              style="background:#bd8a79"></div>
+            <div class="swatch"
+              style="background:#292c2a"></div>
+          </div>
+
+          <label>다이얼 색상</label>
+
+          <div class="options">
+            <div class="swatch"
+              style="background:#254d3b"></div>
+            <div class="swatch"
+              style="background:#223c62"></div>
+            <div class="swatch"
+              style="background:#e1d9c4"></div>
+            <div class="swatch"
+              style="background:#752c38"></div>
+          </div>
+
+          <label>케이스 크기 · 40mm</label>
+
+          <div class="fake-slider"></div>
+
+          <label>제품 유형</label>
+
+          <div class="options">
+            <div class="option">기계식</div>
+            <div class="option">스마트</div>
+          </div>
+
+          <div class="studio-submit">
+            디자인 제출
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="studio-footer">
+        디자인 프로그램 UI 예시 · 실제 설계 기능 미연결
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ===================================
+     이용 방법
+==================================== -->
+
+<section class="content" id="process">
+
+  <div class="section-header">
+
+    <div>
+      <div class="eyebrow">From Idea to Reality</div>
+      <h2>How it works.</h2>
+      <p>디자인부터 판매 수익까지 하나의 플랫폼에서.</p>
+    </div>
+
+  </div>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-number">01.</div>
+      <h3>자유롭게 디자인</h3>
+      <p>
+        시계, 선글라스, 팔찌, 목걸이, 반지 중
+        원하는 제품의 외관을 디자인하세요.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">02.</div>
+      <h3>AI 기술 심사</h3>
+      <p>
+        제조 가능성, 부품, 소재, 치수,
+        디자인 권리를 검토합니다.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">03.</div>
+      <h3>글로벌 판매 등록</h3>
+      <p>
+        승인된 작품을 마켓플레이스에 등록하고
+        전 세계 고객에게 공개합니다.
+      </p>
+    </div>
+
+    <div class="step">
+      <div class="step-number">04.</div>
+      <h3>제조 및 수익 공유</h3>
+      <p>
+        제품이 판매되면 우리가 제조와 배송을 담당하고
+        창작자에게 판매 로열티를 지급합니다.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ===================================
+     디자이너 멤버십
+==================================== -->
+
+<section class="content" id="membership">
+
+  <div class="section-header">
+    <div>
+      <div class="eyebrow">Creator Membership</div>
+      <h2>Room to create.</h2>
+      <p>
+        창작은 자유롭게. 판매할 작품은 신중하게.
+      </p>
+    </div>
+  </div>
+
+  <div class="pricing">
+
+    <article class="plan">
+
+      <div class="plan-name">01 / FREE</div>
+
+      <h3>Creator</h3>
+
+      <div class="plan-price">
+        $0 <small>/ 월</small>
+      </div>
+
+      <div class="plan-slots">
+        3개 작품 무료 등록
+      </div>
+
+      <ul>
+        <li>5개 카테고리 이용</li>
+        <li>기본 디자인 스튜디오</li>
+        <li>개인 디자이너 페이지</li>
+        <li>판매 로열티 지급</li>
+      </ul>
+
+      <a href="#studio" class="btn btn-outline">
+        무료 플랜 살펴보기
+      </a>
+
+    </article>
+
+    <article class="plan highlight">
+
+      <div class="plan-name">02 / PLUS</div>
+
+      <h3>Creator Plus</h3>
+
+      <div class="plan-price">
+        $9.99 <small>/ 월</small>
+      </div>
+
+      <div class="plan-slots">
+        20개 작품 판매 등록
+      </div>
+
+      <ul>
+        <li>FREE 기능 전체</li>
+        <li>고급 디자인 도구</li>
+        <li>상세 판매 통계</li>
+        <li>추가 렌더링 지원</li>
+      </ul>
+
+      <a href="#studio" class="btn">
+        PLUS 플랜 살펴보기
+      </a>
+
+    </article>
+
+    <article class="plan">
+
+      <div class="plan-name">03 / PRO</div>
+
+      <h3>Creator Pro</h3>
+
+      <div class="plan-price">
+        $29.99 <small>/ 월</small>
+      </div>
+
+      <div class="plan-slots">
+        100개 작품 판매 등록
+      </div>
+
+      <ul>
+        <li>PLUS 기능 전체</li>
+        <li>전문 CAD 설계 도구</li>
+        <li>브랜드 및 컬렉션 관리</li>
+        <li>고급 시장 분석</li>
+      </ul>
+
+      <a href="#studio" class="btn btn-outline">
+        PRO 플랜 살펴보기
+      </a>
+
+    </article>
+
+    <article class="plan">
+
+      <div class="plan-name">04 / STUDIO</div>
+
+      <h3>Studio</h3>
+
+      <div class="plan-price">
+        $99.99 <small>/ 월</small>
+      </div>
+
+      <div class="plan-slots">
+        500개 작품 판매 등록
+      </div>
+
+      <ul>
+        <li>PRO 기능 전체</li>
+        <li>팀 공동 디자인 작업</li>
+        <li>독립 브랜드 운영</li>
+        <li>전문 제조 상담</li>
+      </ul>
+
+      <a href="#studio" class="btn btn-outline">
+        STUDIO 플랜 살펴보기
+      </a>
+
+    </article>
+
+  </div>
+
+  <div class="policy">
+
+    <div class="eyebrow">Creator First</div>
+
+    <h3>
+      Create. Sell. Earn.
+    </h3>
+
+    <p>
+      모든 창작자에게 3개 작품 무료 판매 등록 기회를 제공합니다.
+      <br>
+      추가 등록은 유료 멤버십 또는
+      판매 실적에 따른 보상 시스템을 이용합니다.
+      <br>
+      무료 회원과 유료 회원 모두 동일한
+      디자인 및 제조 품질 심사를 받습니다.
+    </p>
+
+  </div>
+
+  <p class="notice">
+    멤버십 가격과 등록 수량은 검토용 제안입니다.
+    현재 실제 가입, 결제 및 판매 기능은 제공되지 않습니다.
+  </p>
+
+</section>
+
+</main>
+
+<!-- ===================================
+     하단 회사 정보
+==================================== -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div>
+
+        <div class="footer-brand">
+          AI WEARABLE<br>
+          STUDIO.
+        </div>
+
+        <p>
+          You design. We manufacture.<br>
+          The world wears. You earn.
+        </p>
+
+        <p>
+          전 세계 창작자의 디자인을 실제 제품으로.
+        </p>
+
+      </div>
+
+      <div>
+
+        <h4>MARKETPLACE</h4>
+
+        <a href="#product-watch">시계</a>
+        <a href="#product-glasses">선글라스</a>
+        <a href="#product-bracelet">팔찌</a>
+        <a href="#product-necklace">목걸이</a>
+        <a href="#product-ring">반지</a>
+
+      </div>
+
+      <div>
+
+        <h4>FOR CREATORS</h4>
+
+        <a href="#studio">디자인 스튜디오</a>
+        <a href="#collection">디자이너 컬렉션</a>
+        <a href="#membership">창작자 멤버십</a>
+
+      </div>
+
+      <div>
+
+        <h4>ABOUT</h4>
+
+        <a href="#process">이용 방법</a>
+        <a href="#process">제조 및 품질 관리</a>
+        <a href="#membership">창작자 수익 공유</a>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <span>
+        © 2026 AI WEARABLE STUDIO
+      </span>
+
+      <span>
+        GLOBAL CREATOR MANUFACTURING PLATFORM
+      </span>
+
+      <span>
+        UI CONCEPT · STATIC PROTOTYPE
+      </span>
+
+    </div>
+
+  </div>
+
+</footer>
+
 </body>
 </html>

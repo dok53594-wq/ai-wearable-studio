@@ -121,7 +121,7 @@
       height: 360px;
       border-radius: 12px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eef2f6 72%, #dde4ee 100%);
+      background: radial-gradient(circle at 50% 42%, #ffffff 0%, #f1f5f9 75%, #e2e8f0 100%);
       border: 1px solid #334155;
       margin-bottom: 14px;
     }
@@ -278,7 +278,7 @@
         <div class="badge" id="modelBadge">선택: AI 선글라스 | M (138mm)</div>
         <div class="hud-bottom">
           <span>드래그: 회전 / 핀치: 확대</span>
-          <span id="styleLabel">스타일: 웨이퍼러 뿔테 블랙</span>
+          <span id="styleLabel">스타일: 웨이페어러 블랙</span>
         </div>
       </div>
 
@@ -453,15 +453,15 @@
 
     let designSpec = {
       prompt: '',
-      shellColor: 0x161920,
-      lensColor: 0x1b3326,
-      roughness: 0.2,
-      metalness: 0.25,
+      shellColor: 0x15181e,
+      lensColor: 0x22382b,
+      roughness: 0.16,
+      metalness: 0.22,
       pattern: 'solid',
       colorKey: 'black',
-      frameThickness: 1.2,
+      frameThickness: 1.15,
       wayfarerRatio: 1.12,
-      styleLabel: '웨이퍼러 뿔테 블랙',
+      styleLabel: '웨이페어러 블랙',
       addonBom: [],
       addonPrice: 0
     };
@@ -529,7 +529,7 @@
       const lower = text.toLowerCase();
 
       let colorKey = 'black';
-      let shellColor = 0x161920;
+      let shellColor = 0x15181e;
       let colorName = '블랙';
 
       if (lower.includes('파란') || lower.includes('파랑') || lower.includes('블루') || lower.includes('네이비')) {
@@ -569,31 +569,31 @@
       }
 
       let frameThickness = 1.15;
-      let wayfarerRatio = 1.1;
-      let shapeName = '웨이퍼러';
+      let wayfarerRatio = 1.12;
+      let shapeName = '웨이페어러';
       if (lower.includes('뿔테') || lower.includes('두꺼') || lower.includes('레이벤')) {
-        frameThickness = 1.35;
-        wayfarerRatio = 1.16;
-        shapeName = '레이벤 뿔테';
+        frameThickness = 1.32;
+        wayfarerRatio = 1.18;
+        shapeName = '웨이페어러 뿔테';
       } else if (lower.includes('얇은') || lower.includes('슬림')) {
         frameThickness = 0.82;
         wayfarerRatio = 1.0;
         shapeName = '슬림';
       }
 
-      let roughness = pattern === 'solid' ? 0.2 : 0.34;
-      let metalness = (colorKey === 'gold' || colorKey === 'silver') && pattern === 'solid' ? 0.82 : 0.18;
+      let roughness = pattern === 'solid' ? 0.16 : 0.3;
+      let metalness = (colorKey === 'gold' || colorKey === 'silver') && pattern === 'solid' ? 0.85 : 0.18;
       let finishName = '';
       if (lower.includes('무광') || lower.includes('매트')) {
-        roughness = 0.68;
+        roughness = 0.65;
         metalness = Math.min(metalness, 0.3);
         finishName = '무광';
       } else if (lower.includes('유광') || lower.includes('글로시')) {
-        roughness = 0.12;
+        roughness = 0.1;
         finishName = '유광';
       }
 
-      let lensColor = 0x1b3326;
+      let lensColor = 0x22382b;
       if (lower.includes('블루 렌즈') || lower.includes('틴트')) lensColor = 0x1e3a5f;
       else if (lower.includes('다크') || lower.includes('스모크')) lensColor = 0x111827;
 
@@ -640,8 +640,8 @@
     const canvas = document.getElementById('canvas3d');
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(35, container.clientWidth / container.clientHeight, 0.05, 100);
-    camera.position.set(-1.3, 0.7, 4.3);
+    const camera = new THREE.PerspectiveCamera(34, container.clientWidth / container.clientHeight, 0.05, 100);
+    camera.position.set(1.35, 0.72, 4.1);
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
@@ -653,12 +653,12 @@
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
 
-    scene.add(new THREE.AmbientLight(0xffffff, 1.5));
-    const dir1 = new THREE.DirectionalLight(0xffffff, 2.2);
-    dir1.position.set(-2.5, 4.5, 5.0);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.6));
+    const dir1 = new THREE.DirectionalLight(0xffffff, 2.3);
+    dir1.position.set(2.5, 4.5, 5.0);
     scene.add(dir1);
-    const dir2 = new THREE.DirectionalLight(0xffffff, 1.4);
-    dir2.position.set(3.5, 2.0, 3.0);
+    const dir2 = new THREE.DirectionalLight(0xffffff, 1.5);
+    dir2.position.set(-3.5, 2.0, 3.0);
     scene.add(dir2);
 
     const rootGroup = new THREE.Group();
@@ -681,25 +681,46 @@
     }
 
     function makeLensMaterial() {
-      return new THREE.MeshStandardMaterial({
+      return new THREE.MeshPhysicalMaterial({
         color: designSpec.lensColor,
-        roughness: 0.12,
-        metalness: 0.15,
+        roughness: 0.08,
+        metalness: 0.05,
+        clearcoat: 0.7,
         transparent: true,
         opacity: xrayOn ? 0.15 : 0.88
       });
     }
 
+    function makeWayfarerShape(wTop, h, taper, cornerR) {
+      const s = new THREE.Shape();
+      const wBot = wTop * (1 - taper);
+      const yTop = h * 0.5;
+      const yBot = -h * 0.5;
+      const r = Math.min(wBot * 0.4, h * 0.28, cornerR);
+
+      s.moveTo(-wTop + r, yTop);
+      s.lineTo(wTop - r, yTop);
+      s.quadraticCurveTo(wTop, yTop, wTop * 0.98, yTop - r);
+      s.lineTo(wBot, yBot + r);
+      s.quadraticCurveTo(wBot, yBot, wBot - r, yBot);
+      s.lineTo(-wBot + r, yBot);
+      s.quadraticCurveTo(-wBot, yBot, -wBot, yBot + r);
+      s.lineTo(-wTop * 0.98, yTop - r);
+      s.quadraticCurveTo(-wTop, yTop, -wTop + r, yTop);
+      return s;
+    }
+
     function buildGlasses() {
       const t = designSpec.frameThickness;
-      const w = 0.56 * designSpec.wayfarerRatio;
-      const h = 0.44;
-      const rimT = 0.075 * t;
-      const depth = 0.09 * t;
+      const wTop = 0.58 * designSpec.wayfarerRatio;
+      const h = 0.46;
+      const taper = 0.18;
+      const rim = 0.072 * t;
+      const depth = 0.085 * t;
 
       const shellMat = makeShellMaterial();
       const lensMat = makeLensMaterial();
-      const rivetMat = new THREE.MeshStandardMaterial({
+      const pinMat = new THREE.MeshStandardMaterial({
         color: 0xf8fafc,
         roughness: 0.15,
         metalness: 0.9,
@@ -707,79 +728,104 @@
         opacity: xrayOn ? 0.22 : 1.0
       });
 
-      const eyeOffset = 0.62 + ((currentFit - 120) / 40) * 0.08;
+      const eyeSpacing = 0.62 + ((currentFit - 120) / 40) * 0.08;
       const g = new THREE.Group();
 
       // 상단 브로우 바
-      const topBar = new THREE.Mesh(
-        new THREE.BoxGeometry(eyeOffset * 2.15, 0.085 * t, depth),
+      const browBar = new THREE.Mesh(
+        new THREE.BoxGeometry(eyeSpacing * 2.1, 0.08 * t, depth),
         shellMat
       );
-      topBar.position.set(0, h * 0.52, 0.72);
-      g.add(topBar);
+      browBar.position.set(0, h * 0.47, 0.76);
+      g.add(browBar);
 
-      // 브릿지
+      // 브릿지 (키홀 느낌)
       const bridge = new THREE.Mesh(
-        new THREE.BoxGeometry(0.22, 0.12 * t, depth * 0.95),
+        new THREE.BoxGeometry(0.22, 0.11 * t, depth * 0.9),
         shellMat
       );
-      bridge.position.set(0, h * 0.28, 0.72);
+      bridge.position.set(0, h * 0.24, 0.76);
       g.add(bridge);
 
+      const outerShape = makeWayfarerShape(wTop, h, taper, 0.13);
+      const innerShape = makeWayfarerShape(
+        Math.max(0.24, wTop - rim),
+        Math.max(0.2, h - rim * 1.15),
+        taper,
+        0.1
+      );
+      outerShape.holes.push(innerShape);
+
+      const rimGeo = new THREE.ExtrudeGeometry(outerShape, {
+        depth,
+        bevelEnabled: true,
+        bevelThickness: 0.014 * t,
+        bevelSize: 0.012 * t,
+        bevelSegments: 3,
+        curveSegments: 24
+      });
+      rimGeo.translate(0, 0, -depth * 0.5);
+
+      const lensGeo = new THREE.ExtrudeGeometry(innerShape, {
+        depth: 0.018,
+        bevelEnabled: false,
+        curveSegments: 24
+      });
+      lensGeo.translate(0, 0, -0.009);
+
       [-1, 1].forEach((side) => {
-        const cx = side * eyeOffset;
-        const cy = 0.02;
+        const lensHolder = new THREE.Group();
+        lensHolder.position.set(side * eyeSpacing, 0.02, 0.76);
+        // 얼굴을 감싸듯 뒤로 살짝 휘는 각도 + 웨이페어러 기울기
+        lensHolder.rotation.y = side * -0.14;
+        lensHolder.rotation.z = side * -0.025;
 
-        // 렌즈 판
-        const lens = new THREE.Mesh(new THREE.BoxGeometry(w * 0.94, h * 0.88, 0.024), lensMat);
-        lens.position.set(cx, cy, 0.72);
-        lens.rotation.z = side * -0.03;
-        g.add(lens);
+        const rimMesh = new THREE.Mesh(rimGeo, shellMat);
+        lensHolder.add(rimMesh);
 
-        // 4면 림 조립 (안정적인 박스/바 조합)
-        const topRim = new THREE.Mesh(new THREE.BoxGeometry(w + rimT, rimT, depth), shellMat);
-        topRim.position.set(cx, cy + h * 0.46, 0.72);
-        topRim.rotation.z = side * -0.03;
-        g.add(topRim);
+        const lensMesh = new THREE.Mesh(lensGeo, lensMat);
+        lensHolder.add(lensMesh);
 
-        const botRim = new THREE.Mesh(new THREE.BoxGeometry(w * 0.9 + rimT, rimT * 0.95, depth), shellMat);
-        botRim.position.set(cx + side * 0.02, cy - h * 0.46, 0.72);
-        botRim.rotation.z = side * -0.03;
-        g.add(botRim);
+        // 코받침
+        const pad = new THREE.Mesh(
+          new THREE.SphereGeometry(0.055 * t, 14, 14),
+          shellMat
+        );
+        pad.scale.set(0.7, 1.3, 0.5);
+        pad.position.set(-side * (wTop * 0.78), -h * 0.22, -0.06);
+        lensHolder.add(pad);
 
-        const outerRim = new THREE.Mesh(new THREE.BoxGeometry(rimT, h + rimT, depth), shellMat);
-        outerRim.position.set(cx + side * (w * 0.5), cy, 0.72);
-        outerRim.rotation.z = side * -0.03;
-        g.add(outerRim);
-
-        const innerRim = new THREE.Mesh(new THREE.BoxGeometry(rimT * 0.85, h + rimT, depth), shellMat);
-        innerRim.position.set(cx - side * (w * 0.48), cy, 0.72);
-        innerRim.rotation.z = side * -0.03;
-        g.add(innerRim);
-
-        // 리벳 핀
-        [-0.05, 0.05].forEach((dy) => {
-          const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, depth + 0.02, 10), rivetMat);
+        // 은색 리벳 핀 2개
+        [-0.045, 0.045].forEach((dy) => {
+          const pin = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.012, 0.012, depth + 0.025, 10),
+            pinMat
+          );
           pin.rotation.x = Math.PI / 2;
-          pin.position.set(cx + side * (w * 0.42), cy + h * 0.34 + dy, 0.72);
-          g.add(pin);
+          pin.position.set(side * (wTop * 0.84), h * 0.34 + dy, 0);
+          lensHolder.add(pin);
         });
 
-        // 힌지 & 템플 다리
-        const hingeX = side * (eyeOffset + w * 0.54);
-        const hinge = new THREE.Mesh(new THREE.BoxGeometry(0.09 * t, 0.12 * t, 0.14), shellMat);
-        hinge.position.set(hingeX, cy + h * 0.34, 0.66);
-        g.add(hinge);
+        g.add(lensHolder);
 
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.045 * t, 0.095 * t, 1.24), shellMat);
-        arm.position.set(hingeX + side * 0.02, cy + h * 0.2, 0.04);
-        arm.rotation.x = 0.08;
-        g.add(arm);
+        // 연속 곡선 다리(템플): 힌지 -> 뒤로 뻗음 -> 귀 뒤로 자연스럽게 휘어 내려옴
+        const startX = side * (eyeSpacing + wTop * 0.94);
+        const startY = h * 0.34;
+        const startZ = 0.68;
 
-        const tip = new THREE.Mesh(new THREE.BoxGeometry(0.042 * t, 0.08 * t, 0.36), shellMat);
-        tip.position.set(hingeX + side * 0.02, -0.14, -0.64);
-        tip.rotation.x = 0.5;
-        g.add(tip);
+        const curve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(startX, startY, startZ),
+          new THREE.Vector3(startX + side * 0.04, startY - 0.02, 0.22),
+          new THREE.Vector3(startX + side * 0.05, startY - 0.08, -0.32),
+          new THREE.Vector3(startX + side * 0.03, startY - 0.26, -0.66),
+          new THREE.Vector3(startX + side * 0.01, startY - 0.46, -0.78)
+        ]);
+
+        const tubeGeo = new THREE.TubeGeometry(curve, 36, 0.045 * t, 14, false);
+        // 다리 옆면이 납작한 안경다리 느낌 나도록 살짝 납작하게 스케일
+        tubeGeo.scale(0.62, 1.15, 1.0);
+        const templeMesh = new THREE.Mesh(tubeGeo, shellMat);
+        g.add(templeMesh);
       });
 
       return g;
@@ -899,12 +945,6 @@
         shellGroup.add(model);
       } catch (err) {
         console.error(err);
-        shellGroup.clear();
-        const safeMesh = new THREE.Mesh(
-          new THREE.BoxGeometry(1.6, 0.4, 0.15),
-          new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.4 })
-        );
-        shellGroup.add(safeMesh);
       }
       updateHud();
     }

@@ -6,15 +6,14 @@
   <title>AI WEARABLE STUDIO</title>
   <style>
     :root {
-      --bg: #0b0d11;
-      --panel: #141820;
-      --panel-2: #1b212c;
-      --line: #2a3242;
-      --text: #f3f5f8;
-      --muted: #9aa4b5;
+      --bg: #0c0f14;
+      --panel: #151922;
+      --panel-2: #1c222e;
+      --line: #2b3446;
+      --text: #f5f7fa;
+      --muted: #9aa5b8;
       --accent: #f5b400;
-      --accent-2: #38bdf8;
-      --ok: #22c55e;
+      --accent-2: #0284c7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -56,7 +55,7 @@
     .btn.active {
       border-color: var(--accent);
       color: var(--accent);
-      background: rgba(245, 180, 0, 0.12);
+      background: rgba(245, 180, 0, 0.14);
     }
     .btn.primary {
       background: var(--accent);
@@ -83,22 +82,24 @@
     }
     .viewer-box {
       position: relative;
-      height: 330px;
+      height: 350px;
       border-radius: 12px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #1d2432 0%, #0d1016 75%);
-      border: 1px solid #222938;
+      background: radial-gradient(circle at 50% 35%, #f4f6f9 0%, #dfe5ee 68%, #cbd4e1 100%);
+      border: 1px solid #334155;
     }
     #canvas3d { width: 100%; height: 100%; display: block; }
     .badge {
       position: absolute;
       top: 10px;
       left: 10px;
-      background: rgba(15, 19, 27, 0.82);
-      border: 1px solid rgba(255,255,255,0.12);
-      padding: 5px 10px;
+      background: rgba(17, 24, 39, 0.86);
+      color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 0.78rem;
+      font-weight: 600;
     }
     .hud-bottom {
       position: absolute;
@@ -108,7 +109,8 @@
       display: flex;
       justify-content: space-between;
       font-size: 0.75rem;
-      color: var(--muted);
+      color: #334155;
+      font-weight: 600;
       pointer-events: none;
     }
     .bom-head {
@@ -118,7 +120,7 @@
       margin-bottom: 8px;
     }
     .bom-head h2 { font-size: 0.95rem; }
-    .bom-ok { color: var(--accent-2); font-size: 0.8rem; font-weight: 600; }
+    .bom-ok { color: #38bdf8; font-size: 0.8rem; font-weight: 600; }
     .bom-list { list-style: none; display: grid; gap: 5px; font-size: 0.86rem; color: #d6dde8; }
     .bom-list li::before { content: "• "; color: var(--accent); }
     .sec-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; color: #e5e9f0; }
@@ -200,10 +202,10 @@
     <div class="card">
       <div class="viewer-box" id="viewerBox">
         <canvas id="canvas3d"></canvas>
-        <div class="badge" id="modelBadge">선택: AI 선글라스 | 핏: 138 mm</div>
+        <div class="badge" id="modelBadge">선택: AI 웨이퍼러 선글라스 | 핏: 138 mm</div>
         <div class="hud-bottom">
           <span>드래그: 회전 / 핀치: 확대</span>
-          <span id="styleLabel">스타일: 건메탈 티타늄</span>
+          <span id="styleLabel">스타일: RB2140F 클래식 블랙 / G-15 그린</span>
         </div>
       </div>
     </div>
@@ -237,7 +239,7 @@
 
     <div class="card">
       <div class="sec-title">3. 원하는 디자인 &amp; AI 기능 설명</div>
-      <textarea id="promptInput" placeholder="예: 무광 블랙 티타늄 프레임, 얇은 템플, 실시간 통역과 음성 비서 기능"></textarea>
+      <textarea id="promptInput" placeholder="예: 웨이퍼러 클래식 블랙, G-15 그린 렌즈, 실시간 통역과 음성 비서 기능"></textarea>
       <button id="applyAiBtn" class="btn light">AI 디자인 &amp; 부품 반영하기</button>
     </div>
 
@@ -273,14 +275,14 @@
 
     const SPECS = {
       glasses: {
-        name: 'AI 선글라스',
+        name: 'AI 웨이퍼러 선글라스',
         fitLabel: '2. 동공 간 거리 / 프레임 폭 (mm)',
         unit: 'mm', min: 120, max: 160, def: 138,
         price: 290,
         bom: [
-          '외관 프레임 하우징 (CNC 티타늄 가공 공장) — 1식',
-          '편광/변색 렌즈 페어 (광학 렌즈 공장) — 2매',
-          'BLE 칩셋 + 듀얼 마이크 + 지향성 스피커 모듈 — 1세트',
+          '웨이퍼러 아세테이트/티타늄 전면 림 & 브릿지 — 1식',
+          'G-15 다크 그린 편광/UV 렌즈 페어 — 2매',
+          'BLE 칩셋 + 빔포밍 듀얼 마이크 + 템플 스피커 — 1세트',
           '템플 내장 초소형 리튬폴리머 배터리 — 1개'
         ]
       },
@@ -327,7 +329,7 @@
         bom: [
           'CNC 펜던트 하우징 & 체인 — 1식',
           '음성 입력 마이크 + AI 코어 모듈 — 1세트',
-          '초소형 배터리 & USB-C/자석 도킹 모듈 — 1개'
+          '초소형 배터리 & 마그네틱 도킹 모듈 — 1개'
         ]
       }
     };
@@ -336,34 +338,35 @@
     let currentFit = 138;
     let currentQty = 1;
     let xrayOn = false;
-    let shellColor = 0x2a303c;
-    let lensColor = 0x101822;
-    let styleName = '건메탈 티타늄';
+    let shellColor = 0x181c22;
+    let lensColor = 0x1b3326;
+    let styleName = 'RB2140F 클래식 블랙 / G-15 그린';
 
     const container = document.getElementById('viewerBox');
     const canvas = document.getElementById('canvas3d');
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(42, container.clientWidth / container.clientHeight, 0.1, 100);
-    camera.position.set(0, 1.0, 4.4);
+    const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 0.1, 100);
+    camera.position.set(0.75, 0.85, 4.1);
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.25;
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
+    controls.target.set(0, 0.05, 0.2);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
-    keyLight.position.set(3, 5, 4);
-    scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.9);
-    rimLight.position.set(-4, 2, -3);
-    scene.add(rimLight);
+    scene.add(new THREE.AmbientLight(0xffffff, 1.05));
+    const frontLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    frontLight.position.set(1.5, 3.5, 5);
+    scene.add(frontLight);
+    const sideLight = new THREE.DirectionalLight(0xe2e8f0, 1.4);
+    sideLight.position.set(-4, 2, 2);
+    scene.add(sideLight);
 
     const rootGroup = new THREE.Group();
     const shellGroup = new THREE.Group();
@@ -375,7 +378,7 @@
     const shellMats = [];
     const lensMats = [];
 
-    function makeShellMat(color = shellColor, roughness = 0.32, metalness = 0.78) {
+    function makeShellMat(color = shellColor, roughness = 0.24, metalness = 0.25) {
       const m = new THREE.MeshStandardMaterial({
         color,
         roughness,
@@ -387,326 +390,25 @@
       return m;
     }
 
+    function makeEdgeLine(geometry, color = 0x64748b) {
+      const edges = new THREE.EdgesGeometry(geometry, 25);
+      const line = new THREE.LineSegments(
+        edges,
+        new THREE.LineBasicMaterial({ color, transparent: true, opacity: xrayOn ? 0.25 : 0.7 })
+      );
+      return line;
+    }
+
     function makeLensMat() {
       const m = new THREE.MeshPhysicalMaterial({
         color: lensColor,
-        roughness: 0.08,
-        metalness: 0.1,
-        transmission: 0.35,
+        roughness: 0.06,
+        metalness: 0.12,
         transparent: true,
-        opacity: xrayOn ? 0.16 : 0.82
+        opacity: xrayOn ? 0.15 : 0.88
       });
       lensMats.push(m);
       return m;
     }
 
-    function buildCoreModule(scale = 1) {
-      coreGroup.clear();
-      const group = new THREE.Group();
-
-      // 메인 PCB 기판
-      const pcb = new THREE.Mesh(
-        new THREE.BoxGeometry(0.95 * scale, 0.06 * scale, 0.42 * scale),
-        new THREE.MeshStandardMaterial({ color: 0x0f5132, roughness: 0.45, metalness: 0.3 })
-      );
-      group.add(pcb);
-
-      // 금속 EMI 쉴드 캔 + 골드 포인트
-      const shield = new THREE.Mesh(
-        new THREE.BoxGeometry(0.46 * scale, 0.09 * scale, 0.32 * scale),
-        new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.22, metalness: 0.9 })
-      );
-      shield.position.set(-0.15 * scale, 0.06 * scale, 0);
-      group.add(shield);
-
-      const goldPin = new THREE.Mesh(
-        new THREE.BoxGeometry(0.14 * scale, 0.08 * scale, 0.16 * scale),
-        new THREE.MeshStandardMaterial({ color: 0xf5b400, roughness: 0.2, metalness: 0.95 })
-      );
-      goldPin.position.set(0.24 * scale, 0.055 * scale, 0);
-      group.add(goldPin);
-
-      // 마이크로 배터리 셀 (앰버/골드 강조)
-      const battery = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.11 * scale, 0.11 * scale, 0.34 * scale, 20),
-        new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.3, metalness: 0.65 })
-      );
-      battery.rotation.z = Math.PI / 2;
-      battery.position.set(0.12 * scale, -0.07 * scale, 0);
-      group.add(battery);
-
-      coreGroup.add(group);
-      coreGroup.visible = xrayOn;
-    }
-
-    function buildGlasses() {
-      shellGroup.clear();
-      shellMats.length = 0;
-      lensMats.length = 0;
-
-      const widthFactor = (currentFit - 120) / 40; // 0 ~ 1
-      const span = 1.65 + widthFactor * 0.42;
-      const halfSpan = span * 0.5;
-      const frameMat = makeShellMat();
-      const accentMat = makeShellMat(0x94a3b8, 0.25, 0.9);
-      const lensMat = makeLensMat();
-
-      // 상단 브로우 바 & 브릿지
-      const browBar = new THREE.Mesh(new THREE.BoxGeometry(span + 0.12, 0.07, 0.09), frameMat);
-      browBar.position.set(0, 0.24, 0.72);
-      shellGroup.add(browBar);
-
-      const bridge = new THREE.Mesh(
-        new THREE.TorusGeometry(0.14, 0.032, 12, 24, Math.PI),
-        frameMat
-      );
-      bridge.rotation.z = Math.PI;
-      bridge.position.set(0, 0.17, 0.73);
-      shellGroup.add(bridge);
-
-      // 좌/우 렌즈 림 & 렌즈 글래스
-      [-1, 1].forEach((side) => {
-        const cx = side * (halfSpan * 0.54);
-
-        const rim = new THREE.Mesh(
-          new THREE.TorusGeometry(0.36, 0.036, 14, 36),
-          frameMat
-        );
-        rim.scale.set(1.25, 0.86, 1);
-        rim.position.set(cx, 0.02, 0.72);
-        shellGroup.add(rim);
-
-        const lens = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.42, 0.42, 0.025, 32),
-          lensMat
-        );
-        lens.rotation.x = Math.PI / 2;
-        lens.scale.set(1.04, 1, 0.74);
-        lens.position.set(cx, 0.02, 0.72);
-        shellGroup.add(lens);
-
-        // 코받침 (노즈 패드)
-        const pad = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 12), accentMat);
-        pad.scale.set(0.7, 1.3, 1.4);
-        pad.position.set(side * 0.11, -0.06, 0.78);
-        shellGroup.add(pad);
-
-        // 템플 암 (힌지에서 뒤로 뻗는 다리)
-        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.055, 1.35), frameMat);
-        arm.position.set(side * (halfSpan + 0.02), 0.12, 0.06);
-        shellGroup.add(arm);
-
-        // 이어 팁 (끝단 살짝 하향)
-        const tip = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.06, 0.34), accentMat);
-        tip.rotation.x = 0.22;
-        tip.position.set(side * (halfSpan + 0.02), 0.06, -0.72);
-        shellGroup.add(tip);
-      });
-
-      buildCoreModule(0.75);
-      coreGroup.position.set(0, 0.24, 0.72);
-    }
-
-    function buildWatch() {
-      shellGroup.clear();
-      shellMats.length = 0;
-      const mat = makeShellMat();
-      const strapMat = makeShellMat(0x1f2937, 0.65, 0.2);
-
-      const caseMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.24, 36), mat);
-      caseMesh.rotation.x = Math.PI / 2;
-      shellGroup.add(caseMesh);
-
-      const dial = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.62, 0.62, 0.26, 36),
-        new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.15, metalness: 0.2 })
-      );
-      dial.rotation.x = Math.PI / 2;
-      shellGroup.add(dial);
-
-      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.14, 16), mat);
-      crown.rotation.z = Math.PI / 2;
-      crown.position.set(0.78, 0.12, 0);
-      shellGroup.add(crown);
-
-      const strapLen = 0.65 + ((currentFit - 140) / 70) * 0.35;
-      [-1, 1].forEach((dir) => {
-        const band = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.06, strapLen), strapMat);
-        band.position.set(0, dir * (0.68 + strapLen * 0.42), -0.15);
-        band.rotation.x = dir * 0.35;
-        shellGroup.add(band);
-      });
-
-      buildCoreModule(0.8);
-      coreGroup.position.set(0, 0, 0.12);
-    }
-
-    function buildBracelet() {
-      shellGroup.clear();
-      shellMats.length = 0;
-      const radius = 0.72 + ((currentFit - 135) / 70) * 0.24;
-      const mat = makeShellMat();
-
-      const cuff = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.09, 18, 48), mat);
-      cuff.rotation.x = Math.PI / 2;
-      shellGroup.add(cuff);
-
-      const sensorNode = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.14, 0.24), mat);
-      sensorNode.position.set(0, 0.05, radius);
-      shellGroup.add(sensorNode);
-
-      buildCoreModule(0.65);
-      coreGroup.position.set(0, 0.08, radius);
-    }
-
-    function buildRing() {
-      shellGroup.clear();
-      shellMats.length = 0;
-      const radius = 0.55 + ((currentFit - 15) / 8) * 0.22;
-      const mat = makeShellMat();
-
-      const band = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.11, 20, 48), mat);
-      band.rotation.x = Math.PI / 3;
-      shellGroup.add(band);
-
-      const crest = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.15, 0.14), mat);
-      crest.rotation.x = Math.PI / 3;
-      crest.position.set(0, radius * 0.5, radius * 0.86);
-      shellGroup.add(crest);
-
-      buildCoreModule(0.5);
-      coreGroup.position.set(0, radius * 0.5, radius * 0.86);
-    }
-
-    function buildNecklace() {
-      shellGroup.clear();
-      shellMats.length = 0;
-      const drop = 0.75 + ((currentFit - 40) / 30) * 0.45;
-      const mat = makeShellMat();
-
-      const chain = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.025, 12, 40), mat);
-      chain.rotation.x = Math.PI / 2;
-      chain.position.set(0, 0.45, 0);
-      shellGroup.add(chain);
-
-      const pendant = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.1, 28), mat);
-      pendant.rotation.x = Math.PI / 2;
-      pendant.position.set(0, 0.45 - drop * 0.55, 0.55);
-      shellGroup.add(pendant);
-
-      buildCoreModule(0.55);
-      coreGroup.position.set(0, 0.45 - drop * 0.55, 0.58);
-    }
-
-    function rebuildModel() {
-      if (currentCat === 'glasses') buildGlasses();
-      else if (currentCat === 'watch') buildWatch();
-      else if (currentCat === 'bracelet') buildBracelet();
-      else if (currentCat === 'ring') buildRing();
-      else buildNecklace();
-      updateHud();
-    }
-
-    function updateHud() {
-      const spec = SPECS[currentCat];
-      document.getElementById('fitTitle').textContent = spec.fitLabel;
-      document.getElementById('fitValue').textContent = `${currentFit} ${spec.unit}`;
-      document.getElementById('modelBadge').textContent = `선택: ${spec.name} | 핏: ${currentFit} ${spec.unit}`;
-      document.getElementById('styleLabel').textContent = `스타일: ${styleName}`;
-
-      const bomList = document.getElementById('bomList');
-      bomList.innerHTML = '';
-      spec.bom.forEach((item) => {
-        const li = document.createElement('li');
-        li.textContent = item;
-        bomList.appendChild(li);
-      });
-
-      document.getElementById('qtyVal').textContent = currentQty;
-      document.getElementById('priceVal').textContent = `$${spec.price * currentQty}`;
-    }
-
-    document.querySelectorAll('.cat-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.cat-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentCat = btn.dataset.cat;
-        const spec = SPECS[currentCat];
-        const slider = document.getElementById('fitSlider');
-        slider.min = spec.min;
-        slider.max = spec.max;
-        slider.value = spec.def;
-        currentFit = spec.def;
-        rebuildModel();
-      });
-    });
-
-    document.getElementById('fitSlider').addEventListener('input', (e) => {
-      currentFit = Number(e.target.value);
-      rebuildModel();
-    });
-
-    document.getElementById('xrayBtn').addEventListener('click', (e) => {
-      xrayOn = !xrayOn;
-      e.target.textContent = `X-Ray 내부 부품 보기: ${xrayOn ? 'ON' : 'OFF'}`;
-      e.target.classList.toggle('active', xrayOn);
-      rebuildModel();
-    });
-
-    document.getElementById('applyAiBtn').addEventListener('click', () => {
-      const text = document.getElementById('promptInput').value.toLowerCase();
-      if (text.includes('골드') || text.includes('금')) {
-        shellColor = 0xd4af37;
-        styleName = '18K 골드 피니시';
-      } else if (text.includes('실버') || text.includes('화이트') || text.includes('스틸')) {
-        shellColor = 0xcbd5e1;
-        styleName = '브러시드 실버 스틸';
-      } else if (text.includes('블루') || text.includes('네이비')) {
-        shellColor = 0x1e3a8a;
-        lensColor = 0x0f172a;
-        styleName = '딥 블루 티타늄';
-      } else {
-        shellColor = 0x262c38;
-        lensColor = 0x0e141d;
-        styleName = '무광 건메탈 티타늄';
-      }
-      rebuildModel();
-    });
-
-    document.getElementById('qtyMinus').addEventListener('click', () => {
-      if (currentQty > 1) {
-        currentQty--;
-        updateHud();
-      }
-    });
-
-    document.getElementById('qtyPlus').addEventListener('click', () => {
-      currentQty++;
-      updateHud();
-    });
-
-    document.getElementById('orderBtn').addEventListener('click', () => {
-      const spec = SPECS[currentCat];
-      const box = document.getElementById('orderStatus');
-      box.classList.remove('hidden');
-      box.textContent = `오더 생성 완료: ${spec.name} ${currentQty}개 (${currentFit}${spec.unit}, ${styleName}) → 하우징 가공·코어 모듈 조립 큐 등록됨`;
-    });
-
-    window.addEventListener('resize', () => {
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
-    });
-
-    rebuildModel();
-
-    function animate() {
-      requestAnimationFrame(animate);
-      rootGroup.rotation.y += 0.005;
-      controls.update();
-      renderer.render(scene, camera);
-    }
-    animate();
-  </script>
-</body>
-</html>
+    function

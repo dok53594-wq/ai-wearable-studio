@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER FIT — AI 웨어러블 커스텀 스튜디오</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen font-sans">
+  <div class="max-w-6xl mx-auto p-4 md:p-6 space-y-6">
+    <!-- 헤더 -->
+    <header class="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-800 pb-4">
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight">AI WEARABLE STUDIO</h1>
+        <p class="text-xs text-zinc-400">신체 치수 맞춤 · 3D 디자인 · 내부 부품(BOM) 자동 구성</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="xrayBtn" class="px-3 py-2 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-semibold">
+          X-Ray 내부 부품 보기: OFF
+        </button>
+      </div>
+    </header>
+
+    <!-- 메인 그리드 (폴드6 대화면에서 좌우 2단으로 잘 보임) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- 왼쪽: 3D 뷰어 & 내부 부품 리스트 -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900 h-[360px] md:h-[440px]">
+          <div id="canvas3d" class="w-full h-full"></div>
+          <div class="absolute top-3 left-3 bg-black/60 backdrop-blur px-3 py-1.5 rounded-full text-xs text-zinc-200" id="fitBadge">
+            선택: AI 선글라스 | 핏 기준: PD 64mm
+          </div>
+          <div class="absolute bottom-3 left-3 right-3 flex justify-between items-center text-[11px] text-zinc-400 pointer-events-none">
+            <span>드래그: 회전 / 핀치: 확대</span>
+            <span id="styleLabel">스타일: 기본 티타늄</span>
+          </div>
+        </div>
+
+        <!-- 내부 코어 부품(BOM) 패널 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold text-zinc-200">내부 탑재 부품 & 공장 배분 (BOM)</h2>
+            <span class="text-xs text-emerald-400">모듈 호환 검증 완료</span>
+          </div>
+          <ul id="bomList" class="space-y-2 text-xs text-zinc-300"></ul>
+        </div>
+      </div>
+
+      <!-- 오른쪽: 카테고리, 치수, 프롬프트, 견적 -->
+      <div class="lg:col-span-5 space-y-4">
+        <!-- 1. 품목 선택 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-4 space-y-3">
+          <label class="block text-xs font-semibold text-zinc-400">1. 웨어러블 종류 선택</label>
+          <div id="categoryButtons" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- 2. 신체 치수 입력 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-4 space-y-3">
+          <div class="flex justify-between items-center">
+            <label class="text-xs font-semibold text-zinc-400" id="measureLabel">2. 신체 측정 치수 (mm)</label>
+            <span class="text-xs text-amber-300 font-mono" id="measureValue">64 mm</span>
+          </div>
+          <input id="measureRange" type="range" min="15" max="200" value="64" class="w-full accent-amber-400" />
+        </div>
+
+        <!-- 3. 텍스트 프롬프트 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-4 space-y-3">
+          <label class="block text-xs font-semibold text-zinc-400">3. 원하는 디자인 & AI 기능 설명</label>
+          <textarea id="promptInput" rows="3" placeholder="예: 무광 블랙 티타늄 프레임, 얇은 템플, 실시간 통역과 음성 비서 기능"
+            class="w-full rounded-xl bg-zinc-950 border border-zinc-700 p-3 text-xs text-zinc-100 focus:outline-none focus:border-amber-400"></textarea>
+          <button id="applyPromptBtn" class="w-full py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-xs font-bold hover:bg-white transition">
+            AI 디자인 & 부품 반영하기
+          </button>
+        </div>
+
+        <!-- 4. 수량 & 견적 결제 -->
+        <div class="rounded-2xl border border-zinc-800 bg-zinc-900/80 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-zinc-400">4. 제작 수량</span>
+            <div class="flex items-center gap-2">
+              <button id="qtyMinus" class="w-7 h-7 rounded-lg bg-zinc-800 text-sm font-bold">-</button>
+              <span id="qtyVal" class="text-sm font-bold w-6 text-center">1</span>
+              <button id="qtyPlus" class="w-7 h-7 rounded-lg bg-zinc-800 text-sm font-bold">+</button>
+            </div>
+          </div>
+          <div class="border-t border-zinc-800 pt-3 flex items-baseline justify-between">
+            <span class="text-xs text-zinc-400">예상 제작 견적</span>
+            <span id="totalPrice" class="text-xl font-extrabold text-amber-400">$290</span>
+          </div>
+          <button id="orderBtn" class="w-full py-3 rounded-xl bg-amber-500 text-zinc-950 text-sm font-extrabold hover:bg-amber-400 transition">
+            주문 & 공장 오더 시뮬레이션
+          </button>
+          <p id="orderStatus" class="text-xs text-emerald-400 hidden"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const SPECS = {
+      glasses: {
+        name: 'AI 선글라스',
+        measureName: '동공 간 거리 / 프레임 폭 (mm)',
+        min: 110, max: 165, def: 138,
+        basePrice: 290,
+        color: 0x27272a,
+        bom: [
+          '외관 프레임 하우징 (CNC 가공 공장) — 1식',
+          '편광/변색 렌즈 페어 (광학 렌즈 공장) — 2매',
+          'BLE 칩셋 + 듀얼 마이크 + 지향성 스피커 모듈 — 1세트',
+          '템플 내장 초소형 리튬폴리머 배터리 — 1개'
+        ]
+      },
+      watch: {
+        name: 'AI 스마트워치',
+        measureName: '손목 둘레 (mm)',
+        min: 130, max: 210, def: 165,
+        basePrice: 320,
+        color: 0x3f3f46,
+        bom: [
+          '맞춤 곡률 워치 케이스 & 러그 (금속 가공 공장) — 1개',
+          '원형 AMOLED 디스플레이 + 터치 레이어 — 1개',
+          'PPG 심박/산소 센서 + 메인 PCB 보드 — 1세트',
+          '손목 실측 길이 스트랩 (스트랩 공장) — 1개'
+        ]
+      },
+      bracelet: {
+        name: 'AI 스마트 팔찌',
+        measureName: '손목 둘레 (mm)',
+        min: 130, max: 210, def: 160,
+        basePrice: 240,
+        color: 0x52525b,
+        bom: [
+          '타원형 뱅글/커프 하우징 (하우징 공장) — 1개',
+          '진동 햅틱 액추에이터 + 생체 센서 모듈 — 1세트',
+          '플렉시블 배터리 & 충전 핀 모듈 — 1개'
+        ]
+      },
+      ring: {
+        name: 'AI 스마트링',
+        measureName: '손가락 내경 둘레 (mm)',
+        min: 46, max: 72, def: 58,
+        basePrice: 260,
+        color: 0x71717a,
+        bom: [
+          '티타늄/세라믹 링 외피 (정밀 가공 공장) — 1개',
+          '초소형 곡면 PCB + 체온/HRV 센서 — 1세트',
+          '방수 레진 인캡슐레이션 & 무선충전 코일 — 1식'
+        ]
+      },
+      necklace: {
+        name: 'AI 목걸이 펜던트',
+        measureName: '목 체인 길이 (cm -> mm 환산)',
+        min: 380, max: 650, def: 480,
+        basePrice: 220,
+        color: 0xa1a1aa,
+        bom: [
+          '커스텀 펜던트 외형 조형물 (조형/도금 공장) — 1개',
+          '원거리 음성인식 마이크 + AI 보이스 코어 보드 — 1세트',
+          '맞춤 길이 체인 & 마그네틱 클립 — 1식'
+        ]
+      }
+    };
+
+    let currentCat = 'glasses';
+    let currentQty = 1;
+    let isXray = false;
+    let customColor = null;
+
+    // Three.js 초기화
+    const container = document.getElementById('canvas3d');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x111113);
+
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 100);
+    camera.position.set(0, 1.2, 3.6);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.1));
+    const dirLight = new THREE.DirectionalLight(0xfff5e0, 1.8);
+    dirLight.position.set(3, 5, 4);
+    scene.add(dirLight);
+
+    const shellGroup = new THREE.Group();
+    const coreGroup = new THREE.Group();
+    scene.add(shellGroup);
+    scene.add(coreGroup);
+
+    function rebuild3D(catKey) {
+      shellGroup.clear();
+      coreGroup.clear();
+
+      const spec = SPECS[catKey];
+      const shellMat = new THREE.MeshStandardMaterial({
+        color: customColor ?? spec.color,
+        metalness: 0.75,
+        roughness: 0.25,
+        transparent: isXray,
+        opacity: isXray ? 0.22 : 1.0
+      });
+
+      const coreMat = new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        metalness: 0.4,
+        roughness: 0.3,
+        emissive: isXray ? 0x78350f : 0x000000
+      });
+
+      // 내부 공통 전자 모듈(PCB/배터리) 시각화
+      const pcb = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.08, 0.45), coreMat);
+      coreGroup.add(pcb);
+
+      if (catKey === 'glasses') {
+        const lLens = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.42, 0.06), shellMat);
+        lLens.position.set(-0.5, 0, 0.5);
+        const rLens = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.42, 0.06), shellMat);
+        rLens.position.set(0.5, 0, 0.5);
+        const lArm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 1.3), shellMat);
+        lArm.position.set(-0.9, 0.05, -0.1);
+        const rArm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 1.3), shellMat);
+        rArm.position.set(0.9, 0.05, -0.1);
+        shellGroup.add(lLens, rLens, lArm, rArm);
+      } else if (catKey === 'watch') {
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.25, 32), shellMat);
+        const strap = new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.14, 16, 40), shellMat);
+        strap.rotation.x = Math.PI / 2;
+        shellGroup.add(body, strap);
+      } else if (catKey === 'bracelet') {
+        const bangle = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.16, 16, 48), shellMat);
+        bangle.rotation.x = Math.PI / 2;
+        bangle.scale.set(1.2, 0.85, 1);
+        shellGroup.add(bangle);
+      } else if (catKey === 'ring') {
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.55, 0.12, 20, 40), shellMat);
+        ring.rotation.x = Math.PI / 2.4;
+        shellGroup.add(ring);
+      } else {
+        const pendant = new THREE.Mesh(new THREE.OctahedronGeometry(0.55, 1), shellMat);
+        const chain = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.04, 12, 40), shellMat);
+        chain.position.y = 0.75;
+        shellGroup.add(pendant, chain);
+      }
+    }
+
+    function renderUI() {
+      const spec = SPECS[currentCat];
+      document.getElementById('measureLabel').textContent = `2. ${spec.measureName}`;
+      const range = document.getElementById('measureRange');
+      range.min = spec.min;
+      range.max = spec.max;
+      range.value = spec.def;
+      document.getElementById('measureValue').textContent = `${spec.def} mm`;
+
+      document.getElementById('fitBadge').textContent = `선택: ${spec.name} | 핏: ${spec.def} mm`;
+
+      const bomUl = document.getElementById('bomList');
+      bomUl.innerHTML = spec.bom.map(item => `<li class="flex items-start gap-2"><span class="text-amber-400">•</span><span>${item}</span></li>`).join('');
+
+      updatePrice();
+      rebuild3D(currentCat);
+    }
+
+    function updatePrice() {
+      const total = SPECS[currentCat].basePrice * currentQty;
+      document.getElementById('qtyVal').textContent = currentQty;
+      document.getElementById('totalPrice').textContent = `$${total}`;
+    }
+
+    // 카테고리 버튼 생성
+    const catWrap = document.getElementById('categoryButtons');
+    Object.entries(SPECS).forEach(([key, val]) => {
+      const btn = document.createElement('button');
+      btn.textContent = val.name.replace('AI ', '');
+      btn.className = 'py-2 px-2 rounded-xl text-xs font-semibold border border-zinc-700 bg-zinc-800/70 hover:border-amber-400 transition';
+      btn.onclick = () => {
+        currentCat = key;
+        customColor = null;
+        document.getElementById('styleLabel').textContent = '스타일: 기본 티타늄';
+        Array.from(catWrap.children).forEach(b => b.classList.remove('border-amber-400', 'bg-amber-500/20'));
+        btn.classList.add('border-amber-400', 'bg-amber-500/20');
+        renderUI();
+      };
+      catWrap.appendChild(btn);
+    });
+    catWrap.firstChild.click();
+
+    document.getElementById('measureRange').oninput = (e) => {
+      const v = e.target.value;
+      document.getElementById('measureValue').textContent = `${v} mm`;
+      document.getElementById('fitBadge').textContent = `선택: ${SPECS[currentCat].name} | 핏: ${v} mm`;
+      const scale = 0.8 + ((v - SPECS[currentCat].min) / (SPECS[currentCat].max - SPECS[currentCat].min)) * 0.45;
+      shellGroup.scale.setScalar(scale);
+    };
+
+    document.getElementById('xrayBtn').onclick = (e) => {
+      isXray = !isXray;
+      e.target.textContent = `X-Ray 내부 부품 보기: ${isXray ? 'ON' : 'OFF'}`;
+      rebuild3D(currentCat);
+    };
+
+    document.getElementById('applyPromptBtn').onclick = () => {
+      const text = document.getElementById('promptInput').value.trim();
+      if (!text) return;
+      if (text.includes('골드') || text.includes('금')) customColor = 0xd4af37;
+      else if (text.includes('블랙') || text.includes('검정')) customColor = 0x18181b;
+      else if (text.includes('실버') || text.includes('은')) customColor = 0xd4d4d8;
+      else customColor = 0x38bdf8;
+      document.getElementById('styleLabel').textContent = `프롬프트 반영: "${text.slice(0, 24)}"`;
+      rebuild3D(currentCat);
+    };
+
+    document.getElementById('qtyMinus').onclick = () => { if (currentQty > 1) { currentQty--; updatePrice(); } };
+    document.getElementById('qtyPlus').onclick = () => { currentQty++; updatePrice(); };
+
+    document.getElementById('orderBtn').onclick = () => {
+      const status = document.getElementById('orderStatus');
+      status.classList.remove('hidden');
+      status.textContent = `오더 생성 완료: ${SPECS[currentCat].name} ${currentQty}개 → 하우징/모듈 공장 자동 배분 및 조립 창고 대기 등록됨.`;
+    };
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      shellGroup.rotation.y += 0.005;
+      coreGroup.rotation.y += 0.005;
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

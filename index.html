@@ -145,10 +145,18 @@
       bottom: 10px;
       display: flex;
       justify-content: space-between;
+      gap: 12px;
       font-size: 0.75rem;
       color: #475569;
       font-weight: 600;
       pointer-events: none;
+    }
+    #styleLabel {
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 62%;
     }
     .cat-grid {
       display: grid;
@@ -256,7 +264,7 @@
     <!-- 1. 최상단: 원하는 디자인 반영 -->
     <div class="card">
       <div class="sec-title">1. 원하는 디자인 &amp; AI 기능 설명</div>
-      <textarea id="promptInput" placeholder="예: 무광 골드 프레임, 그린 렌즈, 실시간 통역과 음성 비서, 수면 센서 추가"></textarea>
+      <textarea id="promptInput" placeholder="예: 레이벤 스타일 뿔테에 호피 무늬, 그린 렌즈, 실시간 통역과 음성 비서 기능"></textarea>
       <button id="applyAiBtn" class="btn light">AI 디자인 &amp; 부품 반영하기</button>
     </div>
 
@@ -359,15 +367,6 @@
   <script type="module">
     import * as THREE from 'three';
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-
-    const MODEL_URLS = {
-      glasses: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SunglassesKhronos/glTF-Binary/SunglassesKhronos.glb',
-      watch: null,
-      bracelet: null,
-      ring: null,
-      necklace: null
-    };
 
     const SPECS = {
       glasses: {
@@ -381,7 +380,7 @@
         ],
         price: 290,
         bom: [
-          '외관 프레임 하우징 (CNC 가공 공장) — 1식',
+          '외관 프레임 하우징 (CNC/아세테이트 가공 공장) — 1식',
           '편광/광학 렌즈 페어 (광학 렌즈 공장) — 2매',
           'BLE 칩셋 + 듀얼 마이크 + 템플 스피커 모듈 — 1세트',
           '템플 내장 초소형 리튬폴리머 배터리 — 1개'
@@ -457,106 +456,156 @@
     let watchStrap = 'S/M';
     let currentQty = 1;
     let xrayOn = false;
-    let loadSeq = 0;
 
-    let aiDesign = {
+    let designSpec = {
       prompt: '',
-      shellColor: null,
-      lensColor: null,
-      roughness: null,
-      metalness: null,
-      styleLabel: '기본 스펙',
+      shellColor: 0x14171d,
+      lensColor: 0x1b3326,
+      roughness: 0.18,
+      metalness: 0.25,
+      pattern: 'solid', // 'solid' | 'leopard' | 'carbon'
+      frameThickness: 1.0, // 0.75 ~ 1.45
+      cornerRound: 0.5, // 0.1 ~ 0.9
+      wayfarerRatio: 1.0, // 0.85 ~ 1.25
+      styleLabel: '웨이퍼러 클래식 블랙 / 그린 렌즈',
       addonBom: [],
       addonPrice: 0
     };
 
-    const container = document.getElementById('viewerBox');
-    const canvas = document.getElementById('canvas3d');
-    const scene = new THREE.Scene();
+    function createPatternTexture(pattern) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 256;
+      const ctx = c.getContext('2d');
 
-    const camera = new THREE.PerspectiveCamera(38, container.clientWidth / container.clientHeight, 0.01, 100);
-    camera.position.set(0, 0.35, 3.2);
+      if (pattern === 'leopard') {
+        ctx.fillStyle = '#b97a3d';
+        ctx.fillRect(0, 0, 256, 256);
+        const spots = [
+          [40, 45, 22], [115, 35, 18], [195, 55, 24],
+          [75, 115, 20], [155, 110, 25], [225, 130, 17],
+          [35, 185, 21], [110, 195, 23], [185, 190, 20], [140, 235, 16]
+        ];
+        spots.forEach(([x, y, r]) => {
+          ctx.fillStyle = '#3b1e0a';
+          ctx.beginPath();
+          ctx.ellipse(x, y, r * 1.15, r * 0.85, 0.4, 0, Math.PI * 2);
+          ctx.fill();
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+          ctx.fillStyle = '#d99b52';
+          ctx.beginPath();
+          ctx.ellipse(x + 2, y - 1, r * 0.58, r * 0.42, 0.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (pattern === 'carbon') {
+        ctx.fillStyle = '#1f242d';
+        ctx.fillRect(0, 0, 256, 256);
+        for (let y = 0; y < 256; y += 16) {
+          for (let x = 0; x < 256; x += 16) {
+            ctx.fillStyle = ((x + y) / 16) % 2 === 0 ? '#2d3542' : '#141820';
+            ctx.fillRect(x, y, 8, 8);
+            ctx.fillStyle = ((x + y) / 16) % 2 === 0 ? '#141820' : '#364152';
+            ctx.fillRect(x + 8, y + 8, 8, 8);
+          }
+        }
+      } else {
+        return null;
+      }
 
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(2, 2);
+      return tex;
+    }
 
-    scene.add(new THREE.AmbientLight(0xffffff, 1.4));
-    const dir1 = new THREE.DirectionalLight(0xffffff, 2.2);
-    dir1.position.set(2.5, 4.5, 4.5);
-    scene.add(dir1);
-    const dir2 = new THREE.DirectionalLight(0xe2e8f0, 1.3);
-    dir2.position.set(-3, 2, -2);
-    scene.add(dir2);
-
-    const rootGroup = new THREE.Group();
-    const shellGroup = new THREE.Group();
-    const coreGroup = new THREE.Group();
-    rootGroup.add(shellGroup);
-    rootGroup.add(coreGroup);
-    scene.add(rootGroup);
-
-    const loader = new GLTFLoader();
-
-    function parsePromptDesign(rawText) {
+    function parsePromptIntoSpec(rawText) {
       const text = rawText.trim();
       const lower = text.toLowerCase();
 
-      let shellColor = null;
-      let colorName = '';
-      if (lower.includes('골드') || lower.includes('금')) {
+      let shellColor = 0x14171d;
+      let colorName = '블랙';
+      let pattern = 'solid';
+
+      if (lower.includes('호피') || lower.includes('레오파드') || lower.includes('표범')) {
+        pattern = 'leopard';
+        shellColor = 0xd99b52;
+        colorName = '호피';
+      } else if (lower.includes('토터스') || lower.includes('거북이')) {
+        pattern = 'leopard';
+        shellColor = 0x7c4a21;
+        colorName = '토터스';
+      } else if (lower.includes('카본')) {
+        pattern = 'carbon';
+        shellColor = 0x2b323d;
+        colorName = '카본';
+      } else if (lower.includes('골드') || lower.includes('금')) {
         shellColor = 0xd4af37;
-        colorName = '18K 골드';
-      } else if (lower.includes('실버') || lower.includes('스틸') || lower.includes('메탈')) {
+        colorName = '골드';
+      } else if (lower.includes('실버') || lower.includes('스틸') || lower.includes('메탈') || lower.includes('티타늄')) {
         shellColor = 0xdbe2ea;
         colorName = '실버 메탈';
       } else if (lower.includes('화이트') || lower.includes('흰색')) {
         shellColor = 0xf1f5f9;
         colorName = '화이트';
-      } else if (lower.includes('브라운') || lower.includes('토터스') || lower.includes('거북이')) {
+      } else if (lower.includes('브라운') || lower.includes('갈색')) {
         shellColor = 0x5c3a21;
-        colorName = '토터스 브라운';
-      } else if (lower.includes('그린') || lower.includes('올리브')) {
+        colorName = '브라운';
+      } else if (lower.includes('그린') || lower.includes('초록')) {
         shellColor = 0x234232;
-        colorName = '딥 그린';
-      } else if (lower.includes('블루') || lower.includes('네이비')) {
+        colorName = '그린';
+      } else if (lower.includes('블루') || lower.includes('파랑') || lower.includes('네이비')) {
         shellColor = 0x1e3a8a;
-        colorName = '딥 블루';
-      } else if (lower.includes('블랙') || lower.includes('검정')) {
-        shellColor = 0x14171d;
-        colorName = '클래식 블랙';
+        colorName = '블루';
       }
 
-      let roughness = null;
-      let metalness = null;
+      let frameThickness = 1.0;
+      let shapeName = '';
+      if (lower.includes('뿔테') || lower.includes('두꺼') || lower.includes('볼드') || lower.includes('웨이퍼러') || lower.includes('레이벤')) {
+        frameThickness = 1.32;
+        shapeName = '뿔테';
+      } else if (lower.includes('얇은') || lower.includes('슬림') || lower.includes('미니멀')) {
+        frameThickness = 0.78;
+        shapeName = '슬림';
+      }
+
+      let cornerRound = 0.5;
+      if (lower.includes('둥근') || lower.includes('라운드') || lower.includes('원형')) {
+        cornerRound = 0.88;
+        shapeName = shapeName || '둥근형';
+      } else if (lower.includes('각진') || lower.includes('스퀘어') || lower.includes('사각')) {
+        cornerRound = 0.15;
+        shapeName = shapeName || '각진형';
+      }
+
+      let wayfarerRatio = 1.0;
+      if (lower.includes('웨이퍼러') || lower.includes('레이벤') || lower.includes('뿔테')) {
+        wayfarerRatio = 1.15;
+      }
+
+      let roughness = pattern === 'solid' ? 0.18 : 0.32;
+      let metalness = (colorName === '골드' || colorName === '실버 메탈') ? 0.85 : 0.2;
       let finishName = '';
       if (lower.includes('무광') || lower.includes('매트')) {
-        roughness = 0.65;
-        metalness = 0.25;
+        roughness = 0.68;
+        metalness = Math.min(metalness, 0.35);
         finishName = '무광';
       } else if (lower.includes('유광') || lower.includes('글로시')) {
-        roughness = 0.12;
-        metalness = 0.35;
+        roughness = 0.1;
         finishName = '유광';
       }
 
-      let lensColor = null;
-      let lensName = '';
-      if (lower.includes('그린 렌즈') || lower.includes('g-15') || lower.includes('그린')) {
-        lensColor = 0x1b3326;
-        lensName = '그린 렌즈';
-      } else if (lower.includes('블루 렌즈') || lower.includes('틴트')) {
+      let lensColor = 0x1b3326;
+      let lensName = '그린 렌즈';
+      if (lower.includes('블루 렌즈') || lower.includes('틴트')) {
         lensColor = 0x1e3a5f;
         lensName = '틴트 렌즈';
-      } else if (lower.includes('스모크') || lower.includes('다크')) {
+      } else if (lower.includes('다크') || lower.includes('스모크') || lower.includes('검정 렌즈')) {
         lensColor = 0x111827;
         lensName = '다크 렌즈';
+      } else if (lower.includes('브라운 렌즈')) {
+        lensColor = 0x452714;
+        lensName = '브라운 렌즈';
       }
 
       const addonBom = [];
@@ -582,395 +631,80 @@
         addonBom.push('초소형 12MP 비전 카메라 모듈 — 1개');
         addonPrice += 45;
       }
+      if (lower.includes('방수')) {
+        addonBom.push('IP68 밀폐 실링 & 방수 커넥터 키트 — 1식');
+        addonPrice += 15;
+      }
 
-      const parts = [finishName, colorName, lensName].filter(Boolean);
+      const parts = [finishName, colorName, shapeName, lensName].filter(Boolean);
       const styleLabel = parts.length
-        ? `${parts.join(' ')}${addonBom.length ? ` · AI옵션 ${addonBom.length}종` : ''}`
-        : (text ? `커스텀 프롬프트 ("${text.slice(0, 18)}")` : '기본 스펙');
+        ? `${parts.join(' ')}${addonBom.length ? ` (+${addonBom.length}기능)` : ''}`
+        : (text ? text.slice(0, 24) : '기본 스펙');
 
-      aiDesign = {
+      designSpec = {
         prompt: text,
         shellColor,
         lensColor,
         roughness,
         metalness,
+        pattern,
+        frameThickness,
+        cornerRound,
+        wayfarerRatio,
         styleLabel,
         addonBom,
         addonPrice
       };
     }
 
-    function buildCoreModule(scale = 1) {
-      coreGroup.clear();
-      const group = new THREE.Group();
+    const container = document.getElementById('viewerBox');
+    const canvas = document.getElementById('canvas3d');
+    const scene = new THREE.Scene();
 
-      const pcb = new THREE.Mesh(
-        new THREE.BoxGeometry(0.9 * scale, 0.05 * scale, 0.32 * scale),
-        new THREE.MeshStandardMaterial({ color: 0x0f766e, roughness: 0.35, metalness: 0.4 })
-      );
-      group.add(pcb);
+    const camera = new THREE.PerspectiveCamera(36, container.clientWidth / container.clientHeight, 0.01, 100);
+    camera.position.set(-1.1, 0.55, 4.1);
 
-      const shield = new THREE.Mesh(
-        new THREE.BoxGeometry(0.4 * scale, 0.08 * scale, 0.24 * scale),
-        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.2, metalness: 0.92 })
-      );
-      shield.position.set(-0.15 * scale, 0.05 * scale, 0);
-      group.add(shield);
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
 
-      const battery = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.09 * scale, 0.09 * scale, 0.3 * scale, 18),
-        new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.28, metalness: 0.7 })
-      );
-      battery.rotation.z = Math.PI / 2;
-      battery.position.set(0.1 * scale, -0.05 * scale, 0);
-      group.add(battery);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
 
-      coreGroup.add(group);
-      coreGroup.visible = xrayOn;
-    }
+    scene.add(new THREE.AmbientLight(0xffffff, 1.4));
+    const dir1 = new THREE.DirectionalLight(0xffffff, 2.2);
+    dir1.position.set(-2.5, 4.2, 5.0);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0xffffff, 1.4);
+    dir2.position.set(3.5, 2.0, 3.0);
+    scene.add(dir2);
 
-    function applyMaterialAndXrayToObject(obj) {
-      obj.traverse((child) => {
-        if (child.isMesh && child.material) {
-          const mats = Array.isArray(child.material) ? child.material : [child.material];
-          mats.forEach((m) => {
-            const matName = (child.name || m.name || '').toLowerCase();
-            if (matName.includes('lens') || matName.includes('glass')) {
-              if (aiDesign.lensColor !== null && m.color) {
-                m.color.setHex(aiDesign.lensColor);
-              }
-            } else {
-              if (aiDesign.shellColor !== null && m.color) {
-                m.color.setHex(aiDesign.shellColor);
-              }
-              if (aiDesign.roughness !== null && 'roughness' in m) {
-                m.roughness = aiDesign.roughness;
-              }
-              if (aiDesign.metalness !== null && 'metalness' in m) {
-                m.metalness = aiDesign.metalness;
-              }
-            }
-            m.transparent = true;
-            m.opacity = xrayOn ? 0.2 : 1.0;
-            m.needsUpdate = true;
-          });
-        }
+    const rootGroup = new THREE.Group();
+    const shellGroup = new THREE.Group();
+    const coreGroup = new THREE.Group();
+    rootGroup.add(shellGroup);
+    rootGroup.add(coreGroup);
+    scene.add(rootGroup);
+
+    function makeShellMaterial() {
+      const tex = createPatternTexture(designSpec.pattern);
+      return new THREE.MeshStandardMaterial({
+        color: tex ? 0xffffff : designSpec.shellColor,
+        map: tex,
+        roughness: designSpec.roughness,
+        metalness: designSpec.metalness,
+        transparent: true,
+        opacity: xrayOn ? 0.22 : 1.0
       });
     }
 
-    function fitAndCenterModel(obj, targetSize = 1.9) {
-      const box = new THREE.Box3().setFromObject(obj);
-      const size = box.getSize(new THREE.Vector3());
-      const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const scale = targetSize / maxDim;
-      obj.scale.multiplyScalar(scale);
-
-      const scaledBox = new THREE.Box3().setFromObject(obj);
-      const center = scaledBox.getCenter(new THREE.Vector3());
-      obj.position.sub(center);
-      controls.target.set(0, 0, 0);
-      controls.update();
-    }
-
-    function buildFallbackWatch() {
-      const g = new THREE.Group();
-      const dialScale = watchDial === 33 ? 0.86 : watchDial === 42 ? 1.1 : 0.98;
-      const bodyMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.25, metalness: 0.85 });
-      const screenMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.12, metalness: 0.3 });
-      const strapMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.6, metalness: 0.15 });
-
-      const caseMesh = new THREE.Mesh(new THREE.BoxGeometry(0.9 * dialScale, 1.06 * dialScale, 0.24), bodyMat);
-      g.add(caseMesh);
-      const screen = new THREE.Mesh(new THREE.BoxGeometry(0.78 * dialScale, 0.94 * dialScale, 0.26), screenMat);
-      g.add(screen);
-      const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.12, 16), bodyMat);
-      crown.rotation.z = Math.PI / 2;
-      crown.position.set(0.49 * dialScale, 0.2 * dialScale, 0);
-      g.add(crown);
-
-      const strapLen = 0.72 + ((currentFit - 140) / 70) * 0.35;
-      [-1, 1].forEach((dir) => {
-        const band = new THREE.Mesh(new THREE.BoxGeometry(0.7 * dialScale, strapLen, 0.06), strapMat);
-        band.position.set(0, dir * (0.52 * dialScale + strapLen * 0.48), -0.04);
-        g.add(band);
-      });
-      return g;
-    }
-
-    function buildFallbackCategory(cat) {
-      if (cat === 'watch') return buildFallbackWatch();
-      const g = new THREE.Group();
-      const mat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.24, metalness: 0.82 });
-
-      if (cat === 'bracelet') {
-        const r = 0.75 + ((currentFit - 14) / 7) * 0.22;
-        const torus = new THREE.Mesh(new THREE.TorusGeometry(r, 0.11, 20, 48), mat);
-        torus.rotation.x = Math.PI / 2.4;
-        g.add(torus);
-      } else if (cat === 'ring') {
-        const r = 0.56 + ((currentFit - 15) / 8) * 0.2;
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.13, 24, 48), mat);
-        ring.rotation.x = Math.PI / 3;
-        g.add(ring);
-      } else if (cat === 'necklace') {
-        const chain = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.025, 14, 48), mat);
-        chain.position.set(0, 0.22, 0);
-        g.add(chain);
-        const pendant = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.08, 32), mat);
-        pendant.rotation.x = Math.PI / 2;
-        pendant.position.set(0, -0.52, 0);
-        g.add(pendant);
-      } else {
-        const frame = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.42, 0.1), mat);
-        g.add(frame);
-      }
-      return g;
-    }
-
-    function rebuildModel() {
-      const seq = ++loadSeq;
-      shellGroup.clear();
-      buildCoreModule(0.75);
-
-      const url = MODEL_URLS[currentCat];
-      if (!url) {
-        const fb = buildFallbackCategory(currentCat);
-        fitAndCenterModel(fb, 1.85);
-        applyMaterialAndXrayToObject(fb);
-        shellGroup.add(fb);
-        updateHud();
-        return;
-      }
-
-      updateHud();
-
-      loader.load(
-        url,
-        (gltf) => {
-          if (seq !== loadSeq) return;
-          shellGroup.clear();
-          const model = gltf.scene;
-          fitAndCenterModel(model, 2.0);
-          applyMaterialAndXrayToObject(model);
-          shellGroup.add(model);
-          updateHud();
-        },
-        undefined,
-        () => {
-          if (seq !== loadSeq) return;
-          shellGroup.clear();
-          const fb = buildFallbackCategory(currentCat);
-          fitAndCenterModel(fb, 1.85);
-          applyMaterialAndXrayToObject(fb);
-          shellGroup.add(fb);
-          updateHud();
-        }
-      );
-    }
-
-    function renderSizeControls() {
-      const spec = SPECS[currentCat];
-      const watchControls = document.getElementById('watchControls');
-      const presetBlock = document.getElementById('presetBlock');
-      const presetRow = document.getElementById('presetRow');
-
-      if (currentCat === 'watch') {
-        watchControls.classList.remove('hidden');
-        presetBlock.classList.add('hidden');
-      } else {
-        watchControls.classList.add('hidden');
-        presetBlock.classList.remove('hidden');
-        presetRow.innerHTML = '';
-        spec.presets.forEach((p) => {
-          const b = document.createElement('button');
-          b.className = 'opt-btn' + (Number(currentFit) === Number(p.val) ? ' active' : '');
-          b.textContent = p.label;
-          b.addEventListener('click', () => {
-            currentFit = p.val;
-            document.getElementById('fitSlider').value = p.val;
-            renderSizeControls();
-            updateHud();
-          });
-          presetRow.appendChild(b);
-        });
-      }
-    }
-
-    function getSizeSummaryText() {
-      const spec = SPECS[currentCat];
-      if (currentCat === 'watch') {
-        return `다이얼 ${watchDial}mm · 스트랩 ${watchStrap} (${currentFit}mm)`;
-      }
-      if (currentCat === 'glasses') {
-        const tag = currentFit <= 133 ? 'S' : currentFit >= 143 ? 'L' : 'M';
-        return `${tag} (${currentFit}mm)`;
-      }
-      return `${currentFit}${spec.unit}`;
-    }
-
-    function getCombinedBom() {
-      return [...SPECS[currentCat].bom, ...aiDesign.addonBom];
-    }
-
-    function getUnitPrice() {
-      return SPECS[currentCat].price + aiDesign.addonPrice;
-    }
-
-    function updateHud() {
-      const spec = SPECS[currentCat];
-      const summary = getSizeSummaryText();
-      const bom = getCombinedBom();
-
-      document.getElementById('fitTitle').textContent = spec.fitLabel;
-      document.getElementById('fitValue').textContent = `${currentFit} ${spec.unit}`;
-      document.getElementById('modelBadge').textContent = `선택: ${spec.name} | ${summary}`;
-      document.getElementById('styleLabel').textContent = `스타일: ${aiDesign.styleLabel}`;
-
-      document.getElementById('bomAddonTag').textContent = aiDesign.addonBom.length
-        ? `AI 옵션 +${aiDesign.addonBom.length}종 반영`
-        : '모듈 호환 검증 완료';
-
-      const bomList = document.getElementById('bomList');
-      bomList.innerHTML = '';
-      bom.forEach((item) => {
-        const li = document.createElement('li');
-        li.textContent = item;
-        bomList.appendChild(li);
-      });
-
-      document.getElementById('qtyVal').textContent = currentQty;
-      document.getElementById('priceVal').textContent = `$${getUnitPrice() * currentQty}`;
-    }
-
-    document.querySelectorAll('.cat-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.cat-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentCat = btn.dataset.cat;
-        const spec = SPECS[currentCat];
-        const slider = document.getElementById('fitSlider');
-        slider.min = spec.min;
-        slider.max = spec.max;
-        slider.step = spec.step;
-        slider.value = spec.def;
-        currentFit = spec.def;
-        renderSizeControls();
-        rebuildModel();
-      });
-    });
-
-    document.querySelectorAll('#dialRow .opt-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#dialRow .opt-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        watchDial = Number(btn.dataset.dial);
-        rebuildModel();
-      });
-    });
-
-    document.querySelectorAll('#strapRow .opt-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#strapRow .opt-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        watchStrap = btn.dataset.strap;
-        currentFit = Number(btn.dataset.val);
-        document.getElementById('fitSlider').value = currentFit;
-        rebuildModel();
-      });
-    });
-
-    document.getElementById('fitSlider').addEventListener('input', (e) => {
-      currentFit = Number(e.target.value);
-      renderSizeControls();
-      if (currentCat !== 'glasses') rebuildModel();
-      else updateHud();
-    });
-
-    document.getElementById('xrayBtn').addEventListener('click', (e) => {
-      xrayOn = !xrayOn;
-      e.target.textContent = `X-Ray 내부 부품 보기: ${xrayOn ? 'ON' : 'OFF'}`;
-      e.target.classList.toggle('active', xrayOn);
-      applyMaterialAndXrayToObject(shellGroup);
-      coreGroup.visible = xrayOn;
-    });
-
-    document.getElementById('applyAiBtn').addEventListener('click', () => {
-      parsePromptDesign(document.getElementById('promptInput').value);
-      applyMaterialAndXrayToObject(shellGroup);
-      updateHud();
-    });
-
-    document.getElementById('qtyMinus').addEventListener('click', () => {
-      if (currentQty > 1) {
-        currentQty--;
-        updateHud();
-      }
-    });
-
-    document.getElementById('qtyPlus').addEventListener('click', () => {
-      currentQty++;
-      updateHud();
-    });
-
-    document.getElementById('orderBtn').addEventListener('click', () => {
-      const spec = SPECS[currentCat];
-      const unitPrice = getUnitPrice();
-      const totalPrice = unitPrice * currentQty;
-      const bom = getCombinedBom();
-
-      const statusBox = document.getElementById('orderStatus');
-      statusBox.classList.remove('hidden');
-      statusBox.textContent = `오더 생성 완료: ${spec.name} ${currentQty}개 (${getSizeSummaryText()}, ${aiDesign.styleLabel}) · 총 $${totalPrice}`;
-
-      const orderPayload = {
-        orderId: `AW-${Date.now().toString().slice(-6)}`,
-        category: currentCat,
-        productName: spec.name,
-        quantity: currentQty,
-        sizing: currentCat === 'watch'
-          ? { dialMm: watchDial, strap: watchStrap, wristMm: currentFit }
-          : { value: currentFit, unit: spec.unit, summary: getSizeSummaryText() },
-        designPrompt: aiDesign.prompt,
-        styleSummary: aiDesign.styleLabel,
-        unitPriceUsd: unitPrice,
-        totalPriceUsd: totalPrice,
-        bom
-      };
-
-      const jsonWrap = document.getElementById('jsonWrap');
-      jsonWrap.classList.remove('hidden');
-      document.getElementById('jsonOutput').textContent = JSON.stringify(orderPayload, null, 2);
-    });
-
-    document.getElementById('copyJsonBtn').addEventListener('click', async () => {
-      const text = document.getElementById('jsonOutput').textContent;
-      try {
-        await navigator.clipboard.writeText(text);
-        document.getElementById('copyJsonBtn').textContent = '복사 완료';
-      } catch {
-        document.getElementById('copyJsonBtn').textContent = '복사 실패';
-      }
-      setTimeout(() => {
-        document.getElementById('copyJsonBtn').textContent = 'JSON 복사';
-      }, 1500);
-    });
-
-    window.addEventListener('resize', () => {
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
-    });
-
-    renderSizeControls();
-    rebuildModel();
-
-    function animate() {
-      requestAnimationFrame(animate);
-      rootGroup.rotation.y += 0.005;
-      controls.update();
-      renderer.render(scene, camera);
-    }
-    animate();
-  </script>
-</body>
-</html>
+    function makeLensMaterial() {
+      return new THREE.MeshPhysicalMaterial({
+        color: designSpec.lensColor,
+        roughness: 0.06,
+        metalness: 0.1,
+        transparent: true,
+        opacity: xrayOn ? 0.15 : 0.9

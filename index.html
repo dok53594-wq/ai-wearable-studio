@@ -41,6 +41,24 @@
     }
     .topbar h1 { font-size: 1.15rem; letter-spacing: 0.04em; }
     .topbar p { color: var(--muted); font-size: 0.85rem; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .sec-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #e5e9f0;
+    }
+    .sub-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
     .btn {
       background: var(--panel-2);
       color: var(--text);
@@ -73,11 +91,25 @@
       padding: 11px;
       font-weight: 700;
     }
-    .card {
-      background: var(--panel);
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      background: var(--panel-2);
       border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 10px;
+      color: var(--text);
+      padding: 10px;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      resize: vertical;
+    }
+    .render-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
     .viewer-box {
       position: relative;
@@ -86,6 +118,7 @@
       overflow: hidden;
       background: radial-gradient(circle at 50% 42%, #ffffff 0%, #eef2f6 72%, #dde4ee 100%);
       border: 1px solid #334155;
+      margin-bottom: 14px;
     }
     #canvas3d { width: 100%; height: 100%; display: block; }
     .badge {
@@ -112,6 +145,42 @@
       font-weight: 600;
       pointer-events: none;
     }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .cat-btn, .opt-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .cat-btn.active, .opt-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(245, 180, 0, 0.13);
+    }
+    .opt-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .slider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .slider-val { color: var(--accent); font-weight: 700; font-size: 0.95rem; }
+    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
     .bom-head {
       display: flex;
       justify-content: space-between;
@@ -122,47 +191,6 @@
     .bom-ok { color: #38bdf8; font-size: 0.8rem; font-weight: 600; }
     .bom-list { list-style: none; display: grid; gap: 5px; font-size: 0.86rem; color: #d6dde8; }
     .bom-list li::before { content: "• "; color: var(--accent); }
-    .sec-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; color: #e5e9f0; }
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 8px;
-    }
-    .cat-btn {
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      color: var(--text);
-      padding: 10px 8px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .cat-btn.active {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: rgba(245, 180, 0, 0.12);
-    }
-    .slider-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-    .slider-val { color: var(--accent); font-weight: 700; font-size: 0.95rem; }
-    input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-    textarea {
-      width: 100%;
-      min-height: 76px;
-      background: var(--panel-2);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      color: var(--text);
-      padding: 10px;
-      font-size: 0.88rem;
-      margin-bottom: 10px;
-      resize: vertical;
-    }
     .order-row {
       display: flex;
       justify-content: space-between;
@@ -193,22 +221,71 @@
     <div class="topbar">
       <div>
         <h1>AI WEARABLE STUDIO</h1>
-        <p>신체 치수 맞춤 · 3D 모델 뷰어 · 내부 부품(BOM) 자동 구성</p>
+        <p>프롬프트 디자인 · 3D 렌더링 툴 · 내부 부품(BOM) 자동 구성</p>
       </div>
-      <button id="xrayBtn" class="btn">X-Ray 내부 부품 보기: OFF</button>
     </div>
 
+    <!-- 1. 최상단: 원하는 디자인 반영 -->
     <div class="card">
+      <div class="sec-title">1. 원하는 디자인 &amp; AI 기능 설명</div>
+      <textarea id="promptInput" placeholder="예: 틴트 렌즈, 다크 프레임, 실시간 통역과 음성 비서 기능"></textarea>
+      <button id="applyAiBtn" class="btn light">AI 디자인 &amp; 부품 반영하기</button>
+    </div>
+
+    <!-- 2. 바로 아래: 렌더링 툴 -->
+    <div class="card">
+      <div class="render-head">
+        <div class="sec-title" style="margin:0;">2. 3D 렌더링 툴 &amp; 사이즈 커스텀</div>
+        <button id="xrayBtn" class="btn">X-Ray 내부 부품 보기: OFF</button>
+      </div>
+
       <div class="viewer-box" id="viewerBox">
         <canvas id="canvas3d"></canvas>
-        <div class="badge" id="modelBadge">선택: AI 선글라스 | 핏: 138 mm</div>
+        <div class="badge" id="modelBadge">선택: AI 선글라스 | M (138mm)</div>
         <div class="hud-bottom">
           <span>드래그: 회전 / 핀치: 확대</span>
           <span id="styleLabel">3D GLB 에셋 로드 대기중...</span>
         </div>
       </div>
+
+      <div class="sub-label">웨어러블 카테고리</div>
+      <div class="cat-grid" id="catGrid">
+        <button class="cat-btn active" data-cat="glasses">선글라스</button>
+        <button class="cat-btn" data-cat="watch">스마트워치</button>
+        <button class="cat-btn" data-cat="bracelet">스마트 팔찌</button>
+        <button class="cat-btn" data-cat="ring">스마트링</button>
+        <button class="cat-btn" data-cat="necklace">목걸이 펜던트</button>
+      </div>
+
+      <!-- 스마트워치 전용: 다이얼 + 스트랩 선택 -->
+      <div id="watchControls" class="hidden">
+        <div class="sub-label">다이얼 사이즈 선택</div>
+        <div class="opt-row" id="dialRow">
+          <button class="opt-btn" data-dial="33">33mm</button>
+          <button class="opt-btn active" data-dial="38">38mm</button>
+          <button class="opt-btn" data-dial="42">42mm</button>
+        </div>
+        <div class="sub-label">스트랩 사이즈 선택</div>
+        <div class="opt-row" id="strapRow">
+          <button class="opt-btn active" data-strap="S/M" data-val="155">S/M (140~175mm)</button>
+          <button class="opt-btn" data-strap="M/L" data-val="185">M/L (170~210mm)</button>
+        </div>
+      </div>
+
+      <!-- 일반 카테고리 프리셋 (선글라스 S/M/L + 수치, 팔찌/목걸이 cm, 링 mm) -->
+      <div id="presetBlock">
+        <div class="sub-label" id="presetLabel">사이즈 프리셋</div>
+        <div class="opt-row" id="presetRow"></div>
+      </div>
+
+      <div class="slider-row">
+        <span class="sub-label" id="fitTitle" style="margin:0;">세부 치수 조정</span>
+        <span class="slider-val" id="fitValue">138 mm</span>
+      </div>
+      <input type="range" id="fitSlider" min="120" max="160" step="1" value="138" />
     </div>
 
+    <!-- 3. BOM -->
     <div class="card">
       <div class="bom-head">
         <h2>내부 탑재 부품 &amp; 공장 배분 (BOM)</h2>
@@ -217,34 +294,10 @@
       <ul class="bom-list" id="bomList"></ul>
     </div>
 
-    <div class="card">
-      <div class="sec-title">1. 웨어러블 종류 선택</div>
-      <div class="cat-grid" id="catGrid">
-        <button class="cat-btn active" data-cat="glasses">선글라스</button>
-        <button class="cat-btn" data-cat="watch">스마트워치</button>
-        <button class="cat-btn" data-cat="bracelet">스마트 팔찌</button>
-        <button class="cat-btn" data-cat="ring">스마트링</button>
-        <button class="cat-btn" data-cat="necklace">목걸이 펜던트</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="slider-row">
-        <span class="sec-title" id="fitTitle" style="margin:0;">2. 동공 간 거리 / 프레임 폭 (mm)</span>
-        <span class="slider-val" id="fitValue">138 mm</span>
-      </div>
-      <input type="range" id="fitSlider" min="120" max="160" value="138" />
-    </div>
-
-    <div class="card">
-      <div class="sec-title">3. 원하는 디자인 &amp; AI 기능 설명</div>
-      <textarea id="promptInput" placeholder="예: 틴트 렌즈, 다크 프레임, 실시간 통역과 음성 비서 기능"></textarea>
-      <button id="applyAiBtn" class="btn light">AI 디자인 &amp; 부품 반영하기</button>
-    </div>
-
+    <!-- 4. 주문 & 견적 -->
     <div class="card">
       <div class="order-row">
-        <span class="sec-title" style="margin:0;">4. 제작 수량</span>
+        <span class="sec-title" style="margin:0;">3. 제작 수량</span>
         <div class="qty-box">
           <button class="qty-btn" id="qtyMinus">-</button>
           <span id="qtyVal" style="font-weight:700; min-width:20px; text-align:center;">1</span>
@@ -273,7 +326,6 @@
     import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-    // 공개 glTF 샘플 3D 모델 URL (필요시 저장소 내 ./models/*.glb 경로로 교체 가능)
     const MODEL_URLS = {
       glasses: 'https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Assets/main/Models/SunglassesKhronos/glTF-Binary/SunglassesKhronos.glb',
       watch: null,
@@ -285,8 +337,13 @@
     const SPECS = {
       glasses: {
         name: 'AI 선글라스',
-        fitLabel: '2. 동공 간 거리 / 프레임 폭 (mm)',
-        unit: 'mm', min: 120, max: 160, def: 138,
+        fitLabel: '프레임 폭 미세 조정 (mm)',
+        unit: 'mm', min: 120, max: 160, step: 1, def: 138,
+        presets: [
+          { label: 'S (130mm)', val: 130 },
+          { label: 'M (138mm)', val: 138 },
+          { label: 'L (146mm)', val: 146 }
+        ],
         price: 290,
         bom: [
           '외관 프레임 하우징 (CNC 가공 공장) — 1식',
@@ -297,8 +354,9 @@
       },
       watch: {
         name: '스마트워치',
-        fitLabel: '2. 손목 둘레 맞춤 (mm)',
-        unit: 'mm', min: 140, max: 210, def: 170,
+        fitLabel: '스트랩 손목 둘레 조정 (mm)',
+        unit: 'mm', min: 140, max: 210, step: 1, def: 155,
+        presets: [],
         price: 340,
         bom: [
           'CNC 메탈 케이스 & 사파이어 크리스탈 — 1식',
@@ -309,8 +367,13 @@
       },
       bracelet: {
         name: '스마트 팔찌',
-        fitLabel: '2. 손목 둘레 핏 (mm)',
-        unit: 'mm', min: 135, max: 205, def: 165,
+        fitLabel: '팔찌 둘레 사이즈 (cm)',
+        unit: 'cm', min: 14.0, max: 21.0, step: 0.5, def: 17.0,
+        presets: [
+          { label: '15.5cm', val: 15.5 },
+          { label: '17.0cm', val: 17.0 },
+          { label: '18.5cm', val: 18.5 }
+        ],
         price: 220,
         bom: [
           '커스텀 밴드 & 힌지 모듈 — 1식',
@@ -321,8 +384,13 @@
       },
       ring: {
         name: '스마트링',
-        fitLabel: '2. 손가락 내경 사이즈 (mm)',
-        unit: 'mm', min: 15, max: 23, def: 18,
+        fitLabel: '손가락 내경 사이즈 (mm)',
+        unit: 'mm', min: 15, max: 23, step: 1, def: 18,
+        presets: [
+          { label: '16mm', val: 16 },
+          { label: '18mm', val: 18 },
+          { label: '20mm', val: 20 }
+        ],
         price: 250,
         bom: [
           '내마모 티타늄/세라믹 링 쉘 — 1개',
@@ -332,8 +400,13 @@
       },
       necklace: {
         name: '목걸이 펜던트',
-        fitLabel: '2. 체인 길이 / 드롭 핏 (cm)',
-        unit: 'cm', min: 40, max: 70, def: 50,
+        fitLabel: '체인 길이 선택 (cm)',
+        unit: 'cm', min: 40, max: 70, step: 1, def: 50,
+        presets: [
+          { label: '45cm', val: 45 },
+          { label: '50cm', val: 50 },
+          { label: '60cm', val: 60 }
+        ],
         price: 260,
         bom: [
           'CNC 펜던트 하우징 & 체인 — 1식',
@@ -345,6 +418,8 @@
 
     let currentCat = 'glasses';
     let currentFit = 138;
+    let watchDial = 38;
+    let watchStrap = 'S/M';
     let currentQty = 1;
     let xrayOn = false;
     let styleName = '3D GLB 모델 로드 중...';
@@ -442,22 +517,24 @@
 
     function buildFallbackWatch() {
       const g = new THREE.Group();
+      const dialScale = watchDial === 33 ? 0.86 : watchDial === 42 ? 1.1 : 0.98;
       const bodyMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.25, metalness: 0.85 });
       const screenMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.12, metalness: 0.3 });
       const strapMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.6, metalness: 0.15 });
 
-      const caseMesh = new THREE.Mesh(new THREE.BoxGeometry(0.92, 1.08, 0.24), bodyMat);
+      const caseMesh = new THREE.Mesh(new THREE.BoxGeometry(0.9 * dialScale, 1.06 * dialScale, 0.24), bodyMat);
       g.add(caseMesh);
-      const screen = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.96, 0.26), screenMat);
+      const screen = new THREE.Mesh(new THREE.BoxGeometry(0.78 * dialScale, 0.94 * dialScale, 0.26), screenMat);
       g.add(screen);
       const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.12, 16), bodyMat);
       crown.rotation.z = Math.PI / 2;
-      crown.position.set(0.5, 0.22, 0);
+      crown.position.set(0.49 * dialScale, 0.2 * dialScale, 0);
       g.add(crown);
 
+      const strapLen = 0.72 + ((currentFit - 140) / 70) * 0.35;
       [-1, 1].forEach((dir) => {
-        const band = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.85, 0.06), strapMat);
-        band.position.set(0, dir * 0.92, -0.04);
+        const band = new THREE.Mesh(new THREE.BoxGeometry(0.7 * dialScale, strapLen, 0.06), strapMat);
+        band.position.set(0, dir * (0.52 * dialScale + strapLen * 0.48), -0.04);
         g.add(band);
       });
       return g;
@@ -469,11 +546,13 @@
       const mat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.24, metalness: 0.82 });
 
       if (cat === 'bracelet') {
-        const torus = new THREE.Mesh(new THREE.TorusGeometry(0.82, 0.11, 20, 48), mat);
+        const r = 0.75 + ((currentFit - 14) / 7) * 0.22;
+        const torus = new THREE.Mesh(new THREE.TorusGeometry(r, 0.11, 20, 48), mat);
         torus.rotation.x = Math.PI / 2.4;
         g.add(torus);
       } else if (cat === 'ring') {
-        const ring = new THREE.Mesh(new THREE.TorusGeometry(0.65, 0.13, 24, 48), mat);
+        const r = 0.56 + ((currentFit - 15) / 8) * 0.2;
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.13, 24, 48), mat);
         ring.rotation.x = Math.PI / 3;
         g.add(ring);
       } else if (cat === 'necklace') {
@@ -502,7 +581,7 @@
         fitAndCenterModel(fb, 1.85);
         applyXrayToObject(fb);
         shellGroup.add(fb);
-        styleName = '3D 스튜디오 뷰어 (GLB 슬롯 연결 가능)';
+        styleName = '3D 스튜디오 뷰어';
         updateHud();
         return;
       }
@@ -530,17 +609,59 @@
           fitAndCenterModel(fb, 1.85);
           applyXrayToObject(fb);
           shellGroup.add(fb);
-          styleName = '오프라인/폴백 3D 모델 표시 중';
+          styleName = '3D 뷰어 표시 중';
           updateHud();
         }
       );
     }
 
+    function renderSizeControls() {
+      const spec = SPECS[currentCat];
+      const watchControls = document.getElementById('watchControls');
+      const presetBlock = document.getElementById('presetBlock');
+      const presetRow = document.getElementById('presetRow');
+
+      if (currentCat === 'watch') {
+        watchControls.classList.remove('hidden');
+        presetBlock.classList.add('hidden');
+      } else {
+        watchControls.classList.add('hidden');
+        presetBlock.classList.remove('hidden');
+        presetRow.innerHTML = '';
+        spec.presets.forEach((p) => {
+          const b = document.createElement('button');
+          b.className = 'opt-btn' + (Number(currentFit) === Number(p.val) ? ' active' : '');
+          b.textContent = p.label;
+          b.addEventListener('click', () => {
+            currentFit = p.val;
+            document.getElementById('fitSlider').value = p.val;
+            renderSizeControls();
+            updateHud();
+          });
+          presetRow.appendChild(b);
+        });
+      }
+    }
+
+    function getSizeSummaryText() {
+      const spec = SPECS[currentCat];
+      if (currentCat === 'watch') {
+        return `다이얼 ${watchDial}mm · 스트랩 ${watchStrap} (${currentFit}mm)`;
+      }
+      if (currentCat === 'glasses') {
+        const tag = currentFit <= 133 ? 'S' : currentFit >= 143 ? 'L' : 'M';
+        return `${tag} (${currentFit}mm)`;
+      }
+      return `${currentFit}${spec.unit}`;
+    }
+
     function updateHud() {
       const spec = SPECS[currentCat];
+      const summary = getSizeSummaryText();
+
       document.getElementById('fitTitle').textContent = spec.fitLabel;
       document.getElementById('fitValue').textContent = `${currentFit} ${spec.unit}`;
-      document.getElementById('modelBadge').textContent = `선택: ${spec.name} | 핏: ${currentFit} ${spec.unit}`;
+      document.getElementById('modelBadge').textContent = `선택: ${spec.name} | ${summary}`;
       document.getElementById('styleLabel').textContent = styleName;
 
       const bomList = document.getElementById('bomList');
@@ -564,15 +685,39 @@
         const slider = document.getElementById('fitSlider');
         slider.min = spec.min;
         slider.max = spec.max;
+        slider.step = spec.step;
         slider.value = spec.def;
         currentFit = spec.def;
+        renderSizeControls();
+        rebuildModel();
+      });
+    });
+
+    document.querySelectorAll('#dialRow .opt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#dialRow .opt-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        watchDial = Number(btn.dataset.dial);
+        rebuildModel();
+      });
+    });
+
+    document.querySelectorAll('#strapRow .opt-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#strapRow .opt-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        watchStrap = btn.dataset.strap;
+        currentFit = Number(btn.dataset.val);
+        document.getElementById('fitSlider').value = currentFit;
         rebuildModel();
       });
     });
 
     document.getElementById('fitSlider').addEventListener('input', (e) => {
       currentFit = Number(e.target.value);
-      updateHud();
+      renderSizeControls();
+      if (currentCat !== 'glasses') rebuildModel();
+      else updateHud();
     });
 
     document.getElementById('xrayBtn').addEventListener('click', (e) => {
@@ -585,7 +730,7 @@
 
     document.getElementById('applyAiBtn').addEventListener('click', () => {
       const text = document.getElementById('promptInput').value.trim();
-      styleName = text ? `AI 커스텀 스펙 적용: "${text.slice(0, 24)}"` : 'AI 커스텀 스펙 적용 완료';
+      styleName = text ? `AI 스펙 적용: "${text.slice(0, 24)}"` : 'AI 스펙 적용 완료';
       updateHud();
     });
 
@@ -605,7 +750,7 @@
       const spec = SPECS[currentCat];
       const box = document.getElementById('orderStatus');
       box.classList.remove('hidden');
-      box.textContent = `오더 생성 완료: ${spec.name} ${currentQty}개 (${currentFit}${spec.unit}) → 하우징 가공·코어 모듈 조립 큐 등록됨`;
+      box.textContent = `오더 생성 완료: ${spec.name} ${currentQty}개 (${getSizeSummaryText()}) → 하우징 가공·코어 모듈 조립 큐 등록됨`;
     });
 
     window.addEventListener('resize', () => {
@@ -614,6 +759,7 @@
       renderer.setSize(container.clientWidth, container.clientHeight);
     });
 
+    renderSizeControls();
     rebuildModel();
 
     function animate() {

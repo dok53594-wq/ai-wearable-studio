@@ -91,6 +91,11 @@
       padding: 11px;
       font-weight: 700;
     }
+    .btn.sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
     textarea {
       width: 100%;
       min-height: 76px;
@@ -213,6 +218,29 @@
       color: #bbf7d0;
       font-size: 0.84rem;
     }
+    .json-wrap {
+      margin-top: 10px;
+      background: #0b0e14;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .json-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
     .hidden { display: none; }
   </style>
 </head>
@@ -228,7 +256,7 @@
     <!-- 1. 최상단: 원하는 디자인 반영 -->
     <div class="card">
       <div class="sec-title">1. 원하는 디자인 &amp; AI 기능 설명</div>
-      <textarea id="promptInput" placeholder="예: 틴트 렌즈, 다크 프레임, 실시간 통역과 음성 비서 기능"></textarea>
+      <textarea id="promptInput" placeholder="예: 무광 골드 프레임, 그린 렌즈, 실시간 통역과 음성 비서, 수면 센서 추가"></textarea>
       <button id="applyAiBtn" class="btn light">AI 디자인 &amp; 부품 반영하기</button>
     </div>
 
@@ -244,7 +272,7 @@
         <div class="badge" id="modelBadge">선택: AI 선글라스 | M (138mm)</div>
         <div class="hud-bottom">
           <span>드래그: 회전 / 핀치: 확대</span>
-          <span id="styleLabel">3D GLB 에셋 로드 대기중...</span>
+          <span id="styleLabel">스타일: 기본 스펙</span>
         </div>
       </div>
 
@@ -272,7 +300,7 @@
         </div>
       </div>
 
-      <!-- 일반 카테고리 프리셋 (선글라스 S/M/L + 수치, 팔찌/목걸이 cm, 링 mm) -->
+      <!-- 일반 카테고리 프리셋 -->
       <div id="presetBlock">
         <div class="sub-label" id="presetLabel">사이즈 프리셋</div>
         <div class="opt-row" id="presetRow"></div>
@@ -289,7 +317,7 @@
     <div class="card">
       <div class="bom-head">
         <h2>내부 탑재 부품 &amp; 공장 배분 (BOM)</h2>
-        <span class="bom-ok">모듈 호환 검증 완료</span>
+        <span class="bom-ok" id="bomAddonTag">기본 모듈 구성</span>
       </div>
       <ul class="bom-list" id="bomList"></ul>
     </div>
@@ -310,6 +338,13 @@
       </div>
       <button id="orderBtn" class="btn primary">주문 &amp; 공장 오더 시뮬레이션</button>
       <div id="orderStatus" class="status-box hidden"></div>
+      <div id="jsonWrap" class="json-wrap hidden">
+        <div class="json-head">
+          <span>공장 발주 명세 (JSON)</span>
+          <button id="copyJsonBtn" class="btn sm">JSON 복사</button>
+        </div>
+        <pre id="jsonOutput"></pre>
+      </div>
     </div>
   </div>
 
@@ -422,8 +457,18 @@
     let watchStrap = 'S/M';
     let currentQty = 1;
     let xrayOn = false;
-    let styleName = '3D GLB 모델 로드 중...';
     let loadSeq = 0;
+
+    let aiDesign = {
+      prompt: '',
+      shellColor: null,
+      lensColor: null,
+      roughness: null,
+      metalness: null,
+      styleLabel: '기본 스펙',
+      addonBom: [],
+      addonPrice: 0
+    };
 
     const container = document.getElementById('viewerBox');
     const canvas = document.getElementById('canvas3d');
@@ -459,6 +504,102 @@
 
     const loader = new GLTFLoader();
 
+    function parsePromptDesign(rawText) {
+      const text = rawText.trim();
+      const lower = text.toLowerCase();
+
+      let shellColor = null;
+      let colorName = '';
+      if (lower.includes('골드') || lower.includes('금')) {
+        shellColor = 0xd4af37;
+        colorName = '18K 골드';
+      } else if (lower.includes('실버') || lower.includes('스틸') || lower.includes('메탈')) {
+        shellColor = 0xdbe2ea;
+        colorName = '실버 메탈';
+      } else if (lower.includes('화이트') || lower.includes('흰색')) {
+        shellColor = 0xf1f5f9;
+        colorName = '화이트';
+      } else if (lower.includes('브라운') || lower.includes('토터스') || lower.includes('거북이')) {
+        shellColor = 0x5c3a21;
+        colorName = '토터스 브라운';
+      } else if (lower.includes('그린') || lower.includes('올리브')) {
+        shellColor = 0x234232;
+        colorName = '딥 그린';
+      } else if (lower.includes('블루') || lower.includes('네이비')) {
+        shellColor = 0x1e3a8a;
+        colorName = '딥 블루';
+      } else if (lower.includes('블랙') || lower.includes('검정')) {
+        shellColor = 0x14171d;
+        colorName = '클래식 블랙';
+      }
+
+      let roughness = null;
+      let metalness = null;
+      let finishName = '';
+      if (lower.includes('무광') || lower.includes('매트')) {
+        roughness = 0.65;
+        metalness = 0.25;
+        finishName = '무광';
+      } else if (lower.includes('유광') || lower.includes('글로시')) {
+        roughness = 0.12;
+        metalness = 0.35;
+        finishName = '유광';
+      }
+
+      let lensColor = null;
+      let lensName = '';
+      if (lower.includes('그린 렌즈') || lower.includes('g-15') || lower.includes('그린')) {
+        lensColor = 0x1b3326;
+        lensName = '그린 렌즈';
+      } else if (lower.includes('블루 렌즈') || lower.includes('틴트')) {
+        lensColor = 0x1e3a5f;
+        lensName = '틴트 렌즈';
+      } else if (lower.includes('스모크') || lower.includes('다크')) {
+        lensColor = 0x111827;
+        lensName = '다크 렌즈';
+      }
+
+      const addonBom = [];
+      let addonPrice = 0;
+
+      if (lower.includes('통역') || lower.includes('번역')) {
+        addonBom.push('실시간 양방향 AI 통역 DSP 모듈 — 1세트');
+        addonPrice += 35;
+      }
+      if (lower.includes('음성') || lower.includes('비서') || lower.includes('ai')) {
+        addonBom.push('노이즈 캔슬링 AI 음성 비서 코어 — 1세트');
+        addonPrice += 25;
+      }
+      if (lower.includes('센서') || lower.includes('헬스') || lower.includes('심박') || lower.includes('수면')) {
+        addonBom.push('멀티 바이오(심박/수면/체온) 센서 보드 — 1세트');
+        addonPrice += 30;
+      }
+      if (lower.includes('배터리') || lower.includes('대용량')) {
+        addonBom.push('고밀도 확장 배터리 셀 업그레이드 — 1개');
+        addonPrice += 20;
+      }
+      if (lower.includes('카메라') || lower.includes('비전')) {
+        addonBom.push('초소형 12MP 비전 카메라 모듈 — 1개');
+        addonPrice += 45;
+      }
+
+      const parts = [finishName, colorName, lensName].filter(Boolean);
+      const styleLabel = parts.length
+        ? `${parts.join(' ')}${addonBom.length ? ` · AI옵션 ${addonBom.length}종` : ''}`
+        : (text ? `커스텀 프롬프트 ("${text.slice(0, 18)}")` : '기본 스펙');
+
+      aiDesign = {
+        prompt: text,
+        shellColor,
+        lensColor,
+        roughness,
+        metalness,
+        styleLabel,
+        addonBom,
+        addonPrice
+      };
+    }
+
     function buildCoreModule(scale = 1) {
       coreGroup.clear();
       const group = new THREE.Group();
@@ -488,11 +629,27 @@
       coreGroup.visible = xrayOn;
     }
 
-    function applyXrayToObject(obj) {
+    function applyMaterialAndXrayToObject(obj) {
       obj.traverse((child) => {
         if (child.isMesh && child.material) {
           const mats = Array.isArray(child.material) ? child.material : [child.material];
           mats.forEach((m) => {
+            const matName = (child.name || m.name || '').toLowerCase();
+            if (matName.includes('lens') || matName.includes('glass')) {
+              if (aiDesign.lensColor !== null && m.color) {
+                m.color.setHex(aiDesign.lensColor);
+              }
+            } else {
+              if (aiDesign.shellColor !== null && m.color) {
+                m.color.setHex(aiDesign.shellColor);
+              }
+              if (aiDesign.roughness !== null && 'roughness' in m) {
+                m.roughness = aiDesign.roughness;
+              }
+              if (aiDesign.metalness !== null && 'metalness' in m) {
+                m.metalness = aiDesign.metalness;
+              }
+            }
             m.transparent = true;
             m.opacity = xrayOn ? 0.2 : 1.0;
             m.needsUpdate = true;
@@ -579,14 +736,12 @@
       if (!url) {
         const fb = buildFallbackCategory(currentCat);
         fitAndCenterModel(fb, 1.85);
-        applyXrayToObject(fb);
+        applyMaterialAndXrayToObject(fb);
         shellGroup.add(fb);
-        styleName = '3D 스튜디오 뷰어';
         updateHud();
         return;
       }
 
-      styleName = '3D GLB 모델 불러오는 중...';
       updateHud();
 
       loader.load(
@@ -596,9 +751,8 @@
           shellGroup.clear();
           const model = gltf.scene;
           fitAndCenterModel(model, 2.0);
-          applyXrayToObject(model);
+          applyMaterialAndXrayToObject(model);
           shellGroup.add(model);
-          styleName = '실제 3D GLB 모델 로드 완료';
           updateHud();
         },
         undefined,
@@ -607,9 +761,8 @@
           shellGroup.clear();
           const fb = buildFallbackCategory(currentCat);
           fitAndCenterModel(fb, 1.85);
-          applyXrayToObject(fb);
+          applyMaterialAndXrayToObject(fb);
           shellGroup.add(fb);
-          styleName = '3D 뷰어 표시 중';
           updateHud();
         }
       );
@@ -655,25 +808,38 @@
       return `${currentFit}${spec.unit}`;
     }
 
+    function getCombinedBom() {
+      return [...SPECS[currentCat].bom, ...aiDesign.addonBom];
+    }
+
+    function getUnitPrice() {
+      return SPECS[currentCat].price + aiDesign.addonPrice;
+    }
+
     function updateHud() {
       const spec = SPECS[currentCat];
       const summary = getSizeSummaryText();
+      const bom = getCombinedBom();
 
       document.getElementById('fitTitle').textContent = spec.fitLabel;
       document.getElementById('fitValue').textContent = `${currentFit} ${spec.unit}`;
       document.getElementById('modelBadge').textContent = `선택: ${spec.name} | ${summary}`;
-      document.getElementById('styleLabel').textContent = styleName;
+      document.getElementById('styleLabel').textContent = `스타일: ${aiDesign.styleLabel}`;
+
+      document.getElementById('bomAddonTag').textContent = aiDesign.addonBom.length
+        ? `AI 옵션 +${aiDesign.addonBom.length}종 반영`
+        : '모듈 호환 검증 완료';
 
       const bomList = document.getElementById('bomList');
       bomList.innerHTML = '';
-      spec.bom.forEach((item) => {
+      bom.forEach((item) => {
         const li = document.createElement('li');
         li.textContent = item;
         bomList.appendChild(li);
       });
 
       document.getElementById('qtyVal').textContent = currentQty;
-      document.getElementById('priceVal').textContent = `$${spec.price * currentQty}`;
+      document.getElementById('priceVal').textContent = `$${getUnitPrice() * currentQty}`;
     }
 
     document.querySelectorAll('.cat-btn').forEach((btn) => {
@@ -724,13 +890,13 @@
       xrayOn = !xrayOn;
       e.target.textContent = `X-Ray 내부 부품 보기: ${xrayOn ? 'ON' : 'OFF'}`;
       e.target.classList.toggle('active', xrayOn);
-      applyXrayToObject(shellGroup);
+      applyMaterialAndXrayToObject(shellGroup);
       coreGroup.visible = xrayOn;
     });
 
     document.getElementById('applyAiBtn').addEventListener('click', () => {
-      const text = document.getElementById('promptInput').value.trim();
-      styleName = text ? `AI 스펙 적용: "${text.slice(0, 24)}"` : 'AI 스펙 적용 완료';
+      parsePromptDesign(document.getElementById('promptInput').value);
+      applyMaterialAndXrayToObject(shellGroup);
       updateHud();
     });
 
@@ -748,9 +914,45 @@
 
     document.getElementById('orderBtn').addEventListener('click', () => {
       const spec = SPECS[currentCat];
-      const box = document.getElementById('orderStatus');
-      box.classList.remove('hidden');
-      box.textContent = `오더 생성 완료: ${spec.name} ${currentQty}개 (${getSizeSummaryText()}) → 하우징 가공·코어 모듈 조립 큐 등록됨`;
+      const unitPrice = getUnitPrice();
+      const totalPrice = unitPrice * currentQty;
+      const bom = getCombinedBom();
+
+      const statusBox = document.getElementById('orderStatus');
+      statusBox.classList.remove('hidden');
+      statusBox.textContent = `오더 생성 완료: ${spec.name} ${currentQty}개 (${getSizeSummaryText()}, ${aiDesign.styleLabel}) · 총 $${totalPrice}`;
+
+      const orderPayload = {
+        orderId: `AW-${Date.now().toString().slice(-6)}`,
+        category: currentCat,
+        productName: spec.name,
+        quantity: currentQty,
+        sizing: currentCat === 'watch'
+          ? { dialMm: watchDial, strap: watchStrap, wristMm: currentFit }
+          : { value: currentFit, unit: spec.unit, summary: getSizeSummaryText() },
+        designPrompt: aiDesign.prompt,
+        styleSummary: aiDesign.styleLabel,
+        unitPriceUsd: unitPrice,
+        totalPriceUsd: totalPrice,
+        bom
+      };
+
+      const jsonWrap = document.getElementById('jsonWrap');
+      jsonWrap.classList.remove('hidden');
+      document.getElementById('jsonOutput').textContent = JSON.stringify(orderPayload, null, 2);
+    });
+
+    document.getElementById('copyJsonBtn').addEventListener('click', async () => {
+      const text = document.getElementById('jsonOutput').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById('copyJsonBtn').textContent = '복사 완료';
+      } catch {
+        document.getElementById('copyJsonBtn').textContent = '복사 실패';
+      }
+      setTimeout(() => {
+        document.getElementById('copyJsonBtn').textContent = 'JSON 복사';
+      }, 1500);
     });
 
     window.addEventListener('resize', () => {

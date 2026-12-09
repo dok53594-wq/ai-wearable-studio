@@ -4,1913 +4,936 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI WEARABLE STUDIO</title>
+<title>AI WEARABLE STUDIO | Make it yours</title>
 
 <style>
-:root {
-  --bg: #f8f7f3;
-  --white: #ffffff;
-  --dark: #242722;
-  --green: #243d34;
-  --gold: #b49a65;
-  --muted: #7c7e75;
-  --line: #deded5;
+:root{
+  --bg:#0d1014;
+  --panel:#151a20;
+  --line:#303841;
+  --ink:#f3f4f0;
+  --muted:#a3adb8;
+  --gold:#e0bd80;
+  --green:#a5ceb8;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--bg);
-  color: var(--dark);
-  font-family: Arial, "Noto Sans KR", sans-serif;
-  line-height: 1.6;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-}
-
-img, svg {
-  width: 100%;
-  display: block;
-}
-
-.container {
-  width: 92%;
-  max-width: 1440px;
-  margin: auto;
-}
-
-.announcement {
-  padding: 10px 15px;
-  background: var(--green);
-  color: white;
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-align: center;
-}
-
-header {
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-}
-
-.nav {
-  min-height: 85px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  line-height: 1.3;
-}
-
-.logo-mark {
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--dark);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font: italic 29px Georgia, serif;
-}
-
-nav {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  font-size: 12px;
-}
-
-nav a {
-  white-space: nowrap;
-}
-
-nav a:hover {
-  color: var(--gold);
-}
-
-.nav-actions {
-  display: flex;
-  gap: 16px;
-  align-items: center;
-  font-size: 12px;
-}
-
-.btn {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  padding: 14px 22px;
-  min-height: 44px;
-  background: var(--dark);
-  color: white;
-  border: 1px solid var(--dark);
-  font-size: 12px;
-  letter-spacing: 1px;
-  transition: .25s;
-}
-
-.btn:hover {
-  background: var(--green);
-}
-
-.btn-outline {
-  background: transparent;
-  color: var(--dark);
-}
-
-.btn-outline:hover {
-  background: #deded5;
-}
-
-.btn-white {
-  background: #ffffff;
-  color: var(--green);
-  border-color: white;
-}
-
-.btn-white:hover {
-  background: #e4e4da;
-}
-
-.eyebrow {
-  font-size: 10px;
-  letter-spacing: 3px;
-  font-weight: 700;
-  color: var(--muted);
-  margin-bottom: 15px;
-  text-transform: uppercase;
-}
-
-.hero {
-  margin-top: 24px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: #ebe8df;
-  min-height: 560px;
-  overflow: hidden;
-}
-
-.hero-copy {
-  padding: 60px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  flex-direction: column;
-}
-
-.hero h1 {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(48px, 6vw, 90px);
-  line-height: .99;
-  letter-spacing: -4px;
-}
-
-.hero h1 em {
-  color: #526557;
-  font-weight: 400;
-}
-
-.hero p {
-  color: #65685f;
-  font-size: 14px;
-  line-height: 1.9;
-  margin: 26px 0;
-  max-width: 420px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.hero-visual {
-  position: relative;
-  background: radial-gradient(
-    ellipse at center,
-    #f2eee5,
-    #c8c0ae
-  );
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 350px;
-  overflow: hidden;
-}
-
-.hero-visual svg {
-  width: 85%;
-  height: 90%;
-  max-height: 540px;
-  filter: drop-shadow(15px 20px 20px #00000025);
-}
-
-.hero-number {
-  position: absolute;
-  right: 25px;
-  top: 25px;
-  font-size: 11px;
-  letter-spacing: 2px;
-  border: 1px solid #77796c;
-  padding: 9px 13px;
-}
-
-.hero-caption {
-  position: absolute;
-  bottom: 22px;
-  left: 25px;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-bottom: 1px solid var(--line);
-  padding: 24px 0;
-}
-
-.feature {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 15px;
-  font-size: 12px;
-}
-
-.feature + .feature {
-  border-left: 1px solid var(--line);
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 
-.feature span {
-  color: var(--gold);
-  font-family: Georgia, serif;
-  font-size: 25px;
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:14px/1.6 Arial,"Noto Sans KR",sans-serif;
 }
 
-.feature small {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-section.content {
-  padding-top: 75px;
-}
-
-.section-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 15px;
-  margin-bottom: 25px;
-}
-
-.section-header h2 {
-  font-family: Georgia, serif;
-  font-size: clamp(34px, 4vw, 54px);
-  font-weight: 400;
-  letter-spacing: -1.8px;
-  line-height: 1.2;
-}
-
-.section-header p {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 9px;
-}
-
-.text-link {
-  font-size: 12px;
-  border-bottom: 1px solid var(--dark);
-  padding-bottom: 4px;
-  white-space: nowrap;
-}
-
-.categories {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 14px;
-}
-
-.category {
-  min-width: 0;
-}
-
-.category-image {
-  aspect-ratio: 1 / 1;
-  background: #e8e5dd;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.category-image svg {
-  height: 88%;
-  width: 88%;
-  transition: transform .4s;
-}
-
-.category:hover svg {
-  transform: scale(1.08);
-}
-
-.category-info {
-  padding: 13px 0;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-}
-
-.category-info small {
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 1.5px;
-}
-
-.category-info h3 {
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.collection {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px 18px;
-}
-
-.product {
-  min-width: 0;
-}
-
-.product-image {
-  aspect-ratio: 1.3;
-  position: relative;
-  background: radial-gradient(
-    ellipse at center,
-    #f1eee7,
-    #dcd7cd
-  );
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.product-image svg {
-  width: 80%;
-  height: 85%;
-  filter: drop-shadow(7px 12px 9px #00000016);
-  transition: transform .4s;
-}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button,select,input[type=range]{cursor:pointer}
+button{color:inherit}
 
-.product:hover .product-image svg {
-  transform: scale(1.07);
+button:focus-visible,
+a:focus-visible,
+canvas:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
 }
 
-.product-tag {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 5px 9px;
-  font-size: 10px;
-  background: #ffffffdd;
-}
-
-.product-heart {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  font-size: 22px;
-}
-
-.product-info {
-  padding: 15px 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.designer {
-  font-size: 10px;
-  letter-spacing: 1px;
-  color: var(--muted);
-}
-
-.product-info h3 {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  font-size: 19px;
-  margin: 5px 0;
-}
-
-.product-info p {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.product-info small {
-  color: var(--muted);
-  font-weight: 400;
-  font-size: 10px;
-}
-
-.creator-banner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  background: var(--green);
-  color: white;
-  margin-top: 75px;
-}
-
-.creator-copy {
-  padding: 55px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-}
-
-.creator-copy .eyebrow {
-  color: #b4c1b1;
-}
-
-.creator-copy h2 {
-  font-family: Georgia, serif;
-  font-weight: 400;
-  font-size: clamp(40px, 5vw, 70px);
-  line-height: 1.05;
-  letter-spacing: -2px;
-}
-
-.creator-copy p {
-  color: #c8d1c5;
-  margin: 24px 0;
-  font-size: 14px;
-  line-height: 1.9;
-}
-
-.creator-visual {
-  background: #cbd1c4;
-  padding: 35px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.studio-preview {
-  background: #f8f7f3;
-  color: var(--dark);
-  width: 100%;
-  box-shadow: 0 15px 40px #00000025;
-}
+button:disabled{opacity:.45;cursor:not-allowed}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:400;line-height:1.12}
 
-.studio-header {
-  display: flex;
-  justify-content: space-between;
-  padding: 13px;
-  border-bottom: 1px solid var(--line);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1px;
+h1{
+  font:clamp(48px,7vw,96px)/.98 Georgia,serif;
+  letter-spacing:-.05em;
 }
 
-.studio-header span {
-  color: var(--muted);
+h2{
+  font-size:clamp(28px,4vw,46px);
+  letter-spacing:-.04em;
 }
 
-.studio-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  padding: 9px;
-  border-bottom: 1px solid var(--line);
-}
-
-.studio-tab {
-  padding: 5px 8px;
-  border: 1px solid var(--line);
-  font-size: 10px;
-}
-
-.studio-tab.active {
-  background: var(--green);
-  color: white;
-}
-
-.studio-body {
-  display: grid;
-  grid-template-columns: 1fr 130px;
-}
+h3{font-size:16px}
+.wrap{width:min(1320px,92%);margin:auto}
+.muted,small{color:var(--muted)}
 
-.studio-canvas {
-  background: radial-gradient(
-    circle, #ffffff, #dce0da
-  );
-  min-height: 280px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.eyebrow{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  margin-bottom:12px;
 }
 
-.studio-canvas svg {
-  height: 245px;
-  max-width: 100%;
+.notice{
+  font-size:12px;
+  color:var(--muted);
+  margin:10px 0;
 }
 
-.studio-tools {
-  border-left: 1px solid var(--line);
-  padding: 12px;
+.top{
+  background:#1b2026;
+  color:#d4d9db;
+  text-align:center;
+  padding:8px;
+  font-size:10px;
+  letter-spacing:1.4px;
 }
 
-.studio-tools h4 {
-  font-size: 12px;
-  margin-bottom: 15px;
-}
+header{border-bottom:1px solid var(--line)}
 
-.studio-tools label {
-  display: block;
-  font-size: 10px;
-  color: var(--muted);
-  margin: 12px 0 6px;
+.nav{
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
 }
 
-.options {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
+.logo{
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:2px;
+  line-height:1.3;
 }
 
-.option {
-  border: 1px solid var(--line);
-  padding: 5px 7px;
-  font-size: 9px;
-}
+.logo b{color:var(--gold)}
 
-.swatch {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 1px solid #00000018;
+nav{
+  display:flex;
+  gap:24px;
+  font-size:12px;
+  color:var(--muted);
 }
 
-.fake-slider {
-  height: 4px;
-  margin-top: 12px;
-  background: linear-gradient(
-    90deg,
-    var(--green) 65%,
-    #dddddd 65%
+nav a:hover{color:var(--gold)}
+
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  padding:12px 18px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:#20262e;
+  color:var(--ink);
+  font-weight:bold;
+  font-size:12px;
+}
+
+.btn:hover,.choice:hover{
+  border-color:var(--gold);
+}
+
+.primary{
+  background:var(--gold);
+  color:#171512;
+  border-color:var(--gold);
+}
+
+.outline{background:transparent}
+.full{width:100%}
+
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:430px;
+  margin:28px 0 48px;
+  border:1px solid var(--line);
+  border-radius:16px;
+  overflow:hidden;
+  background:linear-gradient(120deg,#1b242b,#10151a);
+}
+
+.hero-copy{
+  padding:clamp(24px,5vw,65px);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:20px;
+}
+
+.hero em{
+  color:var(--gold);
+  font-weight:400;
+}
+
+.hero p{
+  max-width:420px;
+  color:#c0c9cf;
+  line-height:1.9;
+}
+
+.hero-art{
+  display:grid;
+  place-items:center;
+  min-height:300px;
+  position:relative;
+  background:radial-gradient(
+    ellipse at 45% 35%,
+    #59636b,#242c34 45%,#10151b 80%
   );
 }
 
-.studio-submit {
-  background: var(--green);
-  color: white;
-  padding: 10px 4px;
-  text-align: center;
-  font-size: 10px;
-  margin-top: 17px;
+.hero-art svg{
+  width:95%;
+  max-width:600px;
+  filter:drop-shadow(12px 15px 18px #0007);
 }
 
-.studio-footer {
-  color: var(--muted);
-  font-size: 10px;
-  padding: 10px 13px;
-  border-top: 1px solid var(--line);
+.hero-art small{
+  position:absolute;
+  bottom:20px;
+  right:20px;
+  letter-spacing:2px;
+  font-size:10px;
 }
 
-.steps {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:15px;
+  margin:40px 0 20px;
 }
 
-.step {
-  padding: 25px;
+.product-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
 }
 
-.step + .step {
-  border-left: 1px solid var(--line);
+.product{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
 }
 
-.step-number {
-  font: 32px Georgia, serif;
-  color: var(--gold);
+.product h3{font:28px Georgia,serif}
+.product .btn{margin-top:auto}
+.product small{font-size:11px}
+
+.studio{
+  margin-top:20px;
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:16px;
+  align-items:start;
 }
 
-.step h3 {
-  font-size: 15px;
-  margin: 10px 0;
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+  min-width:0;
 }
 
-.step p {
-  color: var(--muted);
-  font-size: 12px;
+.pad{padding:20px}
+
+.viewer{
+  position:sticky;
+  top:12px;
 }
 
-.pricing {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+.bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:14px;
+  border-bottom:1px solid var(--line);
 }
 
-.plan {
-  padding: 25px;
-  background: white;
-  border: 1px solid var(--line);
+.tabs,.choices,.tools{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
 }
 
-.plan.highlight {
-  background: #e9ede5;
-  border-color: #9baa99;
+.choice{
+  border:1px solid var(--line);
+  background:#20262d;
+  padding:9px 12px;
+  border-radius:6px;
+  font-size:12px;
 }
 
-.plan-name {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: var(--muted);
+.choice.active{
+  color:var(--gold);
+  border-color:var(--gold);
+  background:#e0bd8013;
 }
 
-.plan h3 {
-  font: 30px Georgia, serif;
-  margin: 12px 0;
+.stage{
+  height:clamp(300px,44vw,530px);
+  position:relative;
+  background:radial-gradient(
+    ellipse at 50% 35%,
+    #f0f1ee,#d9dedb 60%,#b9c0be
+  );
+  overflow:hidden;
 }
 
-.plan-price {
-  font-size: 27px;
-  font-weight: 600;
+.stage canvas{
+  display:block;
+  width:100%;
+  height:100%;
+  touch-action:none;
+  cursor:grab;
 }
 
-.plan-price small {
-  font-size: 11px;
-  color: var(--muted);
-  font-weight: 400;
+.stage canvas:active{cursor:grabbing}
+
+.stage-label,.stage-help{
+  position:absolute;
+  pointer-events:none;
+  color:#38444b;
+  font-size:10px;
+  letter-spacing:.5px;
 }
 
-.plan-slots {
-  padding: 15px 0;
-  margin: 15px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-  font-weight: 700;
+.stage-label{
+  top:15px;
+  left:15px;
+  background:#fff9;
+  padding:7px 10px;
+  border-radius:4px;
 }
 
-.plan ul {
-  list-style: none;
-  color: #686c62;
-  font-size: 12px;
-  line-height: 2.1;
+.stage-help{
+  bottom:12px;
+  left:14px;
+  right:14px;
+  text-align:center;
 }
 
-.plan li:before {
-  content: "✓";
-  margin-right: 8px;
-  color: var(--green);
+.viewer-foot{padding:15px}
+.viewer-foot h3{font-size:13px}
+
+.bom{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin-top:10px;
 }
 
-.plan .btn {
-  margin-top: 22px;
-  width: 100%;
+.bom span{
+  padding:8px;
+  background:#20272d;
+  border-radius:4px;
+  font-size:11px;
+  color:#d4dce0;
 }
 
-.policy {
-  margin-top: 35px;
-  background: #ece9df;
-  padding: 30px;
-  text-align: center;
+.bom span:before{
+  content:"• ";
+  color:var(--gold);
 }
 
-.policy h3 {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  font-weight: 400;
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
 }
 
-.policy p {
-  margin-top: 8px;
-  font-size: 13px;
-  color: var(--muted);
+.control{
+  padding:17px 0;
+  border-bottom:1px solid var(--line);
 }
 
-.notice {
-  margin-top: 16px;
-  font-size: 11px;
-  color: var(--muted);
+.control:first-child{padding-top:0}
+.control h3{margin-bottom:8px}
+
+.label{
+  font-size:12px;
+  color:var(--muted);
+  margin:12px 0 7px;
 }
 
-footer {
-  background: var(--dark);
-  color: white;
-  margin-top: 75px;
-  padding: 50px 0 20px;
+.swatches{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
 }
 
-.footer-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 30px;
+.swatch{
+  display:grid;
+  justify-items:center;
+  gap:4px;
+  background:transparent;
+  border:1px solid transparent;
+  border-radius:7px;
+  padding:4px;
+  color:var(--muted);
+  font-size:10px;
 }
 
-.footer-brand {
-  font: 34px Georgia, serif;
-  line-height: 1.1;
+.swatch i{
+  display:block;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  border:1px solid #ffffff30;
 }
 
-footer p {
-  margin-top: 16px;
-  font-size: 12px;
-  color: #b8c0b5;
+.swatch.active{
+  border-color:var(--gold);
+  color:var(--gold);
 }
 
-footer h4 {
-  font-size: 11px;
-  letter-spacing: 2px;
-  margin-bottom: 12px;
+input[type=range]{
+  width:100%;
+  accent-color:var(--gold);
 }
 
-footer a {
-  display: block;
-  color: #b8c0b5;
-  font-size: 12px;
-  margin: 8px 0;
+.option{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 0;
+  border-bottom:1px solid #293139;
 }
 
-.footer-bottom {
-  border-top: 1px solid #4d534a;
-  margin-top: 35px;
-  padding-top: 20px;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  font-size: 10px;
-  color: #b8c0b5;
+.option:last-child{border:0}
+
+.option input{
+  width:18px;
+  height:18px;
+  accent-color:var(--gold);
+  flex-shrink:0;
 }
 
-.svg-library {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
+.option .desc{flex:1}
+.option strong{font-size:13px}
+
+.option small{
+  display:block;
+  font-size:11px;
+  line-height:1.5;
 }
 
-@media(max-width: 1050px) {
-  .nav {
-    flex-wrap: wrap;
-    padding: 15px 0;
-  }
-
-  nav {
-    order: 3;
-    width: 100%;
-    overflow-x: auto;
-  }
-
-  .hero-copy {
-    padding: 35px;
-  }
-
-  .hero {
-    min-height: 470px;
-  }
-
-  .pricing {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.option .fee{
+  white-space:nowrap;
+  color:var(--gold);
+  font-size:12px;
 }
 
-@media(max-width: 700px) {
-  .container {
-    width: calc(100% - 30px);
-  }
-
-  .announcement {
-    font-size: 9px;
-    letter-spacing: 1px;
-  }
-
-  .logo {
-    font-size: 11px;
-  }
-
-  .logo-mark {
-    width: 34px;
-    height: 34px;
-  }
-
-  .nav {
-    gap: 12px;
-  }
-
-  .nav-actions {
-    margin-left: auto;
-  }
-
-  .nav-actions .btn {
-    padding: 9px 12px;
-    font-size: 10px;
-  }
-
-  nav {
-    gap: 18px;
-    padding: 5px 0;
-    scrollbar-width: none;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    margin-top: 15px;
-  }
-
-  .hero-copy {
-    padding: 35px 25px;
-  }
-
-  .hero h1 {
-    font-size: 54px;
-    letter-spacing: -2px;
-  }
-
-  .hero-visual {
-    min-height: 320px;
-  }
-
-  .hero-visual svg {
-    height: 290px;
-  }
-
-  .hero p {
-    font-size: 13px;
-  }
-
-  .hero-actions .btn {
-    font-size: 10px;
-    padding: 11px 13px;
-  }
-
-  .features {
-    padding: 15px 0;
-  }
-
-  .feature {
-    flex-direction: column;
-    text-align: center;
-    gap: 3px;
-    font-size: 10px;
-  }
-
-  .feature small {
-    font-size: 9px;
-  }
-
-  section.content {
-    padding-top: 48px;
-  }
-
-  .section-header h2 {
-    font-size: 36px;
-  }
-
-  .section-header p {
-    font-size: 12px;
-  }
-
-  .text-link {
-    font-size: 10px;
-  }
-
-  .categories {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 13px 10px;
-  }
-
-  .collection {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px 10px;
-  }
-
-  .product-image {
-    aspect-ratio: 1;
-  }
-
-  .product-info h3 {
-    font-size: 15px;
-  }
-
-  .designer {
-    font-size: 8px;
-  }
-
-  .product-info p {
-    font-size: 12px;
-  }
-
-  .creator-banner {
-    grid-template-columns: 1fr;
-    margin-top: 50px;
-  }
-
-  .creator-copy {
-    padding: 35px 25px;
-  }
-
-  .creator-visual {
-    padding: 15px;
-  }
-
-  .studio-body {
-    grid-template-columns: 1fr 110px;
-  }
-
-  .studio-canvas {
-    min-height: 220px;
-  }
-
-  .studio-canvas svg {
-    height: 200px;
-  }
-
-  .steps {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .step {
-    padding: 18px 12px;
-  }
-
-  .step:nth-child(3) {
-    border-left: 0;
-  }
-
-  .step:nth-child(n+3) {
-    border-top: 1px solid var(--line);
-  }
-
-  .pricing {
-    grid-template-columns: 1fr;
-  }
-
-  .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .footer-grid > div:first-child {
-    grid-column: 1 / -1;
-  }
-
-  footer {
-    margin-top: 50px;
-  }
+.flow{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  gap:8px;
+  align-items:center;
+  text-align:center;
+  background:#202a2b;
+  border:1px solid #3f5551;
+  padding:12px;
+  border-radius:7px;
+  font-size:11px;
+  margin-top:10px;
 }
 
-@media(prefers-reduced-motion: reduce) {
-  * {
-    scroll-behavior: auto !important;
-    transition: none !important;
+.flow b{color:var(--green)}
+
+.flow .wide{
+  grid-column:1/-1;
+  border-top:1px solid #3f5551;
+  padding-top:7px;
+  color:#b4c8c4;
+}
+
+.warning{
+  padding:12px;
+  border-left:3px solid var(--gold);
+  background:#e0bd8010;
+  font-size:12px;
+  color:#dfcba9;
+  margin:12px 0;
+}
+
+.price{
+  font-size:32px;
+  color:var(--gold);
+  font-weight:bold;
+  line-height:1;
+}
+
+.qty{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.qty button{padding:5px 12px}
+
+.summary{
+  margin:12px 0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:40px;
+}
+
+.step{
+  border-top:1px solid var(--line);
+  padding:18px 8px;
+}
+
+.step b{
+  color:var(--gold);
+  font:25px Georgia,serif;
+}
+
+.step p{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:8px;
+}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:26px 0;
+  color:var(--muted);
+  font-size:11px;
+}
+
+dialog{
+  width:min(650px,94%);
+  max-height:90vh;
+  overflow:auto;
+  background:var(--panel);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:20px;
+}
+
+dialog::backdrop{background:#000b}
+
+pre{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#0b0e11;
+  border-radius:6px;
+  padding:14px;
+  font-size:11px;
+  max-height:45vh;
+  overflow:auto;
+}
+
+.hidden{display:none!important}
+
+@media(max-width:820px){
+
+  .hero,.studio{
+    grid-template-columns:1fr;
   }
+
+  .viewer{position:static}
+  .hero{min-height:0}
+  .hero-copy{padding:30px}
+  .hero-art{min-height:250px}
+  .hero-art svg{max-height:290px}
+
+  nav{
+    order:3;
+    width:100%;
+    overflow:auto;
+    white-space:nowrap;
+    padding-bottom:12px;
+  }
+
+  .nav{padding-top:12px;gap:10px}
+  .steps{grid-template-columns:1fr 1fr}
+  .pad{padding:16px}
+  .section-head{align-items:start}
+  .product{padding:15px}
+  .product h3{font-size:22px}
+  .bom{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:380px){
+  .product-grid{grid-template-columns:1fr}
+  .bar{padding:10px}
+  .choice{padding:8px}
+  .btn{padding:10px}
+  .bom{grid-template-columns:1fr}
+  .stage{height:280px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
 }
 </style>
 </head>
 
 <body>
 
-<!-- ===================================
-     제품 이미지 SVG 라이브러리
-==================================== -->
+<!-- HEADER -->
 
-<svg class="svg-library"
-     xmlns="http://www.w3.org/2000/svg"
-     aria-hidden="true">
-
-<defs>
-
-  <linearGradient id="steel"
-    x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#62676c"/>
-    <stop offset="25%" stop-color="#e6e8e8"/>
-    <stop offset="48%" stop-color="#929ba0"/>
-    <stop offset="70%" stop-color="#fafafa"/>
-    <stop offset="100%" stop-color="#737b80"/>
-  </linearGradient>
-
-  <linearGradient id="gold"
-    x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#82612d"/>
-    <stop offset="25%" stop-color="#e9d5a1"/>
-    <stop offset="48%" stop-color="#b59550"/>
-    <stop offset="72%" stop-color="#f6e6b6"/>
-    <stop offset="100%" stop-color="#9b783c"/>
-  </linearGradient>
-
-  <linearGradient id="rose"
-    x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0%" stop-color="#8d5b4c"/>
-    <stop offset="35%" stop-color="#e9b7a2"/>
-    <stop offset="70%" stop-color="#f3d8c7"/>
-    <stop offset="100%" stop-color="#ae7764"/>
-  </linearGradient>
-
-  <radialGradient id="greenDial">
-    <stop offset="0%" stop-color="#487362"/>
-    <stop offset="55%" stop-color="#284c3e"/>
-    <stop offset="100%" stop-color="#11271f"/>
-  </radialGradient>
-
-  <radialGradient id="blackLens">
-    <stop offset="0%" stop-color="#6a6e70"/>
-    <stop offset="60%" stop-color="#34393c"/>
-    <stop offset="100%" stop-color="#101314"/>
-  </radialGradient>
-
-  <radialGradient id="gem">
-    <stop offset="0%" stop-color="#76b49a"/>
-    <stop offset="50%" stop-color="#28664f"/>
-    <stop offset="100%" stop-color="#133b2b"/>
-  </radialGradient>
-
-  <linearGradient id="leather"
-    x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0%" stop-color="#302923"/>
-    <stop offset="50%" stop-color="#54463b"/>
-    <stop offset="100%" stop-color="#25221e"/>
-  </linearGradient>
-
-</defs>
-
-<!-- 시계 -->
-
-<symbol id="art-watch" viewBox="0 0 400 400">
-
-  <rect x="154" y="5" width="92" height="390"
-    rx="17" fill="url(#leather)"/>
-
-  <path d="M164 18V380 M236 18V380"
-    stroke="#a79884" stroke-width="1.6"
-    stroke-dasharray="4 5"/>
-
-  <rect x="137" y="86" width="24" height="45"
-    rx="6" fill="url(#steel)"/>
-
-  <rect x="239" y="86" width="24" height="45"
-    rx="6" fill="url(#steel)"/>
-
-  <rect x="137" y="269" width="24" height="45"
-    rx="6" fill="url(#steel)"/>
-
-  <rect x="239" y="269" width="24" height="45"
-    rx="6" fill="url(#steel)"/>
-
-  <rect x="295" y="183" width="24" height="34"
-    rx="7" fill="url(#steel)"/>
-
-  <circle cx="200" cy="200" r="108"
-    fill="url(#steel)" stroke="#858a8c"/>
-
-  <circle cx="200" cy="200" r="96"
-    fill="#202c28" stroke="#dedbd1"
-    stroke-width="2"/>
-
-  <circle cx="200" cy="200" r="88"
-    fill="url(#greenDial)"/>
-
-  <g stroke="#e5dfcb" stroke-width="4">
-    <path d="M200 120V132"/>
-    <path d="M200 268V280"/>
-    <path d="M120 200H132"/>
-    <path d="M268 200H280"/>
-    <path d="M240 131L234 141"/>
-    <path d="M269 160L259 166"/>
-    <path d="M269 240L259 234"/>
-    <path d="M240 269L234 259"/>
-    <path d="M160 269L166 259"/>
-    <path d="M131 240L141 234"/>
-    <path d="M131 160L141 166"/>
-    <path d="M160 131L166 141"/>
-  </g>
-
-  <text x="200" y="158" fill="#f0e9d8"
-    font-size="11" letter-spacing="3"
-    text-anchor="middle">STUDIO</text>
-
-  <text x="200" y="241" fill="#d5cfbf"
-    font-size="8" letter-spacing="2"
-    text-anchor="middle">AUTOMATIC</text>
-
-  <path d="M200 200L160 168"
-    stroke="#e9e5da" stroke-width="9"
-    stroke-linecap="round"/>
-
-  <path d="M200 200L247 154"
-    stroke="#e9e5da" stroke-width="5"
-    stroke-linecap="round"/>
-
-  <path d="M200 200L220 272"
-    stroke="#d6b575" stroke-width="1.5"/>
-
-  <circle cx="200" cy="200" r="5"
-    fill="#e9d5a1"/>
-
-  <path d="M142 143 Q200 110 260 145"
-    stroke="#ffffff" stroke-opacity=".12"
-    stroke-width="9" fill="none"/>
-
-</symbol>
-
-<!-- 선글라스 -->
-
-<symbol id="art-glasses" viewBox="0 0 400 400">
-
-  <path d="M50 170L22 78L70 63"
-    stroke="#252421" stroke-width="17"
-    stroke-linecap="round" fill="none"/>
-
-  <path d="M350 170L378 78L330 63"
-    stroke="#252421" stroke-width="17"
-    stroke-linecap="round" fill="none"/>
-
-  <path d="M178 170Q200 151 222 170"
-    stroke="#252421" stroke-width="13"
-    fill="none"/>
-
-  <path d="
-    M40 143
-    Q92 129 165 147
-    Q184 154 181 177
-    L168 236
-    Q160 253 108 253
-    Q62 253 51 230
-    L34 166
-    Q29 149 40 143Z"
-    fill="url(#blackLens)"
-    stroke="#262420" stroke-width="13"/>
-
-  <path d="
-    M235 147
-    Q308 129 360 143
-    Q371 149 366 166
-    L349 230
-    Q338 253 292 253
-    Q240 253 232 236
-    L219 177
-    Q216 154 235 147Z"
-    fill="url(#blackLens)"
-    stroke="#262420" stroke-width="13"/>
-
-  <path d="M60 159L140 159L80 223"
-    fill="#ffffff" opacity=".08"/>
-
-  <path d="M240 159L320 159L260 223"
-    fill="#ffffff" opacity=".08"/>
-
-  <circle cx="48" cy="153" r="3"
-    fill="#d2c29c"/>
-
-  <circle cx="352" cy="153" r="3"
-    fill="#d2c29c"/>
-
-</symbol>
-
-<!-- 팔찌 -->
-
-<symbol id="art-bracelet" viewBox="0 0 400 400">
-
-  <ellipse cx="200" cy="210"
-    rx="135" ry="102"
-    fill="none" stroke="#6d5837"
-    stroke-width="38"/>
-
-  <ellipse cx="200" cy="195"
-    rx="135" ry="102"
-    fill="none" stroke="url(#gold)"
-    stroke-width="38"/>
-
-  <ellipse cx="200" cy="195"
-    rx="135" ry="102"
-    fill="none" stroke="#f8e8bd"
-    stroke-width="2"/>
-
-  <path d="M65 195Q200 330 335 195"
-    fill="none" stroke="url(#gold)"
-    stroke-width="45"/>
-
-  <path d="M75 210Q200 316 325 210"
-    fill="none" stroke="#82662e"
-    stroke-width="2"/>
-
-  <rect x="174" y="277" width="52" height="30"
-    rx="9" fill="url(#gold)"
-    stroke="#8b733d"/>
-
-</symbol>
-
-<!-- 목걸이 -->
-
-<symbol id="art-necklace" viewBox="0 0 400 400">
-
-  <path d="M85 8Q80 165 165 224
-           Q200 244 235 224
-           Q320 165 315 8"
-    fill="none"
-    stroke="#8d7748"
-    stroke-width="7"/>
-
-  <path d="M85 8Q80 165 165 224
-           Q200 244 235 224
-           Q320 165 315 8"
-    fill="none"
-    stroke="url(#gold)"
-    stroke-width="5"
-    stroke-dasharray="5 3"/>
-
-  <ellipse cx="200" cy="237"
-    rx="12" ry="19"
-    fill="none"
-    stroke="url(#gold)"
-    stroke-width="8"/>
-
-  <circle cx="200" cy="302" r="56"
-    fill="url(#gold)"
-    stroke="#876b36"/>
-
-  <circle cx="200" cy="302" r="43"
-    fill="#1d4036"
-    stroke="#e5d1a0"
-    stroke-width="3"/>
-
-  <path d="M200 268L225 302L200 336L175 302Z"
-    fill="url(#gem)"
-    stroke="#b6cdb2"
-    stroke-width="2"/>
-
-</symbol>
-
-<!-- 반지 -->
-
-<symbol id="art-ring" viewBox="0 0 400 400">
-
-  <ellipse cx="200" cy="238"
-    rx="96" ry="112"
-    fill="none"
-    stroke="#8d713f"
-    stroke-width="36"/>
-
-  <ellipse cx="200" cy="228"
-    rx="96" ry="112"
-    fill="none"
-    stroke="url(#gold)"
-    stroke-width="36"/>
-
-  <path d="M107 220L130 150L270 150L293 220"
-    fill="url(#gold)"/>
-
-  <rect x="125" y="62" width="150" height="130"
-    rx="28" fill="url(#gold)"
-    stroke="#9e8044"
-    stroke-width="2"/>
-
-  <rect x="141" y="76" width="118" height="101"
-    rx="21" fill="#173d2d"
-    stroke="#ead5a3"
-    stroke-width="3"/>
-
-  <path d="M160 89H240L248 105
-           V148L231 164H169
-           L152 148V105Z"
-    fill="url(#gem)"/>
-
-  <path d="M160 89L200 112L240 89
-           M200 112V145
-           M152 148L200 145L248 148
-           M169 164L200 145L231 164"
-    fill="none"
-    stroke="#a1c8b0"
-    stroke-opacity=".5"/>
-
-</symbol>
-
-<!-- 로즈골드 시계 -->
-
-<symbol id="art-rose-watch" viewBox="0 0 400 400">
-
-  <rect x="157" y="8" width="86" height="384"
-    rx="16" fill="#34332f"/>
-
-  <path d="M165 20V380M235 20V380"
-    stroke="#9f9180" stroke-width="1.3"
-    stroke-dasharray="4 4"/>
-
-  <rect x="293" y="183" width="23" height="34"
-    rx="5" fill="url(#rose)"/>
-
-  <rect x="139" y="85" width="23" height="45"
-    rx="5" fill="url(#rose)"/>
-
-  <rect x="238" y="85" width="23" height="45"
-    rx="5" fill="url(#rose)"/>
-
-  <rect x="139" y="270" width="23" height="45"
-    rx="5" fill="url(#rose)"/>
-
-  <rect x="238" y="270" width="23" height="45"
-    rx="5" fill="url(#rose)"/>
-
-  <circle cx="200" cy="200" r="107"
-    fill="url(#rose)"/>
-
-  <circle cx="200" cy="200" r="92"
-    fill="#f4eee0"
-    stroke="#b5907c"
-    stroke-width="2"/>
-
-  <g fill="#a77a61" font-size="12"
-    text-anchor="middle">
-    <text x="200" y="132">XII</text>
-    <text x="270" y="204">III</text>
-    <text x="200" y="277">VI</text>
-    <text x="131" y="204">IX</text>
-  </g>
-
-  <g stroke="#b29884" stroke-width="2">
-    <path d="M160 130L166 141"/>
-    <path d="M130 160L141 166"/>
-    <path d="M130 240L141 234"/>
-    <path d="M160 270L166 259"/>
-    <path d="M240 270L234 259"/>
-    <path d="M270 240L259 234"/>
-    <path d="M270 160L259 166"/>
-    <path d="M240 130L234 141"/>
-  </g>
-
-  <text x="200" y="162" font-size="10"
-    fill="#87705e" text-anchor="middle"
-    letter-spacing="2">STUDIO</text>
-
-  <path d="M200 200L164 171"
-    stroke="#ab806b"
-    stroke-width="7"
-    stroke-linecap="round"/>
-
-  <path d="M200 200L247 158"
-    stroke="#ab806b"
-    stroke-width="4"
-    stroke-linecap="round"/>
-
-  <path d="M200 200L222 268"
-    stroke="#956f58"
-    stroke-width="1.4"/>
-
-  <circle cx="200" cy="200" r="4"
-    fill="#b28b73"/>
-
-</symbol>
-
-</svg>
-
-<!-- ===================================
-     상단 메뉴
-==================================== -->
-
-<div class="announcement">
-  DESIGN WITHOUT BOUNDARIES
-  &nbsp; · &nbsp;
-  창작자 3개 작품 무료 판매 등록
+<div class="top">
+  PERSONAL DESIGN · PERSONAL INTELLIGENCE · CONCEPT V2.0
 </div>
 
 <header>
-  <div class="container nav">
+  <div class="wrap nav">
 
-    <a href="#home" class="logo">
-      <span class="logo-mark">A</span>
-      <span>AI WEARABLE<br>STUDIO</span>
+    <a class="logo" href="#home">
+      <b>AW /</b> AI WEARABLE<br>STUDIO
     </a>
 
     <nav>
-      <a href="#categories">카테고리</a>
-      <a href="#collection">디자이너 컬렉션</a>
+      <a href="#products">제품</a>
       <a href="#studio">디자인 스튜디오</a>
-      <a href="#process">이용 방법</a>
-      <a href="#membership">멤버십</a>
+      <a href="#translation">AI 통역</a>
+      <a href="#process">제작 과정</a>
     </nav>
 
-    <div class="nav-actions">
-      <a class="btn" href="#studio">
-        창작자 시작하기 ↗
-      </a>
-    </div>
+    <a class="btn primary" href="#studio">
+      나만의 제품 만들기 ↗
+    </a>
 
   </div>
 </header>
 
-<main id="home" class="container">
+<main class="wrap" id="home">
 
-<!-- ===================================
-     메인 배너
-==================================== -->
+<!-- HERO -->
 
 <section class="hero">
 
   <div class="hero-copy">
 
     <div class="eyebrow">
-      The Creator-Made Collection
+      Designed by you. Built for you.
     </div>
 
     <h1>
-      Designed<br>
-      by people.<br>
-      <em>Made for you.</em>
+      Your design.<br>
+      <em>Your AI.</em>
     </h1>
 
     <p>
-      전 세계 창작자가 디자인한 시계,
-      선글라스 그리고 주얼리.<br>
-      당신의 취향을 발견하고 새로운 디자인이
-      실제 제품이 되는 순간을 만나보세요.
+      당신의 스타일과 필요한 인공지능을 하나의 웨어러블에.
+      원하는 외관부터 기능까지 직접 구성하는
+      맞춤형 AI 제품.
     </p>
 
-    <div class="hero-actions">
-
-      <a class="btn" href="#collection">
-        컬렉션 둘러보기 ↗
-      </a>
-
-      <a class="btn btn-outline" href="#studio">
-        나만의 디자인 만들기
-      </a>
-
-    </div>
+    <a class="btn primary" href="#studio">
+      디자인 시작하기 ↗
+    </a>
 
   </div>
 
-  <div class="hero-visual">
+  <div class="hero-art">
 
-    <div class="hero-number">
-      VOL. 01 — 005
-    </div>
+    <svg viewBox="0 0 600 380"
+      role="img"
+      aria-label="선글라스와 스마트워치의 디자인 개념 일러스트">
 
-    <svg viewBox="0 0 400 400">
-      <use href="#art-watch"/>
+      <defs>
+
+        <linearGradient id="metal" x2="1" y2="1">
+          <stop stop-color="#e3e6e6"/>
+          <stop offset=".5" stop-color="#65747b"/>
+          <stop offset="1" stop-color="#cbd4d5"/>
+        </linearGradient>
+
+        <linearGradient id="lens" x2=".7" y2="1">
+          <stop stop-color="#75918d"/>
+          <stop offset="1" stop-color="#101d20"/>
+        </linearGradient>
+
+      </defs>
+
+      <g transform="translate(18 12) rotate(-12 180 145)">
+
+        <path
+          d="M32 128L13 46 65 26M323 128L347 46 294 26"
+          fill="none"
+          stroke="#151b20"
+          stroke-width="16"
+          stroke-linecap="round"/>
+
+        <path
+          d="M139 135Q177 109 216 135"
+          fill="none"
+          stroke="#141a20"
+          stroke-width="14"/>
+
+        <path
+          d="M29 115Q84 103 147 116L135 174Q124 200 85 200T39 174Z
+             M208 116Q271 103 326 115L316 174Q306 200 270 200T220 174Z"
+          fill="url(#lens)"
+          stroke="#171e24"
+          stroke-width="15"
+          stroke-linejoin="round"/>
+
+        <path
+          d="M44 125L116 121 60 164M223 125L297 121 240 164"
+          fill="#fff"
+          opacity=".08"/>
+
+      </g>
+
+      <g transform="translate(392 66) rotate(15 68 145)">
+
+        <rect x="27" y="0" width="82" height="285"
+          rx="18" fill="#1a2227"/>
+
+        <rect x="138" y="125" width="13" height="30"
+          rx="5" fill="url(#metal)"/>
+
+        <circle cx="68" cy="142" r="76"
+          fill="url(#metal)"/>
+
+        <circle cx="68" cy="142" r="66"
+          fill="#11181e"
+          stroke="#87959b"/>
+
+        <text x="68" y="123"
+          font-size="9"
+          text-anchor="middle"
+          fill="#aac3bc"
+          letter-spacing="2">AW STUDIO</text>
+
+        <text x="68" y="151"
+          font-size="31"
+          font-family="Arial"
+          text-anchor="middle"
+          fill="#f0f4f3">10:08</text>
+
+        <text x="68" y="175"
+          font-size="11"
+          text-anchor="middle"
+          fill="#9dc8b3">PERSONAL AI</text>
+
+      </g>
+
     </svg>
 
-    <div class="hero-caption">
-      THE ATELIER EDIT
-    </div>
+    <small>DESIGN CONCEPT / 01</small>
 
   </div>
 
 </section>
 
-<div class="features">
+<!-- PRODUCT SELECTION -->
 
-  <div class="feature">
-    <span>01</span>
+<section id="products">
+
+  <div class="section-head">
     <div>
-      <strong>전 세계 창작자</strong>
-      <small>독창적인 디자인</small>
+      <div class="eyebrow">The collection</div>
+      <h2>Choose your device.</h2>
     </div>
   </div>
 
-  <div class="feature">
-    <span>02</span>
-    <div>
-      <strong>주문형 제조</strong>
-      <small>디자인을 실제 제품으로</small>
-    </div>
-  </div>
+  <div class="product-grid">
 
-  <div class="feature">
-    <span>03</span>
-    <div>
-      <strong>창작자 수익 공유</strong>
-      <small>창의력을 경제적 가치로</small>
-    </div>
-  </div>
+    <article class="product">
 
-</div>
+      <small>01 / EYEWEAR</small>
 
-<!-- ===================================
-     5대 제품 카테고리
-==================================== -->
+      <h3>AI Sunglasses</h3>
 
-<section class="content" id="categories">
+      <p class="muted">
+        외관, 렌즈, 색상, 착용 치수부터
+        AI 통역까지 직접 구성합니다.
+      </p>
 
-  <div class="section-header">
-    <div>
-      <div class="eyebrow">Explore by Object</div>
-      <h2>Find your form.</h2>
-      <p>다섯 가지 카테고리, 무한한 디자인 가능성.</p>
-    </div>
+      <small>예시 기본가 $249</small>
 
-    <a class="text-link" href="#collection">
-      전체 작품 보기 ↗
-    </a>
-  </div>
-
-  <div class="categories">
-
-    <a href="#product-watch" class="category">
-
-      <div class="category-image">
-        <svg viewBox="0 0 400 400">
-          <use href="#art-watch"/>
-        </svg>
-      </div>
-
-      <div class="category-info">
-        <div>
-          <small>01 / WATCH</small>
-          <h3>시계</h3>
-        </div>
-        <span>↗</span>
-      </div>
-
-    </a>
-
-    <a href="#product-glasses" class="category">
-
-      <div class="category-image"
-        style="background:#dfdcd2">
-        <svg viewBox="0 0 400 400">
-          <use href="#art-glasses"/>
-        </svg>
-      </div>
-
-      <div class="category-info">
-        <div>
-          <small>02 / EYEWEAR</small>
-          <h3>선글라스</h3>
-        </div>
-        <span>↗</span>
-      </div>
-
-    </a>
-
-    <a href="#product-bracelet" class="category">
-
-      <div class="category-image"
-        style="background:#e8e0ce">
-        <svg viewBox="0 0 400 400">
-          <use href="#art-bracelet"/>
-        </svg>
-      </div>
-
-      <div class="category-info">
-        <div>
-          <small>03 / BRACELET</small>
-          <h3>팔찌</h3>
-        </div>
-        <span>↗</span>
-      </div>
-
-    </a>
-
-    <a href="#product-necklace" class="category">
-
-      <div class="category-image"
-        style="background:#dddcd3">
-        <svg viewBox="0 0 400 400">
-          <use href="#art-necklace"/>
-        </svg>
-      </div>
-
-      <div class="category-info">
-        <div>
-          <small>04 / NECKLACE</small>
-          <h3>목걸이</h3>
-        </div>
-        <span>↗</span>
-      </div>
-
-    </a>
-
-    <a href="#product-ring" class="category">
-
-      <div class="category-image"
-        style="background:#e8e2d4">
-        <svg viewBox="0 0 400 400">
-          <use href="#art-ring"/>
-        </svg>
-      </div>
-
-      <div class="category-info">
-        <div>
-          <small>05 / RING</small>
-          <h3>반지</h3>
-        </div>
-        <span>↗</span>
-      </div>
-
-    </a>
-
-  </div>
-
-</section>
-
-<!-- ===================================
-     디자이너 마켓플레이스
-==================================== -->
-
-<section class="content" id="collection">
-
-  <div class="section-header">
-
-    <div>
-      <div class="eyebrow">The Marketplace</div>
-      <h2>Creator collection.</h2>
-      <p>전 세계 창작자의 개성이 담긴 디자인.</p>
-    </div>
-
-    <span class="text-link">
-      CURATED EDIT
-    </span>
-
-  </div>
-
-  <div class="collection">
-
-    <article class="product" id="product-watch">
-
-      <div class="product-image">
-        <span class="product-tag">WATCH</span>
-        <span class="product-heart">♡</span>
-
-        <svg viewBox="0 0 400 400">
-          <use href="#art-watch"/>
-        </svg>
-      </div>
-
-      <div class="product-info">
-        <div class="designer">
-          DESIGNED BY STUDIO N°7
-        </div>
-        <h3>VERDE AUTOMATIC</h3>
-        <p>₩289,000</p>
-        <small>기계식 시계 · 예시 상품</small>
-      </div>
-
-    </article>
-
-    <article class="product" id="product-glasses">
-
-      <div class="product-image">
-        <span class="product-tag">EYEWEAR</span>
-        <span class="product-heart">♡</span>
-
-        <svg viewBox="0 0 400 400">
-          <use href="#art-glasses"/>
-        </svg>
-      </div>
-
-      <div class="product-info">
-        <div class="designer">
-          DESIGNED BY LUNE ATELIER
-        </div>
-        <h3>THE NOIR FRAME</h3>
-        <p>₩119,000</p>
-        <small>패션 선글라스 · 예시 상품</small>
-      </div>
-
-    </article>
-
-    <article class="product" id="product-bracelet">
-
-      <div class="product-image">
-        <span class="product-tag">BRACELET</span>
-        <span class="product-heart">♡</span>
-
-        <svg viewBox="0 0 400 400">
-          <use href="#art-bracelet"/>
-        </svg>
-      </div>
-
-      <div class="product-info">
-        <div class="designer">
-          DESIGNED BY M. KIM
-        </div>
-        <h3>SCULPTURE 01</h3>
-        <p>₩159,000</p>
-        <small>디자이너 팔찌 · 예시 상품</small>
-      </div>
-
-    </article>
-
-    <article class="product" id="product-ring">
-
-      <div class="product-image">
-        <span class="product-tag">RING</span>
-        <span class="product-heart">♡</span>
-
-        <svg viewBox="0 0 400 400">
-          <use href="#art-ring"/>
-        </svg>
-      </div>
-
-      <div class="product-info">
-        <div class="designer">
-          DESIGNED BY OFFLINE STUDIO
-        </div>
-        <h3>SIGNET / FOREST</h3>
-        <p>₩98,000</p>
-        <small>디자이너 반지 · 예시 상품</small>
-      </div>
-
-    </article>
-
-    <article class="product" id="product-necklace">
-
-      <div class="product-image">
-        <span class="product-tag">NECKLACE</span>
-        <span class="product-heart">♡</span>
-
-        <svg viewBox="0 0 400 400">
-          <use href="#art-necklace"/>
-        </svg>
-      </div>
-
-      <div class="product-info">
-        <div class="designer">
-          DESIGNED BY J. MORI
-        </div>
-        <h3>ORBIT PENDANT</h3>
-        <p>₩129,000</p>
-        <small>디자이너 목걸이 · 예시 상품</small>
-      </div>
+      <button class="btn" data-open="glasses">
+        선글라스 디자인 ↗
+      </button>
 
     </article>
 
     <article class="product">
 
-      <div class="product-image">
-        <span class="product-tag">WATCH</span>
-        <span class="product-heart">♡</span>
+      <small>02 / TIMEPIECE</small>
 
-        <svg viewBox="0 0 400 400">
-          <use href="#art-rose-watch"/>
-        </svg>
-      </div>
+      <h3>AI Smartwatch</h3>
 
-      <div class="product-info">
-        <div class="designer">
-          DESIGNED BY STUDIO N°7
-        </div>
-        <h3>ROSE HOUR</h3>
-        <p>₩239,000</p>
-        <small>클래식 시계 · 예시 상품</small>
-      </div>
+      <p class="muted">
+        케이스, 스트랩, 화면 스타일과
+        필요한 스마트 기능을 선택합니다.
+      </p>
+
+      <small>예시 기본가 $299</small>
+
+      <button class="btn" data-open="watch">
+        스마트워치 디자인 ↗
+      </button>
 
     </article>
 
   </div>
 
-  <p class="notice">
-    모든 작품과 디자이너 이름, 가격은
-    웹사이트 디자인 검토를 위한 가상 예시입니다.
-  </p>
-
 </section>
 
-<!-- ===================================
-     창작자 디자인 스튜디오
-==================================== -->
+<!-- DESIGN STUDIO -->
 
-<section class="creator-banner" id="studio">
+<section id="studio">
 
-  <div class="creator-copy">
+  <div class="section-head">
 
-    <div class="eyebrow">For Creators</div>
+    <div>
+      <div class="eyebrow">
+        Personal design studio
+      </div>
 
-    <h2>
-      You design.<br>
-      We make.<br>
-      <em>You earn.</em>
-    </h2>
+      <h2>Make it yours.</h2>
+    </div>
 
-    <p>
-      전문 디자이너부터 처음 디자인하는 일반인까지.
-      누구나 자신의 아이디어를 실제 제품으로
-      만들 수 있습니다.<br><br>
-      복잡한 기술 설계와 제조는 우리가 담당합니다.
-      당신은 창의력에 집중하세요.
-    </p>
-
-    <a href="#membership" class="btn btn-white">
-      창작자 멤버십 보기 ↗
-    </a>
+    <small>INTERACTIVE 3D CONCEPT</small>
 
   </div>
 
-  <div class="creator-visual">
+  <div class="studio">
 
-    <div class="studio-preview">
+    <!-- 3D VIEWER -->
 
-      <div class="studio-header">
-        DESIGN STUDIO
-        <span>UI PREVIEW</span>
+    <div class="panel viewer">
+
+      <div class="bar">
+        <div class="tabs" id="tabs"></div>
+        <span class="muted" style="font-size:11px">
+          3D / LIVE
+        </span>
       </div>
 
-      <div class="studio-tabs">
-        <div class="studio-tab active">WATCH</div>
-        <div class="studio-tab">EYEWEAR</div>
-        <div class="studio-tab">BRACELET</div>
-        <div class="studio-tab">NECKLACE</div>
-        <div class="studio-tab">RING</div>
+      <div class="stage" id="stage">
+
+        <canvas id="canvas"
+          tabindex="0"
+          aria-label="회전 가능한 3D 제품 개념 모델. 방향키로 회전, 더하기 빼기로 확대 축소">
+        </canvas>
+
+        <span class="stage-label" id="stageLabel"></span>
+
+        <span class="stage-help">
+          드래그 회전 · 휠/두 손가락 확대 · 방향키 조작
+        </span>
+
       </div>
 
-      <div class="studio-body">
+      <div class="bar">
 
-        <div class="studio-canvas">
-          <svg viewBox="0 0 400 400">
-            <use href="#art-watch"/>
-          </svg>
-        </div>
+        <div class="tools">
 
-        <div class="studio-tools">
+          <button class="choice" id="xray"
+            aria-pressed="false">
+            X-Ray OFF
+          </button>
 
-          <h4>외관 디자인</h4>
+          <button class="choice" id="spin"
+            aria-pressed="false">
+            자동 회전
+          </button>
 
-          <label>케이스 형태</label>
+          <button class="choice" id="zoomOut"
+            aria-label="축소">−</button>
 
-          <div class="options">
-            <div class="option">원형</div>
-            <div class="option">사각</div>
-            <div class="option">팔각</div>
-          </div>
+          <button class="choice" id="zoomIn"
+            aria-label="확대">+</button>
 
-          <label>소재</label>
-
-          <div class="options">
-            <div class="swatch"
-              style="background:#b9c0c3"></div>
-            <div class="swatch"
-              style="background:#b89b58"></div>
-            <div class="swatch"
-              style="background:#bd8a79"></div>
-            <div class="swatch"
-              style="background:#292c2a"></div>
-          </div>
-
-          <label>다이얼 색상</label>
-
-          <div class="options">
-            <div class="swatch"
-              style="background:#254d3b"></div>
-            <div class="swatch"
-              style="background:#223c62"></div>
-            <div class="swatch"
-              style="background:#e1d9c4"></div>
-            <div class="swatch"
-              style="background:#752c38"></div>
-          </div>
-
-          <label>케이스 크기 · 40mm</label>
-
-          <div class="fake-slider"></div>
-
-          <label>제품 유형</label>
-
-          <div class="options">
-            <div class="option">기계식</div>
-            <div class="option">스마트</div>
-          </div>
-
-          <div class="studio-submit">
-            디자인 제출
-          </div>
+          <button class="choice" id="reset">
+            시점 초기화
+          </button>
 
         </div>
 
       </div>
 
-      <div class="studio-footer">
-        디자인 프로그램 UI 예시 · 실제 설계 기능 미연결
+      <div class="viewer-foot">
+
+        <div class="row">
+          <h3>내부 구성 · 개념 BOM</h3>
+          <small>검증 전</small>
+        </div>
+
+        <div class="bom" id="bom"></div>
+
+        <p class="notice">
+          X-Ray는 부품 위치를 설명하는 3D 개념 모형이며
+          실제 회로·CAD 설계도가 아닙니다.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- CUSTOMIZATION -->
+
+    <div class="panel pad">
+
+      <div id="controls"></div>
+
+      <div class="control">
+
+        <div class="row">
+
+          <h3>03 / 제작 수량</h3>
+
+          <div class="qty">
+
+            <button class="choice" id="minus"
+              aria-label="수량 감소">−</button>
+
+            <strong id="qty">1</strong>
+
+            <button class="choice" id="plus"
+              aria-label="수량 증가">+</button>
+
+          </div>
+
+        </div>
+
+        <div class="row" style="margin-top:14px">
+
+          <div>
+            <small>예상 판매가격 (USD)</small>
+            <p id="unit" class="muted"></p>
+          </div>
+
+          <strong class="price" id="price">
+            $249
+          </strong>
+
+        </div>
+
+        <p class="summary" id="summary"></p>
+
+        <div class="warning" id="warning"></div>
+
+        <button class="btn primary full" id="order">
+          디자인 명세 생성 · 주문 미리보기
+        </button>
+
+        <p class="notice">
+          가격은 가상 설정입니다.
+          세금·배송·실제 제조 검토는 포함되지 않습니다.
+          주문·결제는 전송되지 않습니다.
+        </p>
+
       </div>
 
     </div>
@@ -1919,18 +942,67 @@ footer a {
 
 </section>
 
-<!-- ===================================
-     이용 방법
-==================================== -->
+<!-- TWO-WAY TRANSLATION -->
 
-<section class="content" id="process">
+<section id="translation">
 
-  <div class="section-header">
+  <div class="section-head">
 
     <div>
-      <div class="eyebrow">From Idea to Reality</div>
-      <h2>How it works.</h2>
-      <p>디자인부터 판매 수익까지 하나의 플랫폼에서.</p>
+
+      <div class="eyebrow">
+        Personal intelligence
+      </div>
+
+      <h2>Speak without borders.</h2>
+
+    </div>
+
+  </div>
+
+  <div class="panel pad">
+
+    <div class="flow">
+
+      <span>외국인 음성</span>
+      <span>→ AI 번역 →</span>
+      <b>내 안경 스피커</b>
+
+      <span>내 음성</span>
+      <span>→ AI 번역 →</span>
+      <b>휴대폰 스피커</b>
+
+      <div class="wide">
+        양방향 통역 · 한국어 ↔ 외국어 · 스마트폰 연동 설계
+      </div>
+
+    </div>
+
+    <p class="notice">
+      통역 기능은 제품 기획 단계입니다.
+      실제 음성 인식, 번역, 블루투스 오디오 라우팅은
+      이 웹사이트에서 실행하지 않습니다.
+      스마트워치 통역은 휴대폰 앱 연동을 전제로 합니다.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- MANUFACTURING PROCESS -->
+
+<section id="process">
+
+  <div class="section-head">
+
+    <div>
+
+      <div class="eyebrow">
+        From idea to device
+      </div>
+
+      <h2>Made for you.</h2>
+
     </div>
 
   </div>
@@ -1938,283 +1010,2414 @@ footer a {
   <div class="steps">
 
     <div class="step">
-      <div class="step-number">01.</div>
-      <h3>자유롭게 디자인</h3>
+      <b>01</b>
+      <h3>외관 설계</h3>
       <p>
-        시계, 선글라스, 팔찌, 목걸이, 반지 중
-        원하는 제품의 외관을 디자인하세요.
+        형상과 색상, 소재 및 치수를 선택합니다.
       </p>
     </div>
 
     <div class="step">
-      <div class="step-number">02.</div>
-      <h3>AI 기술 심사</h3>
+      <b>02</b>
+      <h3>기능 선택</h3>
       <p>
-        제조 가능성, 부품, 소재, 치수,
-        디자인 권리를 검토합니다.
+        필요한 AI 서비스와 하드웨어를 구성합니다.
       </p>
     </div>
 
     <div class="step">
-      <div class="step-number">03.</div>
-      <h3>글로벌 판매 등록</h3>
+      <b>03</b>
+      <h3>기술 검토</h3>
       <p>
-        승인된 작품을 마켓플레이스에 등록하고
-        전 세계 고객에게 공개합니다.
+        부품 호환성, 공간, 전력,
+        제조 가능성을 검토할 예정입니다.
       </p>
     </div>
 
     <div class="step">
-      <div class="step-number">04.</div>
-      <h3>제조 및 수익 공유</h3>
+      <b>04</b>
+      <h3>제작 및 배송</h3>
       <p>
-        제품이 판매되면 우리가 제조와 배송을 담당하고
-        창작자에게 판매 로열티를 지급합니다.
+        검증된 주문에 한해
+        제조 및 배송을 연결할 예정입니다.
       </p>
     </div>
 
   </div>
-
-</section>
-
-<!-- ===================================
-     디자이너 멤버십
-==================================== -->
-
-<section class="content" id="membership">
-
-  <div class="section-header">
-    <div>
-      <div class="eyebrow">Creator Membership</div>
-      <h2>Room to create.</h2>
-      <p>
-        창작은 자유롭게. 판매할 작품은 신중하게.
-      </p>
-    </div>
-  </div>
-
-  <div class="pricing">
-
-    <article class="plan">
-
-      <div class="plan-name">01 / FREE</div>
-
-      <h3>Creator</h3>
-
-      <div class="plan-price">
-        $0 <small>/ 월</small>
-      </div>
-
-      <div class="plan-slots">
-        3개 작품 무료 등록
-      </div>
-
-      <ul>
-        <li>5개 카테고리 이용</li>
-        <li>기본 디자인 스튜디오</li>
-        <li>개인 디자이너 페이지</li>
-        <li>판매 로열티 지급</li>
-      </ul>
-
-      <a href="#studio" class="btn btn-outline">
-        무료 플랜 살펴보기
-      </a>
-
-    </article>
-
-    <article class="plan highlight">
-
-      <div class="plan-name">02 / PLUS</div>
-
-      <h3>Creator Plus</h3>
-
-      <div class="plan-price">
-        $9.99 <small>/ 월</small>
-      </div>
-
-      <div class="plan-slots">
-        20개 작품 판매 등록
-      </div>
-
-      <ul>
-        <li>FREE 기능 전체</li>
-        <li>고급 디자인 도구</li>
-        <li>상세 판매 통계</li>
-        <li>추가 렌더링 지원</li>
-      </ul>
-
-      <a href="#studio" class="btn">
-        PLUS 플랜 살펴보기
-      </a>
-
-    </article>
-
-    <article class="plan">
-
-      <div class="plan-name">03 / PRO</div>
-
-      <h3>Creator Pro</h3>
-
-      <div class="plan-price">
-        $29.99 <small>/ 월</small>
-      </div>
-
-      <div class="plan-slots">
-        100개 작품 판매 등록
-      </div>
-
-      <ul>
-        <li>PLUS 기능 전체</li>
-        <li>전문 CAD 설계 도구</li>
-        <li>브랜드 및 컬렉션 관리</li>
-        <li>고급 시장 분석</li>
-      </ul>
-
-      <a href="#studio" class="btn btn-outline">
-        PRO 플랜 살펴보기
-      </a>
-
-    </article>
-
-    <article class="plan">
-
-      <div class="plan-name">04 / STUDIO</div>
-
-      <h3>Studio</h3>
-
-      <div class="plan-price">
-        $99.99 <small>/ 월</small>
-      </div>
-
-      <div class="plan-slots">
-        500개 작품 판매 등록
-      </div>
-
-      <ul>
-        <li>PRO 기능 전체</li>
-        <li>팀 공동 디자인 작업</li>
-        <li>독립 브랜드 운영</li>
-        <li>전문 제조 상담</li>
-      </ul>
-
-      <a href="#studio" class="btn btn-outline">
-        STUDIO 플랜 살펴보기
-      </a>
-
-    </article>
-
-  </div>
-
-  <div class="policy">
-
-    <div class="eyebrow">Creator First</div>
-
-    <h3>
-      Create. Sell. Earn.
-    </h3>
-
-    <p>
-      모든 창작자에게 3개 작품 무료 판매 등록 기회를 제공합니다.
-      <br>
-      추가 등록은 유료 멤버십 또는
-      판매 실적에 따른 보상 시스템을 이용합니다.
-      <br>
-      무료 회원과 유료 회원 모두 동일한
-      디자인 및 제조 품질 심사를 받습니다.
-    </p>
-
-  </div>
-
-  <p class="notice">
-    멤버십 가격과 등록 수량은 검토용 제안입니다.
-    현재 실제 가입, 결제 및 판매 기능은 제공되지 않습니다.
-  </p>
 
 </section>
 
 </main>
 
-<!-- ===================================
-     하단 회사 정보
-==================================== -->
-
 <footer>
 
-  <div class="container">
+  <div class="wrap row">
 
-    <div class="footer-grid">
+    <span>
+      © 2026 AI WEARABLE STUDIO
+    </span>
 
-      <div>
-
-        <div class="footer-brand">
-          AI WEARABLE<br>
-          STUDIO.
-        </div>
-
-        <p>
-          You design. We manufacture.<br>
-          The world wears. You earn.
-        </p>
-
-        <p>
-          전 세계 창작자의 디자인을 실제 제품으로.
-        </p>
-
-      </div>
-
-      <div>
-
-        <h4>MARKETPLACE</h4>
-
-        <a href="#product-watch">시계</a>
-        <a href="#product-glasses">선글라스</a>
-        <a href="#product-bracelet">팔찌</a>
-        <a href="#product-necklace">목걸이</a>
-        <a href="#product-ring">반지</a>
-
-      </div>
-
-      <div>
-
-        <h4>FOR CREATORS</h4>
-
-        <a href="#studio">디자인 스튜디오</a>
-        <a href="#collection">디자이너 컬렉션</a>
-        <a href="#membership">창작자 멤버십</a>
-
-      </div>
-
-      <div>
-
-        <h4>ABOUT</h4>
-
-        <a href="#process">이용 방법</a>
-        <a href="#process">제조 및 품질 관리</a>
-        <a href="#membership">창작자 수익 공유</a>
-
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-
-      <span>
-        © 2026 AI WEARABLE STUDIO
-      </span>
-
-      <span>
-        GLOBAL CREATOR MANUFACTURING PLATFORM
-      </span>
-
-      <span>
-        UI CONCEPT · STATIC PROTOTYPE
-      </span>
-
-    </div>
+    <span>
+      V2.0 · UI PROTOTYPE · NO LIVE ORDERS
+    </span>
 
   </div>
 
 </footer>
+
+<!-- ORDER MODAL -->
+
+<dialog id="modal">
+
+  <div class="row">
+
+    <h3>디자인 명세 · 주문 시뮬레이션</h3>
+
+    <button class="choice" id="close"
+      aria-label="닫기">×</button>
+
+  </div>
+
+  <p class="notice">
+    실제 주문이나 결제가 아닙니다.
+    제조 가능성은 검증되지 않았습니다.
+  </p>
+
+  <pre id="json"></pre>
+
+  <button class="btn primary full" id="copy">
+    JSON 명세 복사
+  </button>
+
+  <p class="notice" id="copyStatus" role="status"></p>
+
+</dialog>
+
+<script>
+'use strict';
+
+const $ = id => document.getElementById(id);
+
+const money = n => '$' + n.toLocaleString('en-US');
+
+// =====================================
+// COLOR LIBRARY
+// =====================================
+
+const colors = [
+  ['블랙','#262b32'],
+  ['실버','#adb6bd'],
+  ['골드','#c4a15d'],
+  ['로즈골드','#bf8877'],
+  ['네이비','#294e80'],
+  ['브라운','#845d3d']
+];
+
+const accents = [
+  ['스모크','#303941'],
+  ['그린','#315c4d'],
+  ['블루','#365d8b'],
+  ['브라운','#81583e'],
+  ['아이보리','#d8d2bd']
+];
+
+// =====================================
+// COMMON AI AND HARDWARE FEATURES
+// =====================================
+
+const common = [
+
+  [
+    'translation',
+    '양방향 AI 통역',
+    '스마트폰 번역 · 상대방용 휴대폰 스피커',
+    35,
+    'software'
+  ],
+
+  [
+    'assistant',
+    'AI 음성 비서',
+    '스마트폰 및 AI 서비스 연동',
+    25,
+    'software'
+  ],
+
+  [
+    'audio',
+    '통화 및 음악',
+    '호환 오디오 모듈 및 앱 연동',
+    15,
+    'software'
+  ],
+
+  [
+    'battery',
+    '확장 배터리',
+    '별도 배터리 규격 검토 필요',
+    30,
+    'hardware'
+  ]
+
+];
+
+// =====================================
+// PRODUCT DATABASE
+// =====================================
+
+const products = {
+
+  glasses: {
+
+    name:'AI 선글라스',
+
+    base:249,
+
+    shapes:[
+      ['square','웨이페어러'],
+      ['round','원형'],
+      ['aviator','보잉형']
+    ],
+
+    materials:[
+      ['acetate','아세테이트',0],
+      ['tr90','TR90',0],
+      ['titanium','티타늄',80]
+    ],
+
+    patterns:[
+      ['solid','단색'],
+      ['leopard','호피'],
+      ['carbon','카본 스타일']
+    ],
+
+    features:[
+      ...common,
+      [
+        'camera',
+        '카메라 / 시각 AI',
+        '렌즈·회로·프라이버시 검토 필요',
+        70,
+        'hardware'
+      ]
+    ]
+
+  },
+
+  watch: {
+
+    name:'AI 스마트워치',
+
+    base:299,
+
+    shapes:[
+      ['round','원형'],
+      ['square','사각형'],
+      ['octagon','팔각형']
+    ],
+
+    materials:[
+      ['steel','스테인리스',0],
+      ['titanium','티타늄',80],
+      ['ceramic','세라믹',150]
+    ],
+
+    patterns:[
+      ['solid','기본'],
+      ['brushed','브러싱'],
+      ['carbon','카본 스타일']
+    ],
+
+    features:[
+
+      ...common,
+
+      [
+        'health',
+        '심박 / 활동량',
+        '광학 센서 및 가속도 센서',
+        25,
+        'hardware'
+      ],
+
+      [
+        'sleep',
+        '수면 분석',
+        '센서 데이터 및 분석 소프트웨어',
+        15,
+        'software'
+      ],
+
+      [
+        'gps',
+        'GPS',
+        '위치 칩 및 안테나 검토',
+        30,
+        'hardware'
+      ]
+
+    ]
+
+  }
+
+};
+
+// =====================================
+// DEVICE STATE
+// =====================================
+
+const state = {
+
+  glasses:{
+
+    shape:'square',
+    material:'acetate',
+    color:'#262b32',
+    accent:'#315c4d',
+    pattern:'solid',
+    size:138,
+    secondary:140,
+    extra:'polarized',
+
+    features:{
+      translation:true,
+      assistant:true,
+      audio:true,
+      battery:false,
+      camera:false
+    },
+
+    qty:1
+
+  },
+
+  watch:{
+
+    shape:'round',
+    material:'steel',
+    color:'#adb6bd',
+    accent:'#303941',
+    pattern:'solid',
+    size:42,
+    secondary:170,
+    extra:'rubber',
+
+    features:{
+      translation:false,
+      assistant:true,
+      audio:true,
+      battery:false,
+      health:true,
+      sleep:false,
+      gps:false
+    },
+
+    qty:1
+
+  }
+
+};
+
+let cat = 'glasses';
+let xray = false;
+let spinning = false;
+
+const s = () => state[cat];
+const p = () => products[cat];
+
+// =====================================
+// ADDITIONAL PRODUCT OPTIONS
+// =====================================
+
+const extraList = () => cat === 'glasses'
+
+  ? [
+    ['standard','일반 렌즈',0],
+    ['polarized','편광 렌즈',25],
+    ['photochromic','변색 렌즈',45]
+  ]
+
+  : [
+    ['rubber','러버 스트랩',0],
+    ['leather','가죽 스트랩',20],
+    ['metal','메탈 스트랩',45]
+  ];
+
+const label = (arr,k) =>
+  arr.find(a => a[0] === k)?.[1] || k;
+
+// =====================================
+// PRICE ENGINE
+// =====================================
+
+const unitPrice = () =>
+
+  p().base
+
+  + (
+    p().materials.find(
+      a => a[0] === s().material
+    )?.[2] || 0
+  )
+
+  + (
+    extraList().find(
+      a => a[0] === s().extra
+    )?.[2] || 0
+  )
+
+  + p().features.reduce(
+    (v,f) => v + (
+      s().features[f[0]] ? f[3] : 0
+    ),
+    0
+  );
+
+// =====================================
+// CONCEPT BILL OF MATERIALS
+// =====================================
+
+function bom(){
+
+  let f = s().features;
+
+  let a = cat === 'glasses'
+
+    ? [
+      '프레임 / 렌즈',
+      '마이크 배열',
+      '오픈이어 스피커',
+      'Bluetooth / 오디오 보드',
+      '배터리 / 충전 회로'
+    ]
+
+    : [
+      '케이스 / 디스플레이',
+      '메인 보드 / Bluetooth',
+      '마이크 / 스피커',
+      '배터리 / 충전 회로',
+      '스트랩 / 장착 구조'
+    ];
+
+  if(f.battery)
+    a.push('확장 배터리 후보');
+
+  if(f.camera)
+    a.push('카메라 모듈 후보');
+
+  if(f.health)
+    a.push('PPG / 가속도 센서 후보');
+
+  if(f.gps)
+    a.push('GPS / 안테나 후보');
+
+  return a;
+
+}
+
+// =====================================
+// UI GENERATION
+// =====================================
+
+function choices(key,arr){
+
+  return '<div class="choices">'
+
+    + arr.map(a => `
+
+      <button
+        class="choice ${
+          String(s()[key]) === String(a[0])
+          ? 'active' : ''
+        }"
+
+        data-key="${key}"
+        data-value="${a[0]}"
+
+        aria-pressed="${
+          String(s()[key]) === String(a[0])
+        }">
+
+        ${a[1]}
+        ${a[2] ? ' +' + money(a[2]) : ''}
+
+      </button>
+
+    `).join('')
+
+    + '</div>';
+
+}
+
+function swatches(key,arr){
+
+  return '<div class="swatches">'
+
+    + arr.map(a => `
+
+      <button
+
+        class="swatch ${
+          s()[key] === a[1] ? 'active' : ''
+        }"
+
+        data-key="${key}"
+        data-value="${a[1]}"
+
+        aria-pressed="${s()[key] === a[1]}">
+
+        <i style="background:${a[1]}"></i>
+
+        ${a[0]}
+
+      </button>
+
+    `).join('')
+
+    + '</div>';
+
+}
+
+function featureRows(type){
+
+  return p().features
+    .filter(f => f[4] === type)
+    .map(f => `
+
+      <label class="option">
+
+        <input
+          type="checkbox"
+          data-feature="${f[0]}"
+          ${s().features[f[0]] ? 'checked' : ''}>
+
+        <span class="desc">
+          <strong>${f[1]}</strong>
+          <small>${f[2]}</small>
+        </span>
+
+        <span class="fee">
+          +${money(f[3])}
+        </span>
+
+      </label>
+
+    `).join('');
+
+}
+
+function controls(){
+
+  let a = s();
+
+  $('tabs').innerHTML = Object.entries(products)
+    .map(([k,v]) => `
+
+      <button
+        class="choice ${cat === k ? 'active' : ''}"
+        data-open="${k}"
+        aria-pressed="${cat === k}">
+
+        ${v.name}
+
+      </button>
+
+    `).join('');
+
+  $('controls').innerHTML = `
+
+    <div class="control">
+
+      <div class="eyebrow">
+        DESIGN YOUR DEVICE
+      </div>
+
+      <h3>01 / 외관 디자인</h3>
+
+      <div class="label">제품 형상</div>
+
+      ${choices('shape',p().shapes)}
+
+      <div class="label">소재</div>
+
+      ${choices('material',p().materials)}
+
+      <div class="label">외관 색상</div>
+
+      ${swatches('color',colors)}
+
+      <div class="label">
+        ${cat === 'glasses'
+          ? '렌즈 색상'
+          : '화면 테마 색상'}
+      </div>
+
+      ${swatches('accent',accents)}
+
+      <div class="label">표면 스타일</div>
+
+      ${choices('pattern',p().patterns)}
+
+      <div class="label">
+        ${cat === 'glasses'
+          ? '렌즈 종류'
+          : '스트랩'}
+      </div>
+
+      ${choices('extra',extraList())}
+
+      <div class="label row">
+
+        <span>
+          ${cat === 'glasses'
+            ? '프레임 폭'
+            : '케이스 크기'}
+        </span>
+
+        <b id="sizeValue">${a.size} mm</b>
+
+      </div>
+
+      ${
+        cat === 'glasses'
+
+        ? '<input aria-label="프레임 폭" type="range" data-range="size" min="120" max="160" value="'
+          + a.size + '">'
+
+        : choices(
+            'size',
+            [
+              [33,'33mm'],
+              [38,'38mm'],
+              [42,'42mm']
+            ]
+          )
+      }
+
+      <div class="label row">
+
+        <span>
+          ${cat === 'glasses'
+            ? '안경 다리 길이'
+            : '손목 둘레'}
+        </span>
+
+        <b id="secondaryValue">
+          ${a.secondary} mm
+        </b>
+
+      </div>
+
+      <input
+        aria-label="보조 치수"
+        type="range"
+        data-range="secondary"
+        min="${cat === 'glasses' ? 125 : 140}"
+        max="${cat === 'glasses' ? 155 : 210}"
+        value="${a.secondary}">
+
+    </div>
+
+    <div class="control">
+
+      <h3>02 / AI 및 하드웨어 기능</h3>
+
+      <div class="label">
+        소프트웨어 / 서비스 옵션
+      </div>
+
+      ${featureRows('software')}
+
+      <div class="label">
+        물리적 하드웨어 옵션
+      </div>
+
+      ${featureRows('hardware')}
+
+      <div id="translationInfo"></div>
+
+    </div>
+
+  `;
+
+  update();
+
+}
+
+// =====================================
+// LIVE UI UPDATE
+// =====================================
+
+function update(){
+
+  let a = s();
+
+  $('sizeValue').textContent =
+    a.size + ' mm';
+
+  $('secondaryValue').textContent =
+    a.secondary + ' mm';
+
+  $('stageLabel').textContent =
+    p().name + ' / ' + a.size + ' mm'
+    + (xray ? ' / X-RAY' : '');
+
+  $('qty').textContent = a.qty;
+
+  $('minus').disabled = a.qty <= 1;
+  $('plus').disabled = a.qty >= 99;
+
+  $('unit').textContent =
+    '개당 ' + money(unitPrice());
+
+  $('price').textContent =
+    money(unitPrice() * a.qty);
+
+  $('summary').textContent = [
+
+    label(p().shapes,a.shape),
+
+    label(p().materials,a.material),
+
+    label(extraList(),a.extra),
+
+    a.size + 'mm',
+
+    Object.values(a.features)
+      .filter(Boolean).length + '개 기능'
+
+  ].join(' · ');
+
+  $('bom').replaceChildren(
+
+    ...bom().map(v => {
+
+      let el = document.createElement('span');
+
+      el.textContent = v;
+
+      return el;
+
+    })
+
+  );
+
+  let warnings = [
+
+    '개념 견적 · 모든 조합은 실제 제조 검토가 필요합니다.'
+
+  ];
+
+  if(a.features.battery)
+    warnings.push(
+      '확장 배터리는 무게와 두께가 증가할 수 있습니다.'
+    );
+
+  if(a.features.camera)
+    warnings.push(
+      '카메라의 공간·전력·개인정보 보호 검토 필요.'
+    );
+
+  if(
+    cat === 'watch' &&
+    a.size === 33 &&
+    (a.features.gps || a.features.battery)
+  )
+    warnings.push(
+      '33mm 케이스의 내부 공간 확인 필요.'
+    );
+
+  $('warning').textContent =
+    warnings.join(' ');
+
+  $('translationInfo').innerHTML =
+
+    a.features.translation
+
+    ? `
+
+      <div class="flow">
+
+        <span>상대방 음성</span>
+
+        <span>→ 번역 →</span>
+
+        <b>
+          ${cat === 'glasses'
+            ? '내 안경 스피커'
+            : '내 워치 / 앱'}
+        </b>
+
+        <span>내 음성</span>
+
+        <span>→ 번역 →</span>
+
+        <b>휴대폰 스피커</b>
+
+        <div class="wide">
+          스마트폰 연동 · 양방향 통역 설계
+        </div>
+
+      </div>
+
+    `
+
+    : '';
+
+  build();
+  draw();
+
+}
+
+function choose(k){
+
+  cat = k;
+
+  resetView();
+
+  controls();
+
+}
+
+// =====================================
+// UI EVENTS
+// =====================================
+
+document.addEventListener('click',e => {
+
+  let open = e.target.closest('[data-open]');
+
+  if(open){
+
+    choose(open.dataset.open);
+
+    if(!open.closest('#tabs')){
+
+      $('studio').scrollIntoView({
+        behavior:'smooth'
+      });
+
+    }
+
+    return;
+
+  }
+
+  let b = e.target.closest('[data-key]');
+
+  if(b){
+
+    let k = b.dataset.key;
+
+    s()[k] = k === 'size'
+      ? Number(b.dataset.value)
+      : b.dataset.value;
+
+    controls();
+
+    [...$('controls').querySelectorAll('[data-key]')]
+      .find(el =>
+        el.dataset.key === k &&
+        el.dataset.value === b.dataset.value
+      )?.focus({preventScroll:true});
+
+  }
+
+});
+
+$('controls').addEventListener('input',e => {
+
+  let k = e.target.dataset.range;
+
+  if(k){
+
+    s()[k] = Number(e.target.value);
+
+    update();
+
+  }
+
+});
+
+$('controls').addEventListener('change',e => {
+
+  let k = e.target.dataset.feature;
+
+  if(k){
+
+    s().features[k] = e.target.checked;
+
+    if(k === 'sleep' && e.target.checked)
+      s().features.health = true;
+
+    if(k === 'health' && !e.target.checked)
+      s().features.sleep = false;
+
+    controls();
+
+    $('controls')
+      .querySelector('[data-feature="' + k + '"]')
+      ?.focus({preventScroll:true});
+
+  }
+
+});
+
+$('minus').onclick = () => {
+
+  s().qty = Math.max(1,s().qty - 1);
+
+  update();
+
+};
+
+$('plus').onclick = () => {
+
+  s().qty = Math.min(99,s().qty + 1);
+
+  update();
+
+};
+
+$('xray').onclick = () => {
+
+  xray = !xray;
+
+  $('xray').textContent =
+    'X-Ray ' + (xray ? 'ON' : 'OFF');
+
+  $('xray').classList.toggle('active',xray);
+
+  $('xray').setAttribute('aria-pressed',xray);
+
+  update();
+
+};
+
+$('spin').onclick = () => {
+
+  spinning = !spinning;
+
+  $('spin').classList.toggle('active',spinning);
+
+  $('spin').setAttribute('aria-pressed',spinning);
+
+};
+
+// =====================================
+// ORDER SPECIFICATION
+// =====================================
+
+$('order').onclick = () => {
+
+  let a = s();
+
+  let payload = {
+
+    simulation:true,
+
+    manufacturingVerified:false,
+
+    product:cat,
+
+    design:{
+
+      shape:a.shape,
+
+      material:a.material,
+
+      color:a.color,
+
+      accentColor:a.accent,
+
+      pattern:a.pattern,
+
+      sizeMm:a.size,
+
+      secondaryMm:a.secondary,
+
+      secondaryType:cat === 'glasses'
+        ? 'templeLength'
+        : 'wristCircumference',
+
+      option:a.extra
+
+    },
+
+    selectedFeatures:Object.keys(a.features)
+      .filter(k => a.features[k]),
+
+    translationRouting:a.features.translation
+
+      ? {
+
+        incoming:cat === 'glasses'
+          ? 'glasses_speaker'
+          : 'watch_or_phone_app',
+
+        outgoing:'phone_speaker'
+
+      }
+
+      : null,
+
+    quantity:a.qty,
+
+    unitPriceUsd:unitPrice(),
+
+    totalPriceUsd:unitPrice() * a.qty,
+
+    bomConcept:bom()
+
+  };
+
+  $('json').textContent =
+    JSON.stringify(payload,null,2);
+
+  $('copyStatus').textContent = '';
+
+  $('modal').showModal();
+
+};
+
+$('close').onclick = () => {
+
+  $('modal').close();
+
+};
+
+$('copy').onclick = async () => {
+
+  try{
+
+    await navigator.clipboard.writeText(
+      $('json').textContent
+    );
+
+    $('copyStatus').textContent = '복사 완료';
+
+  }catch{
+
+    $('copyStatus').textContent =
+      '자동 복사 불가: 위 명세를 직접 선택하여 복사하세요.';
+
+  }
+
+};
+
+// =====================================
+// INDEPENDENT CANVAS 3D ENGINE
+// =====================================
+
+// 외부 라이브러리를 사용하지 않는 XYZ 메시,
+// 원근 투영, 면 정렬 및 조명 엔진.
+// 실제 제조용 CAD가 아닌 개념 모델.
+
+const canvas = $('canvas');
+
+const ctx = canvas.getContext('2d');
+
+let faces = [];
+
+let dialStart = Infinity;
+
+let yaw = .48;
+
+let pitch = .22;
+
+let zoom = 1;
+
+let W = 1;
+
+let H = 1;
+
+const V = (x,y,z) => [x,y,z];
+
+function face(v,color,alpha=1,edge=false){
+
+  faces.push({
+    v,
+    color,
+    alpha,
+    edge
+  });
+
+}
+
+function tint(hex,k){
+
+  let n = parseInt(hex.slice(1),16);
+
+  return '#'
+
+    + [
+      n >> 16 & 255,
+      n >> 8 & 255,
+      n & 255
+    ]
+
+    .map(v =>
+      Math.round(
+        Math.max(0,Math.min(255,v*k))
+      )
+      .toString(16)
+      .padStart(2,'0')
+    )
+
+    .join('');
+
+}
+
+function skin(hex,i){
+
+  let pat = s().pattern;
+
+  if(pat === 'leopard')
+
+    return i % 11 < 3
+
+      ? tint(hex,.37)
+
+      : i % 7 < 2
+
+        ? tint(hex,1.7)
+
+        : hex;
+
+  if(pat === 'carbon')
+
+    return tint(hex,i % 2 ? .7 : 1.25);
+
+  if(pat === 'brushed')
+
+    return tint(hex,.94 + (i % 5) * .035);
+
+  return hex;
+
+}
+
+// =====================================
+// 3D SHAPE GENERATOR
+// =====================================
+
+function outline(w,h,kind,cx=0,cy=0){
+
+  let out = [];
+
+  for(let i=0;i<48;i++){
+
+    let t = i * Math.PI / 24;
+
+    let c = Math.cos(t);
+
+    let d = Math.sin(t);
+
+    let pow = kind === 'round'
+
+      ? 1
+
+      : kind === 'octagon'
+
+        ? .65
+
+        : kind === 'aviator'
+
+          ? .9
+
+          : .46;
+
+    let x = Math.sign(c)
+      * Math.pow(Math.abs(c),pow)
+      * w / 2;
+
+    let y = Math.sign(d)
+      * Math.pow(Math.abs(d),pow)
+      * h / 2;
+
+    if(kind === 'aviator')
+      x *= .82 + .18 * (y/h + .5);
+
+    out.push([
+      cx+x,
+      cy+y
+    ]);
+
+  }
+
+  return out;
+
+}
+
+function extrude(
+  poly,z,d,col,
+  a=1,
+  patterned=false,
+  hole=null
+){
+
+  let n = poly.length;
+
+  for(let i=0;i<n;i++){
+
+    let j = (i+1) % n;
+
+    let P = poly[i];
+
+    let Q = poly[j];
+
+    let c = patterned
+      ? skin(col,i)
+      : col;
+
+    let p0 = V(...P,z-d/2);
+
+    let q0 = V(...Q,z-d/2);
+
+    let p1 = V(...P,z+d/2);
+
+    let q1 = V(...Q,z+d/2);
+
+    face(
+      [p0,q0,q1,p1],
+      c,a
+    );
+
+    if(hole){
+
+      let R = hole[i];
+
+      let S = hole[j];
+
+      let r0 = V(...R,z-d/2);
+
+      let s0 = V(...S,z-d/2);
+
+      let r1 = V(...R,z+d/2);
+
+      let s1 = V(...S,z+d/2);
+
+      face(
+        [p1,q1,s1,r1],
+        c,a
+      );
+
+      face(
+        [p0,r0,s0,q0],
+        c,a
+      );
+
+      face(
+        [r0,r1,s1,s0],
+        c,a
+      );
+
+    }else if(patterned){
+
+      face([
+
+        p1,
+
+        q1,
+
+        V(
+
+          poly.reduce(
+            (v,b)=>v+b[0],0
+          ) / n,
+
+          poly.reduce(
+            (v,b)=>v+b[1],0
+          ) / n,
+
+          z+d/2
+
+        )
+
+      ],c,a);
+
+      face([
+
+        p0,
+
+        V(
+
+          poly.reduce(
+            (v,b)=>v+b[0],0
+          ) / n,
+
+          poly.reduce(
+            (v,b)=>v+b[1],0
+          ) / n,
+
+          z-d/2
+
+        ),
+
+        q0
+
+      ],c,a);
+
+    }
+
+  }
+
+  if(!hole && !patterned){
+
+    face(
+      poly.map(P=>V(...P,z+d/2)),
+      col,a
+    );
+
+    face(
+      poly.slice()
+        .reverse()
+        .map(P=>V(...P,z-d/2)),
+      col,a
+    );
+
+  }
+
+}
+
+// =====================================
+// 3D BOX
+// =====================================
+
+function box(x,y,z,w,h,d,c,a=1){
+
+  let p = [
+
+    [-1,-1,-1],
+
+    [1,-1,-1],
+
+    [1,1,-1],
+
+    [-1,1,-1],
+
+    [-1,-1,1],
+
+    [1,-1,1],
+
+    [1,1,1],
+
+    [-1,1,1]
+
+  ].map(q =>
+
+    V(
+
+      x + q[0]*w/2,
+
+      y + q[1]*h/2,
+
+      z + q[2]*d/2
+
+    )
+
+  );
+
+  for(let ids of [
+
+    [0,3,2,1],
+
+    [4,5,6,7],
+
+    [0,1,5,4],
+
+    [1,2,6,5],
+
+    [2,3,7,6],
+
+    [3,0,4,7]
+
+  ])
+
+    face(
+      ids.map(i=>p[i]),
+      c,a
+    );
+
+}
+
+// =====================================
+// 3D TEMPLE SEGMENTS
+// =====================================
+
+function beam(A,B,w,h,col,a=1){
+
+  let dx = B[0]-A[0];
+
+  let dz = B[2]-A[2];
+
+  let l = Math.hypot(dx,dz) || 1;
+
+  let ox = -dz/l*w/2;
+
+  let oz = dx/l*w/2;
+
+  let p = [
+
+    V(A[0]+ox,A[1]-h/2,A[2]+oz),
+
+    V(A[0]-ox,A[1]-h/2,A[2]-oz),
+
+    V(B[0]-ox,B[1]-h/2,B[2]-oz),
+
+    V(B[0]+ox,B[1]-h/2,B[2]+oz)
+
+  ];
+
+  p.push(
+
+    ...p.map(v=>
+
+      V(v[0],v[1]+h,v[2])
+
+    )
+
+  );
+
+  for(let ids of [
+
+    [0,1,2,3],
+
+    [4,7,6,5],
+
+    [0,4,5,1],
+
+    [1,5,6,2],
+
+    [2,6,7,3],
+
+    [3,7,4,0]
+
+  ])
+
+    face(
+      ids.map(i=>p[i]),
+      col,a
+    );
+
+}
+
+// =====================================
+// PRODUCT MODEL ASSEMBLY
+// =====================================
+
+function build(){
+
+  faces = [];
+
+  dialStart = Infinity;
+
+  let a = s();
+
+  let f = a.features;
+
+  let alpha = xray ? .19 : 1;
+
+  let c = a.color;
+
+  let patterned = a.pattern !== 'solid';
+
+  // ================================
+  // AI SUNGLASSES
+  // ================================
+
+  if(cat === 'glasses'){
+
+    let width = a.size;
+
+    let lw = (width-16)/2;
+
+    let lh = lw * (
+
+      a.shape === 'round'
+
+        ? .87
+
+        : a.shape === 'aviator'
+
+          ? .78
+
+          : .68
+
+    );
+
+    let center = (lw+12)/2;
+
+    let z = 25;
+
+    let thick =
+      a.material === 'titanium'
+        ? 2.5
+        : 4.5;
+
+    for(let side of [-1,1]){
+
+      let x = side * center;
+
+      // Frame rim
+
+      extrude(
+
+        outline(
+          lw,lh,a.shape,x,0
+        ),
+
+        z,
+
+        5,
+
+        c,
+
+        alpha,
+
+        patterned,
+
+        outline(
+          lw-2*thick,
+          lh-2*thick,
+          a.shape,
+          x,0
+        )
+
+      );
+
+      // Lens
+
+      extrude(
+
+        outline(
+          lw-2*thick,
+          lh-2*thick,
+          a.shape,
+          x,0
+        ),
+
+        z,
+
+        1.8,
+
+        a.accent,
+
+        xray ? .08 : .94
+
+      );
+
+      // Temple
+
+      let tx = side * (width/2-3);
+
+      let len = a.secondary * .72;
+
+      let ty = lh * .28;
+
+      let segments = [
+
+        V(tx,ty,z),
+
+        V(
+          tx+side*2,
+          ty,
+          z-len*.57
+        ),
+
+        V(
+          tx+side*1,
+          ty-4,
+          z-len*.82
+        ),
+
+        V(
+          tx-side*4,
+          ty-15,
+          z-len
+        )
+
+      ];
+
+      for(let i=0;i<3;i++)
+
+        beam(
+
+          segments[i],
+
+          segments[i+1],
+
+          7,
+
+          f.battery ? 12 : 9,
+
+          patterned
+            ? skin(c,i+2)
+            : c,
+
+          alpha
+
+        );
+
+      // Hinge
+
+      box(
+        tx,ty,z,
+        6,5,6,
+        '#969da2',
+        alpha
+      );
+
+      // Internal electronic components
+
+      if(xray){
+
+        // PCB
+
+        box(
+          tx,ty,
+          z-len*.23,
+          4,4,23,
+          '#19795e'
+        );
+
+        // Main chip
+
+        box(
+          tx,ty+1,
+          z-len*.23,
+          3,3,8,
+          '#aebfc9'
+        );
+
+        // Battery
+
+        box(
+          tx,ty,
+          z-len*.48,
+          4,5,
+          f.battery ? 25 : 18,
+          '#d8a44e'
+        );
+
+        // Speaker module
+
+        box(
+          tx,ty-1,
+          z-len*.70,
+          5,5,10,
+          '#4c83a6'
+        );
+
+      }
+
+    }
+
+    // Nose bridge
+
+    box(
+      0,lh*.19,z,
+      18,4,5,
+      c,alpha
+    );
+
+    // Optional camera
+
+    if(f.camera){
+
+      box(
+        width/2-6,
+        lh*.28,
+        z+3,
+        6,6,3,
+        '#111a20',
+        alpha
+      );
+
+      if(xray)
+
+        box(
+          width/2-6,
+          lh*.28,z,
+          5,5,6,
+          '#7759b0'
+        );
+
+    }
+
+  // ================================
+  // AI SMARTWATCH
+  // ================================
+
+  }else{
+
+    let d = a.size;
+
+    let kind = a.shape;
+
+    let depth = f.battery ? 13 : 10;
+
+    let strap = a.secondary * .43;
+
+    let strapCol =
+
+      a.extra === 'metal'
+
+        ? c
+
+        : a.extra === 'leather'
+
+          ? '#694c38'
+
+          : '#30363b';
+
+    // Watch straps
+
+    for(let side of [-1,1]){
+
+      let y =
+        side * (d/2+strap/2-3);
+
+      extrude(
+
+        outline(
+          d*.57,
+          strap,
+          'square',
+          0,y
+        ),
+
+        -2,
+
+        3,
+
+        strapCol,
+
+        alpha
+
+      );
+
+      if(a.extra === 'metal')
+
+        for(
+          let i=0;
+          i<Math.floor(strap/8);
+          i++
+        )
+
+          box(
+            0,
+            side*(d/2+i*8),
+            .1,
+            d*.55,
+            1.2,
+            .8,
+            '#5e6970',
+            alpha
+          );
+
+    }
+
+    // Watch case
+
+    extrude(
+
+      outline(d,d,kind),
+
+      0,
+
+      depth,
+
+      c,
+
+      alpha,
+
+      patterned
+
+    );
+
+    // Display
+
+    extrude(
+
+      outline(
+        d*.88,
+        d*.88,
+        kind
+      ),
+
+      depth/2+.35,
+
+      1,
+
+      a.accent,
+
+      xray ? .09 : 1
+
+    );
+
+    // Crown
+
+    box(
+      d/2+1,
+      1,0,
+      4,5,5,
+      c,alpha
+    );
+
+    if(xray){
+
+      // Main circuit board
+
+      extrude(
+
+        outline(
+          d*.78,
+          d*.76,
+          kind
+        ),
+
+        0,
+
+        1.5,
+
+        '#207f63'
+
+      );
+
+      // Processor
+
+      box(
+        -d*.12,
+        d*.1,
+        1.3,
+        d*.24,
+        d*.22,
+        2,
+        '#a9bdc8'
+      );
+
+      // Battery
+
+      box(
+        d*.08,
+        -d*.13,
+        -2,
+        d*.52,
+        d*.35,
+        f.battery ? 4 : 3,
+        '#d9a34d'
+      );
+
+      // Health sensor
+
+      if(f.health)
+
+        box(
+          0,0,
+          -depth/2-.4,
+          8,8,1,
+          '#48a67b'
+        );
+
+      // GPS module
+
+      if(f.gps)
+
+        box(
+          0,
+          d*.30,
+          2,
+          9,3,2,
+          '#8b66bc'
+        );
+
+    }else{
+
+      dialStart = faces.length;
+
+      let zz = depth/2+1;
+
+      // Dial index
+
+      for(let i=0;i<12;i++){
+
+        let t = i*Math.PI/6;
+
+        box(
+          Math.sin(t)*d*.33,
+          Math.cos(t)*d*.33,
+          zz,
+          1.1,1.1,.15,
+          '#c9d2d4'
+        );
+
+      }
+
+      // 3D 7세그먼트 표시
+
+      for(let [x,num] of [
+
+        [-d*.24,1],
+
+        [-d*.10,0],
+
+        [d*.08,0],
+
+        [d*.22,8]
+
+      ])
+
+        digits(
+          x,0,zz,
+          num,
+          d*.095
+        );
+
+      box(
+        0,1.2,zz,
+        .8,.8,.3,
+        '#dbe2e3'
+      );
+
+      box(
+        0,-1.2,zz,
+        .8,.8,.3,
+        '#dbe2e3'
+      );
+
+      if(f.health)
+
+        box(
+          0,-d*.19,zz,
+          3,1,.3,
+          '#8ad2a7'
+        );
+
+    }
+
+  }
+
+}
+
+// =====================================
+// DIGITAL WATCH DISPLAY
+// =====================================
+
+function digits(x,y,z,n,k){
+
+  let seg = [
+
+    'abcdef',
+
+    'bc',
+
+    'abdeg',
+
+    'abcdg',
+
+    'bcfg',
+
+    'acdfg',
+
+    'acdefg',
+
+    'abc',
+
+    'abcdefg',
+
+    'abcdfg'
+
+  ][n];
+
+  let a = [
+
+    ['a',0,1,1,.18],
+
+    ['g',0,0,1,.18],
+
+    ['d',0,-1,1,.18],
+
+    ['f',-.5,.5,.18,.85],
+
+    ['b',.5,.5,.18,.85],
+
+    ['e',-.5,-.5,.18,.85],
+
+    ['c',.5,-.5,.18,.85]
+
+  ];
+
+  a.forEach(([ch,dx,dy,w,h])=>{
+
+    if(seg.includes(ch))
+
+      box(
+
+        x+dx*k,
+
+        y+dy*k,
+
+        z,
+
+        w*k,
+
+        h*k,
+
+        .14,
+
+        '#edf1ef'
+
+      );
+
+  });
+
+}
+
+// =====================================
+// CAMERA ROTATION
+// =====================================
+
+function rotate(v){
+
+  let [x,y,z] = v;
+
+  let cs = Math.cos(yaw);
+
+  let sn = Math.sin(yaw);
+
+  let u = x*cs+z*sn;
+
+  let w = -x*sn+z*cs;
+
+  let cp = Math.cos(pitch);
+
+  let sp = Math.sin(pitch);
+
+  return [
+
+    u,
+
+    y*cp-w*sp,
+
+    y*sp+w*cp
+
+  ];
+
+}
+
+// =====================================
+// 3D RENDER ENGINE
+// =====================================
+
+function draw(){
+
+  if(!ctx) return;
+
+  ctx.clearRect(0,0,W,H);
+
+  let scale =
+    Math.min(W/190,H/205)*zoom;
+
+  let dist = 420;
+
+  let shadow = ctx.createRadialGradient(
+
+    W/2,H*.80,0,
+
+    W/2,H*.80,W*.34
+
+  );
+
+  shadow.addColorStop(0,'#20282024');
+
+  shadow.addColorStop(1,'#20282000');
+
+  ctx.save();
+
+  ctx.translate(W/2,H*.80);
+
+  ctx.scale(1,.22);
+
+  ctx.translate(-W/2,-H*.80);
+
+  ctx.fillStyle = shadow;
+
+  ctx.fillRect(0,0,W,H*4);
+
+  ctx.restore();
+
+  let render = faces.map((f,i)=>{
+
+    let v = f.v.map(rotate);
+
+    return {
+
+      ...f,
+
+      r:v,
+
+      dial:i>=dialStart,
+
+      depth:v.reduce(
+        (n,p)=>n+p[2],0
+      ) / v.length
+
+    };
+
+  })
+
+  .filter(f=>
+
+    !f.dial ||
+
+    Math.cos(yaw)*Math.cos(pitch)>0
+
+  )
+
+  .sort((a,b)=>
+
+    Number(a.dial)-Number(b.dial)
+
+    || a.depth-b.depth
+
+  );
+
+  for(let f of render){
+
+    let r = f.r;
+
+    let p = r.map(v=>{
+
+      let k = dist/(dist-v[2]);
+
+      return [
+
+        W/2+v[0]*scale*k,
+
+        H/2-v[1]*scale*k
+
+      ];
+
+    });
+
+    let u = r[1].map(
+      (v,i)=>v-r[0][i]
+    );
+
+    let v = r[2].map(
+      (v,i)=>v-r[0][i]
+    );
+
+    let n = [
+
+      u[1]*v[2]-u[2]*v[1],
+
+      u[2]*v[0]-u[0]*v[2],
+
+      u[0]*v[1]-u[1]*v[0]
+
+    ];
+
+    let l = Math.hypot(...n) || 1;
+
+    let light = .64+.42*Math.abs(
+
+      (
+
+        n[0]*-.45
+
+        +n[1]*.65
+
+        +n[2]*.61
+
+      ) / l
+
+    );
+
+    ctx.globalAlpha = f.alpha;
+
+    ctx.fillStyle = tint(f.color,light);
+
+    ctx.beginPath();
+
+    p.forEach(([x,y],i)=>
+
+      i
+        ? ctx.lineTo(x,y)
+        : ctx.moveTo(x,y)
+
+    );
+
+    ctx.closePath();
+
+    ctx.fill();
+
+    if(f.alpha === 1){
+
+      ctx.strokeStyle = ctx.fillStyle;
+
+      ctx.lineWidth = .55;
+
+      ctx.stroke();
+
+    }
+
+  }
+
+  ctx.globalAlpha = 1;
+
+}
+
+// =====================================
+// RESPONSIVE RENDER SIZE
+// =====================================
+
+function resize(){
+
+  let r = canvas.getBoundingClientRect();
+
+  let d = Math.min(
+    devicePixelRatio || 1,
+    2
+  );
+
+  W = Math.max(1,r.width);
+
+  H = Math.max(1,r.height);
+
+  canvas.width = Math.round(W*d);
+
+  canvas.height = Math.round(H*d);
+
+  ctx.setTransform(d,0,0,d,0,0);
+
+  draw();
+
+}
+
+function resetView(){
+
+  yaw = .48;
+
+  pitch = .22;
+
+  zoom = 1;
+
+  draw();
+
+}
+
+function zoomBy(k){
+
+  zoom = Math.max(
+    .55,
+    Math.min(2.2,zoom*k)
+  );
+
+  draw();
+
+}
+
+$('reset').onclick = resetView;
+
+$('zoomIn').onclick = () => zoomBy(1.15);
+
+$('zoomOut').onclick = () => zoomBy(1/1.15);
+
+// =====================================
+// MOUSE AND MOBILE TOUCH CONTROLS
+// =====================================
+
+let pointers = new Map();
+
+const distance = () => {
+
+  let [a,b] = [...pointers.values()];
+
+  return Math.hypot(
+    a.x-b.x,
+    a.y-b.y
+  );
+
+};
+
+canvas.addEventListener('pointerdown',e=>{
+
+  canvas.setPointerCapture(e.pointerId);
+
+  pointers.set(
+    e.pointerId,
+    {
+      x:e.clientX,
+      y:e.clientY
+    }
+  );
+
+});
+
+canvas.addEventListener('pointermove',e=>{
+
+  if(!pointers.has(e.pointerId))
+    return;
+
+  let old = pointers.get(e.pointerId);
+
+  let before =
+    pointers.size === 2
+      ? distance()
+      : 0;
+
+  pointers.set(
+    e.pointerId,
+    {
+      x:e.clientX,
+      y:e.clientY
+    }
+  );
+
+  if(pointers.size === 1){
+
+    yaw += (e.clientX-old.x)*.012;
+
+    pitch = Math.max(
+
+      -1.45,
+
+      Math.min(
+        1.45,
+        pitch+(e.clientY-old.y)*.012
+      )
+
+    );
+
+    draw();
+
+  }else if(
+    pointers.size === 2 &&
+    before > 1
+  ){
+
+    zoomBy(distance()/before);
+
+  }
+
+});
+
+[
+
+  'pointerup',
+
+  'pointercancel',
+
+  'lostpointercapture'
+
+].forEach(k =>
+
+  canvas.addEventListener(k,e=>
+
+    pointers.delete(e.pointerId)
+
+  )
+
+);
+
+canvas.addEventListener('wheel',e=>{
+
+  e.preventDefault();
+
+  zoomBy(
+    Math.exp(-e.deltaY*.001)
+  );
+
+},{passive:false});
+
+canvas.addEventListener('keydown',e=>{
+
+  let keys = [
+
+    'ArrowLeft',
+
+    'ArrowRight',
+
+    'ArrowUp',
+
+    'ArrowDown',
+
+    '+',
+
+    '=',
+
+    '-'
+
+  ];
+
+  if(!keys.includes(e.key))
+    return;
+
+  e.preventDefault();
+
+  if(e.key === 'ArrowLeft')
+    yaw -= .12;
+
+  if(e.key === 'ArrowRight')
+    yaw += .12;
+
+  if(e.key === 'ArrowUp')
+    pitch = Math.max(
+      -1.45,pitch-.12
+    );
+
+  if(e.key === 'ArrowDown')
+    pitch = Math.min(
+      1.45,pitch+.12
+    );
+
+  if(e.key === '+' || e.key === '=')
+    zoomBy(1.15);
+
+  if(e.key === '-')
+    zoomBy(1/1.15);
+
+  draw();
+
+});
+
+// =====================================
+// INITIALIZATION
+// =====================================
+
+new ResizeObserver(resize)
+  .observe(canvas);
+
+controls();
+
+resize();
+
+let last = 0;
+
+function animate(t){
+
+  if(
+    spinning &&
+    pointers.size === 0 &&
+    last
+  ){
+
+    yaw += Math.min(t-last,50)*.00045;
+
+    draw();
+
+  }
+
+  last = t;
+
+  requestAnimationFrame(animate);
+
+}
+
+requestAnimationFrame(animate);
+
+</script>
 
 </body>
 </html>

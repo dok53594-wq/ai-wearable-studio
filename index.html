@@ -2,581 +2,382 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI WEARABLE STUDIO | Make it yours</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI WEARABLE STUDIO — V2.1</title>
 
 <style>
 :root{
-  --bg:#0d1014;
-  --panel:#151a20;
-  --line:#303841;
-  --ink:#f3f4f0;
-  --muted:#a3adb8;
-  --gold:#e0bd80;
-  --green:#a5ceb8;
+  color-scheme:dark;
+  --bg:#0c1014;
+  --panel:#171d23;
+  --line:#303943;
+  --ink:#f2f3ef;
+  --muted:#a8b0b9;
+  --gold:#e3c18a;
+  --green:#a8d6bf;
 }
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-
 body{
   margin:0;
   background:var(--bg);
   color:var(--ink);
-  font:14px/1.6 Arial,"Noto Sans KR",sans-serif;
+  font:14px/1.6 system-ui,sans-serif;
 }
-
 a{color:inherit;text-decoration:none}
 button,input,select{font:inherit}
-button,select,input[type=range]{cursor:pointer}
-button{color:inherit}
-
-button:focus-visible,
-a:focus-visible,
-canvas:focus-visible{
+button{cursor:pointer;color:inherit}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,a:focus-visible,canvas:focus-visible{
   outline:2px solid var(--gold);
   outline-offset:3px;
 }
-
-button:disabled{opacity:.45;cursor:not-allowed}
 h1,h2,h3,p{margin:0}
-h1,h2{font-weight:400;line-height:1.12}
-
-h1{
-  font:clamp(48px,7vw,96px)/.98 Georgia,serif;
-  letter-spacing:-.05em;
+h1,h2{
+  font-family:Georgia,serif;
+  font-weight:400;
+  line-height:1.08;
+  letter-spacing:-.035em;
 }
-
-h2{
-  font-size:clamp(28px,4vw,46px);
-  letter-spacing:-.04em;
-}
-
-h3{font-size:16px}
-.wrap{width:min(1320px,92%);margin:auto}
-.muted,small{color:var(--muted)}
-
-.eyebrow{
-  color:var(--gold);
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:2.5px;
-  text-transform:uppercase;
-  margin-bottom:12px;
-}
-
-.notice{
-  font-size:12px;
-  color:var(--muted);
-  margin:10px 0;
-}
-
+h1{font-size:clamp(42px,7vw,90px)}
+h2{font-size:clamp(30px,4vw,48px)}
+h3{font-size:15px}
+small,.muted{color:var(--muted)}
+.wrap{width:min(1380px,94%);margin:auto}
 .top{
-  background:#1b2026;
-  color:#d4d9db;
   text-align:center;
-  padding:8px;
   font-size:10px;
-  letter-spacing:1.4px;
+  letter-spacing:2px;
+  padding:8px;
+  background:#20282e;
+  color:#dce0df;
 }
-
 header{border-bottom:1px solid var(--line)}
-
-.nav{
-  min-height:76px;
+.nav,.row{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:20px;
-  flex-wrap:wrap;
+  gap:10px;
 }
-
+.nav{min-height:74px;flex-wrap:wrap}
 .logo{
-  font-size:12px;
-  font-weight:bold;
+  font-weight:800;
   letter-spacing:2px;
-  line-height:1.3;
+  font-size:13px;
+  line-height:1.4;
 }
-
-.logo b{color:var(--gold)}
-
+.logo b,.eyebrow{color:var(--gold)}
 nav{
   display:flex;
-  gap:24px;
+  gap:22px;
   font-size:12px;
   color:var(--muted);
 }
-
 nav a:hover{color:var(--gold)}
-
-.btn{
-  display:inline-flex;
-  justify-content:center;
-  align-items:center;
-  gap:8px;
-  padding:12px 18px;
+.btn,.choice{
   border:1px solid var(--line);
-  border-radius:6px;
-  background:#20262e;
+  background:#222a31;
+  border-radius:7px;
+  padding:10px 14px;
   color:var(--ink);
-  font-weight:bold;
   font-size:12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
 }
-
-.btn:hover,.choice:hover{
+.btn:hover,.choice:hover,.choice.active{
   border-color:var(--gold);
 }
-
+.choice.active{
+  color:var(--gold);
+  background:#e3c18a18;
+}
 .primary{
   background:var(--gold);
-  color:#171512;
+  color:#191713;
   border-color:var(--gold);
+  font-weight:750;
 }
-
-.outline{background:transparent}
 .full{width:100%}
-
+.eyebrow{
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:700;
+  margin-bottom:8px;
+}
 .hero{
   display:grid;
   grid-template-columns:1fr 1fr;
-  min-height:430px;
-  margin:28px 0 48px;
+  overflow:hidden;
+  margin:24px 0 42px;
   border:1px solid var(--line);
   border-radius:16px;
-  overflow:hidden;
-  background:linear-gradient(120deg,#1b242b,#10151a);
+  background:linear-gradient(125deg,#232e35,#11161b);
+  min-height:365px;
 }
-
 .hero-copy{
-  padding:clamp(24px,5vw,65px);
+  padding:clamp(25px,5vw,65px);
   display:flex;
   flex-direction:column;
   align-items:flex-start;
   justify-content:center;
   gap:20px;
 }
-
-.hero em{
-  color:var(--gold);
-  font-weight:400;
-}
-
-.hero p{
-  max-width:420px;
-  color:#c0c9cf;
-  line-height:1.9;
-}
-
+.hero em{color:var(--gold);font-weight:400}
+.hero p{max-width:410px;color:#c0cbd0}
 .hero-art{
   display:grid;
   place-items:center;
-  min-height:300px;
-  position:relative;
   background:radial-gradient(
     ellipse at 45% 35%,
-    #59636b,#242c34 45%,#10151b 80%
+    #53636b,#20282e 65%,#11161b
   );
+  min-height:270px;
 }
-
 .hero-art svg{
-  width:95%;
+  width:94%;
   max-width:600px;
-  filter:drop-shadow(12px 15px 18px #0007);
+  filter:drop-shadow(10px 16px 15px #0008);
 }
-
-.hero-art small{
-  position:absolute;
-  bottom:20px;
-  right:20px;
-  letter-spacing:2px;
-  font-size:10px;
-}
-
-.section-head{
+.head{
   display:flex;
   justify-content:space-between;
   align-items:end;
-  gap:15px;
-  margin:40px 0 20px;
+  gap:12px;
+  margin:36px 0 16px;
 }
-
-.product-grid{
+.products,.studio{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:16px;
+  gap:14px;
 }
-
-.product{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:22px;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:10px;
-}
-
-.product h3{font:28px Georgia,serif}
-.product .btn{margin-top:auto}
-.product small{font-size:11px}
-
-.studio{
-  margin-top:20px;
-  display:grid;
-  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
-  gap:16px;
-  align-items:start;
-}
-
 .panel{
-  background:var(--panel);
+  min-width:0;
   border:1px solid var(--line);
+  background:var(--panel);
   border-radius:12px;
   overflow:hidden;
-  min-width:0;
 }
-
-.pad{padding:20px}
-
-.viewer{
-  position:sticky;
-  top:12px;
+.pad{padding:18px}
+.product{
+  display:grid;
+  gap:10px;
+  justify-items:start;
 }
-
+.product h3{font:27px Georgia,serif}
+.studio{
+  grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+  align-items:start;
+}
+.viewer{position:sticky;top:12px}
 .bar{
+  padding:12px;
+  border-bottom:1px solid var(--line);
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:8px;
   flex-wrap:wrap;
-  padding:14px;
-  border-bottom:1px solid var(--line);
 }
-
-.tabs,.choices,.tools{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-}
-
-.choice{
-  border:1px solid var(--line);
-  background:#20262d;
-  padding:9px 12px;
-  border-radius:6px;
-  font-size:12px;
-}
-
-.choice.active{
-  color:var(--gold);
-  border-color:var(--gold);
-  background:#e0bd8013;
-}
-
+.choices{display:flex;gap:7px;flex-wrap:wrap}
 .stage{
-  height:clamp(300px,44vw,530px);
+  height:clamp(310px,43vw,550px);
   position:relative;
   background:radial-gradient(
-    ellipse at 50% 35%,
-    #f0f1ee,#d9dedb 60%,#b9c0be
+    ellipse at 46% 35%,
+    #fff,#e8e9e5 55%,#b9c2c3
   );
   overflow:hidden;
 }
-
 .stage canvas{
-  display:block;
   width:100%;
   height:100%;
+  display:block;
   touch-action:none;
   cursor:grab;
 }
-
 .stage canvas:active{cursor:grabbing}
-
-.stage-label,.stage-help{
+.hud,.hint{
   position:absolute;
   pointer-events:none;
-  color:#38444b;
-  font-size:10px;
-  letter-spacing:.5px;
+  color:#36434a;
+  font-size:11px;
 }
-
-.stage-label{
-  top:15px;
-  left:15px;
-  background:#fff9;
-  padding:7px 10px;
-  border-radius:4px;
+.hud{
+  top:12px;
+  left:12px;
+  background:#ffffffc9;
+  padding:5px 9px;
+  border-radius:5px;
 }
-
-.stage-help{
+.hint{
   bottom:12px;
-  left:14px;
-  right:14px;
+  left:0;
+  right:0;
   text-align:center;
 }
-
-.viewer-foot{padding:15px}
-.viewer-foot h3{font-size:13px}
-
 .bom{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:6px;
-  margin-top:10px;
+  margin:8px 0;
 }
-
 .bom span{
-  padding:8px;
-  background:#20272d;
-  border-radius:4px;
+  background:#222b31;
+  border-radius:5px;
+  padding:7px;
   font-size:11px;
-  color:#d4dce0;
 }
-
-.bom span:before{
-  content:"• ";
-  color:var(--gold);
+.bom span:before{content:'• ';color:var(--gold)}
+.notice{
+  font-size:11px;
+  color:var(--muted);
+  margin:10px 0;
 }
-
-.row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-}
-
 .control{
-  padding:17px 0;
+  padding:15px 0;
   border-bottom:1px solid var(--line);
 }
-
 .control:first-child{padding-top:0}
-.control h3{margin-bottom:8px}
-
 .label{
   font-size:12px;
   color:var(--muted);
-  margin:12px 0 7px;
+  margin:12px 0 6px;
 }
-
-.swatches{
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
-}
-
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
 .swatch{
   display:grid;
   justify-items:center;
-  gap:4px;
-  background:transparent;
+  gap:3px;
   border:1px solid transparent;
-  border-radius:7px;
-  padding:4px;
+  border-radius:6px;
+  background:none;
+  padding:3px;
   color:var(--muted);
   font-size:10px;
 }
-
 .swatch i{
-  display:block;
-  width:30px;
-  height:30px;
+  width:29px;
+  height:29px;
+  border:1px solid #fff4;
   border-radius:50%;
-  border:1px solid #ffffff30;
 }
-
 .swatch.active{
   border-color:var(--gold);
   color:var(--gold);
 }
-
 input[type=range]{
   width:100%;
   accent-color:var(--gold);
+  cursor:pointer;
 }
-
 .option{
   display:flex;
+  gap:9px;
   align-items:center;
-  gap:10px;
-  padding:10px 0;
+  padding:9px 0;
   border-bottom:1px solid #293139;
 }
-
-.option:last-child{border:0}
-
 .option input{
   width:18px;
   height:18px;
   accent-color:var(--gold);
-  flex-shrink:0;
+  flex:none;
 }
-
-.option .desc{flex:1}
-.option strong{font-size:13px}
-
-.option small{
-  display:block;
-  font-size:11px;
-  line-height:1.5;
-}
-
-.option .fee{
-  white-space:nowrap;
+.desc{flex:1}
+.desc small{display:block;font-size:11px}
+.fee{
   color:var(--gold);
+  white-space:nowrap;
   font-size:12px;
 }
-
 .flow{
   display:grid;
   grid-template-columns:1fr auto 1fr;
   gap:8px;
   align-items:center;
   text-align:center;
-  background:#202a2b;
-  border:1px solid #3f5551;
   padding:12px;
+  border:1px solid #405851;
+  background:#202c2c;
   border-radius:7px;
   font-size:11px;
   margin-top:10px;
 }
-
 .flow b{color:var(--green)}
-
-.flow .wide{
-  grid-column:1/-1;
-  border-top:1px solid #3f5551;
-  padding-top:7px;
-  color:#b4c8c4;
-}
-
 .warning{
-  padding:12px;
+  padding:10px;
+  margin:12px 0;
+  background:#e3c18a12;
   border-left:3px solid var(--gold);
-  background:#e0bd8010;
+  color:#e3cfad;
   font-size:12px;
-  color:#dfcba9;
-  margin:12px 0;
 }
-
 .price{
-  font-size:32px;
+  font-size:30px;
   color:var(--gold);
-  font-weight:bold;
-  line-height:1;
+  font-weight:750;
 }
-
-.qty{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.qty button{padding:5px 12px}
-
-.summary{
-  margin:12px 0;
-  color:var(--muted);
-  font-size:12px;
-}
-
 .steps{
   display:grid;
   grid-template-columns:repeat(4,1fr);
   gap:12px;
-  margin-bottom:40px;
+  margin-bottom:36px;
 }
-
 .step{
   border-top:1px solid var(--line);
-  padding:18px 8px;
+  padding:15px 5px;
 }
-
-.step b{
-  color:var(--gold);
-  font:25px Georgia,serif;
-}
-
-.step p{
-  color:var(--muted);
-  font-size:12px;
-  margin-top:8px;
-}
-
+.step b{color:var(--gold);font:25px Georgia,serif}
+.step p{font-size:12px;color:var(--muted)}
 footer{
   border-top:1px solid var(--line);
-  padding:26px 0;
+  padding:22px 0;
   color:var(--muted);
   font-size:11px;
 }
-
 dialog{
   width:min(650px,94%);
   max-height:90vh;
-  overflow:auto;
   background:var(--panel);
   color:var(--ink);
   border:1px solid var(--line);
   border-radius:12px;
-  padding:20px;
+  padding:18px;
 }
-
 dialog::backdrop{background:#000b}
-
 pre{
   white-space:pre-wrap;
   overflow-wrap:anywhere;
-  background:#0b0e11;
-  border-radius:6px;
-  padding:14px;
-  font-size:11px;
+  background:#0b1014;
+  padding:12px;
   max-height:45vh;
   overflow:auto;
+  font-size:11px;
 }
-
-.hidden{display:none!important}
-
 @media(max-width:820px){
-
-  .hero,.studio{
-    grid-template-columns:1fr;
-  }
-
+  .hero,.studio{grid-template-columns:1fr}
   .viewer{position:static}
-  .hero{min-height:0}
-  .hero-copy{padding:30px}
-  .hero-art{min-height:250px}
-  .hero-art svg{max-height:290px}
-
   nav{
     order:3;
     width:100%;
     overflow:auto;
     white-space:nowrap;
-    padding-bottom:12px;
+    padding-bottom:10px;
   }
-
-  .nav{padding-top:12px;gap:10px}
+  .nav{padding-top:10px}
   .steps{grid-template-columns:1fr 1fr}
-  .pad{padding:16px}
-  .section-head{align-items:start}
-  .product{padding:15px}
-  .product h3{font-size:22px}
-  .bom{grid-template-columns:1fr 1fr}
+  .hero-art svg{max-height:285px}
 }
-
-@media(max-width:380px){
-  .product-grid{grid-template-columns:1fr}
-  .bar{padding:10px}
+@media(max-width:400px){
+  .products{grid-template-columns:1fr}
+  .pad{padding:13px}
   .choice{padding:8px}
-  .btn{padding:10px}
+  .stage{height:300px}
   .bom{grid-template-columns:1fr}
-  .stage{height:280px}
 }
-
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
@@ -585,10 +386,8 @@ pre{
 
 <body>
 
-<!-- HEADER -->
-
 <div class="top">
-  PERSONAL DESIGN · PERSONAL INTELLIGENCE · CONCEPT V2.0
+  PERSONAL DESIGN · PERSONAL INTELLIGENCE / V2.1 CONCEPT
 </div>
 
 <header>
@@ -606,7 +405,7 @@ pre{
     </nav>
 
     <a class="btn primary" href="#studio">
-      나만의 제품 만들기 ↗
+      디자인 시작 ↗
     </a>
 
   </div>
@@ -630,135 +429,128 @@ pre{
     </h1>
 
     <p>
-      당신의 스타일과 필요한 인공지능을 하나의 웨어러블에.
-      원하는 외관부터 기능까지 직접 구성하는
-      맞춤형 AI 제품.
+      당신의 취향과 필요한 인공지능을
+      하나의 웨어러블에.
+      프레임부터 케이스, 렌즈, 스트랩까지
+      직접 선택하세요.
     </p>
 
     <a class="btn primary" href="#studio">
-      디자인 시작하기 ↗
+      나만의 제품 만들기 ↗
     </a>
 
   </div>
 
   <div class="hero-art">
 
-    <svg viewBox="0 0 600 380"
+    <svg viewBox="0 0 600 350"
       role="img"
-      aria-label="선글라스와 스마트워치의 디자인 개념 일러스트">
+      aria-label="AI 선글라스와 스마트워치 콘셉트">
 
       <defs>
 
         <linearGradient id="metal" x2="1" y2="1">
-          <stop stop-color="#e3e6e6"/>
-          <stop offset=".5" stop-color="#65747b"/>
-          <stop offset="1" stop-color="#cbd4d5"/>
+          <stop stop-color="#f2eee3"/>
+          <stop offset=".5" stop-color="#677780"/>
+          <stop offset=".8" stop-color="#e4e8e6"/>
+          <stop offset="1" stop-color="#626e74"/>
         </linearGradient>
 
-        <linearGradient id="lens" x2=".7" y2="1">
-          <stop stop-color="#75918d"/>
-          <stop offset="1" stop-color="#101d20"/>
+        <linearGradient id="lens" x2=".5" y2="1">
+          <stop stop-color="#789994"/>
+          <stop offset="1" stop-color="#152725"/>
         </linearGradient>
 
       </defs>
 
-      <g transform="translate(18 12) rotate(-12 180 145)">
+      <g transform="translate(18 28) rotate(-12 180 130)">
 
         <path
           d="M32 128L13 46 65 26M323 128L347 46 294 26"
           fill="none"
-          stroke="#151b20"
-          stroke-width="16"
+          stroke="#11181e"
+          stroke-width="17"
           stroke-linecap="round"/>
 
         <path
           d="M139 135Q177 109 216 135"
           fill="none"
-          stroke="#141a20"
-          stroke-width="14"/>
+          stroke="#171f25"
+          stroke-width="13"/>
 
         <path
           d="M29 115Q84 103 147 116L135 174Q124 200 85 200T39 174Z
              M208 116Q271 103 326 115L316 174Q306 200 270 200T220 174Z"
           fill="url(#lens)"
-          stroke="#171e24"
-          stroke-width="15"
+          stroke="#161d23"
+          stroke-width="13"
           stroke-linejoin="round"/>
 
         <path
-          d="M44 125L116 121 60 164M223 125L297 121 240 164"
-          fill="#fff"
-          opacity=".08"/>
+          d="M45 125L120 121 61 167M225 125L299 121 241 167"
+          fill="#fff" opacity=".09"/>
 
       </g>
 
-      <g transform="translate(392 66) rotate(15 68 145)">
+      <g transform="translate(397 27) rotate(14 68 145)">
 
-        <rect x="27" y="0" width="82" height="285"
-          rx="18" fill="#1a2227"/>
+        <rect x="26" width="84" height="290"
+          rx="19" fill="#22292c"/>
 
-        <rect x="138" y="125" width="13" height="30"
+        <rect x="137" y="130" width="15" height="26"
           rx="5" fill="url(#metal)"/>
 
-        <circle cx="68" cy="142" r="76"
+        <circle cx="68" cy="145" r="76"
           fill="url(#metal)"/>
 
-        <circle cx="68" cy="142" r="66"
-          fill="#11181e"
-          stroke="#87959b"/>
+        <circle cx="68" cy="145" r="66"
+          fill="#111b22" stroke="#c4cece"/>
 
-        <text x="68" y="123"
+        <text x="68" y="128"
+          text-anchor="middle"
           font-size="9"
-          text-anchor="middle"
-          fill="#aac3bc"
-          letter-spacing="2">AW STUDIO</text>
+          fill="#b4c9bd">AW STUDIO</text>
 
-        <text x="68" y="151"
-          font-size="31"
-          font-family="Arial"
+        <text x="68" y="157"
           text-anchor="middle"
-          fill="#f0f4f3">10:08</text>
+          font-size="32"
+          fill="#f0f5f3">10:08</text>
 
-        <text x="68" y="175"
-          font-size="11"
+        <text x="68" y="177"
           text-anchor="middle"
-          fill="#9dc8b3">PERSONAL AI</text>
+          font-size="10"
+          fill="#a8d6bf">PERSONAL AI</text>
 
       </g>
 
     </svg>
 
-    <small>DESIGN CONCEPT / 01</small>
-
   </div>
 
 </section>
 
-<!-- PRODUCT SELECTION -->
+<!-- PRODUCTS -->
 
 <section id="products">
 
-  <div class="section-head">
+  <div class="head">
     <div>
       <div class="eyebrow">The collection</div>
       <h2>Choose your device.</h2>
     </div>
   </div>
 
-  <div class="product-grid">
+  <div class="products">
 
-    <article class="product">
+    <article class="panel pad product">
 
-      <small>01 / EYEWEAR</small>
+      <small>01 / EYEWEAR · 기본가 $249 (예시)</small>
 
       <h3>AI Sunglasses</h3>
 
       <p class="muted">
-        외관, 렌즈, 색상, 착용 치수부터
-        AI 통역까지 직접 구성합니다.
+        프레임, 렌즈, 안경 다리를 개별 디자인.
       </p>
-
-      <small>예시 기본가 $249</small>
 
       <button class="btn" data-open="glasses">
         선글라스 디자인 ↗
@@ -766,18 +558,15 @@ pre{
 
     </article>
 
-    <article class="product">
+    <article class="panel pad product">
 
-      <small>02 / TIMEPIECE</small>
+      <small>02 / TIMEPIECE · 기본가 $299 (예시)</small>
 
       <h3>AI Smartwatch</h3>
 
       <p class="muted">
-        케이스, 스트랩, 화면 스타일과
-        필요한 스마트 기능을 선택합니다.
+        케이스, 베젤, 크라운, 스트랩을 개별 디자인.
       </p>
-
-      <small>예시 기본가 $299</small>
 
       <button class="btn" data-open="watch">
         스마트워치 디자인 ↗
@@ -793,17 +582,14 @@ pre{
 
 <section id="studio">
 
-  <div class="section-head">
+  <div class="head">
 
     <div>
-      <div class="eyebrow">
-        Personal design studio
-      </div>
-
+      <div class="eyebrow">Personal design studio</div>
       <h2>Make it yours.</h2>
     </div>
 
-    <small>INTERACTIVE 3D CONCEPT</small>
+    <small>3D CONCEPT / 2.1</small>
 
   </div>
 
@@ -814,67 +600,68 @@ pre{
     <div class="panel viewer">
 
       <div class="bar">
-        <div class="tabs" id="tabs"></div>
-        <span class="muted" style="font-size:11px">
-          3D / LIVE
-        </span>
+
+        <div class="choices" id="tabs"></div>
+
+        <small>LIVE 3D</small>
+
       </div>
 
-      <div class="stage" id="stage">
+      <div class="stage">
 
         <canvas id="canvas"
           tabindex="0"
-          aria-label="회전 가능한 3D 제품 개념 모델. 방향키로 회전, 더하기 빼기로 확대 축소">
+          aria-label="3D 개념 모델. 드래그 또는 방향키 회전, 휠 또는 더하기 빼기로 확대">
         </canvas>
 
-        <span class="stage-label" id="stageLabel"></span>
+        <span class="hud" id="hud"></span>
 
-        <span class="stage-help">
-          드래그 회전 · 휠/두 손가락 확대 · 방향키 조작
+        <span class="hint">
+          드래그 회전 · 두 손가락/휠 확대 · 방향키
         </span>
 
       </div>
 
       <div class="bar">
 
-        <div class="tools">
+        <div class="choices">
 
           <button class="choice" id="xray"
-            aria-pressed="false">
-            X-Ray OFF
-          </button>
+            aria-pressed="false">X-Ray OFF</button>
 
           <button class="choice" id="spin"
-            aria-pressed="false">
-            자동 회전
-          </button>
+            aria-pressed="false">자동 회전</button>
 
-          <button class="choice" id="zoomOut"
-            aria-label="축소">−</button>
+          <button class="choice" id="front">정면</button>
+          <button class="choice" id="side">측면</button>
+          <button class="choice" id="back">후면</button>
 
-          <button class="choice" id="zoomIn"
-            aria-label="확대">+</button>
+          <button class="choice" id="minusZoom">−</button>
+          <button class="choice" id="plusZoom">+</button>
 
           <button class="choice" id="reset">
-            시점 초기화
+            초기 시점
           </button>
 
         </div>
 
       </div>
 
-      <div class="viewer-foot">
+      <div class="pad">
 
         <div class="row">
-          <h3>내부 구성 · 개념 BOM</h3>
-          <small>검증 전</small>
+
+          <h3>내부 부품 · 개념 BOM</h3>
+
+          <small>미검증</small>
+
         </div>
 
         <div class="bom" id="bom"></div>
 
         <p class="notice">
-          X-Ray는 부품 위치를 설명하는 3D 개념 모형이며
-          실제 회로·CAD 설계도가 아닙니다.
+          X-Ray는 실제 부품 치수나 배치를 보증하지
+          않는 설명용 모델입니다.
         </p>
 
       </div>
@@ -885,7 +672,29 @@ pre{
 
     <div class="panel pad">
 
-      <div id="controls"></div>
+      <div class="control">
+
+        <div class="eyebrow">01 / DESIGN</div>
+
+        <h3>부품별 외관 편집</h3>
+
+        <div class="choices" id="parts"></div>
+
+        <div id="edit"></div>
+
+      </div>
+
+      <div class="control">
+
+        <div class="eyebrow">02 / INTELLIGENCE</div>
+
+        <h3>AI 및 하드웨어 기능</h3>
+
+        <div id="features"></div>
+
+        <div id="route"></div>
+
+      </div>
 
       <div class="control">
 
@@ -893,45 +702,43 @@ pre{
 
           <h3>03 / 제작 수량</h3>
 
-          <div class="qty">
+          <div class="choices">
 
-            <button class="choice" id="minus"
-              aria-label="수량 감소">−</button>
+            <button class="choice" id="minus">−</button>
 
-            <strong id="qty">1</strong>
+            <b id="qty">1</b>
 
-            <button class="choice" id="plus"
-              aria-label="수량 증가">+</button>
+            <button class="choice" id="plus">+</button>
 
           </div>
 
         </div>
 
-        <div class="row" style="margin-top:14px">
+        <div class="row">
 
           <div>
+
             <small>예상 판매가격 (USD)</small>
+
             <p id="unit" class="muted"></p>
+
           </div>
 
-          <strong class="price" id="price">
-            $249
-          </strong>
+          <strong class="price" id="price"></strong>
 
         </div>
 
-        <p class="summary" id="summary"></p>
+        <p class="notice" id="summary"></p>
 
         <div class="warning" id="warning"></div>
 
         <button class="btn primary full" id="order">
-          디자인 명세 생성 · 주문 미리보기
+          디자인 명세 · 주문 미리보기
         </button>
 
         <p class="notice">
-          가격은 가상 설정입니다.
-          세금·배송·실제 제조 검토는 포함되지 않습니다.
-          주문·결제는 전송되지 않습니다.
+          가상 가격입니다.
+          세금·배송·실제 제조·결제는 포함되지 않습니다.
         </p>
 
       </div>
@@ -942,17 +749,15 @@ pre{
 
 </section>
 
-<!-- TWO-WAY TRANSLATION -->
+<!-- AI TRANSLATION -->
 
 <section id="translation">
 
-  <div class="section-head">
+  <div class="head">
 
     <div>
 
-      <div class="eyebrow">
-        Personal intelligence
-      </div>
+      <div class="eyebrow">Personal intelligence</div>
 
       <h2>Speak without borders.</h2>
 
@@ -972,75 +777,66 @@ pre{
       <span>→ AI 번역 →</span>
       <b>휴대폰 스피커</b>
 
-      <div class="wide">
-        양방향 통역 · 한국어 ↔ 외국어 · 스마트폰 연동 설계
-      </div>
-
     </div>
 
     <p class="notice">
-      통역 기능은 제품 기획 단계입니다.
-      실제 음성 인식, 번역, 블루투스 오디오 라우팅은
-      이 웹사이트에서 실행하지 않습니다.
-      스마트워치 통역은 휴대폰 앱 연동을 전제로 합니다.
+      스마트폰 연동 제품 기획입니다.
+      실제 녹음·번역·오디오 라우팅은 미구현이며
+      워치는 앱 연동을 전제로 합니다.
     </p>
 
   </div>
 
 </section>
 
-<!-- MANUFACTURING PROCESS -->
+<!-- MANUFACTURING -->
 
 <section id="process">
 
-  <div class="section-head">
-
-    <div>
-
-      <div class="eyebrow">
-        From idea to device
-      </div>
-
-      <h2>Made for you.</h2>
-
-    </div>
-
+  <div class="head">
+    <h2>Made for you.</h2>
   </div>
 
   <div class="steps">
 
     <div class="step">
+
       <b>01</b>
+
       <h3>외관 설계</h3>
-      <p>
-        형상과 색상, 소재 및 치수를 선택합니다.
-      </p>
+
+      <p>부품별 디자인 선택</p>
+
     </div>
 
     <div class="step">
+
       <b>02</b>
+
       <h3>기능 선택</h3>
-      <p>
-        필요한 AI 서비스와 하드웨어를 구성합니다.
-      </p>
+
+      <p>AI 및 하드웨어 구성</p>
+
     </div>
 
     <div class="step">
+
       <b>03</b>
+
       <h3>기술 검토</h3>
-      <p>
-        부품 호환성, 공간, 전력,
-        제조 가능성을 검토할 예정입니다.
-      </p>
+
+      <p>실제 제조 검증 예정</p>
+
     </div>
 
     <div class="step">
+
       <b>04</b>
+
       <h3>제작 및 배송</h3>
-      <p>
-        검증된 주문에 한해
-        제조 및 배송을 연결할 예정입니다.
-      </p>
+
+      <p>향후 생산 연결</p>
+
     </div>
 
   </div>
@@ -1053,13 +849,9 @@ pre{
 
   <div class="wrap row">
 
-    <span>
-      © 2026 AI WEARABLE STUDIO
-    </span>
+    <span>© 2026 AI WEARABLE STUDIO</span>
 
-    <span>
-      V2.0 · UI PROTOTYPE · NO LIVE ORDERS
-    </span>
+    <span>V2.1 · NO LIVE ORDERS</span>
 
   </div>
 
@@ -1071,16 +863,14 @@ pre{
 
   <div class="row">
 
-    <h3>디자인 명세 · 주문 시뮬레이션</h3>
+    <h3>주문 시뮬레이션</h3>
 
-    <button class="choice" id="close"
-      aria-label="닫기">×</button>
+    <button class="choice" id="close">닫기 ×</button>
 
   </div>
 
   <p class="notice">
-    실제 주문이나 결제가 아닙니다.
-    제조 가능성은 검증되지 않았습니다.
+    실제 발주가 아닙니다. 제조 가능성 미검증.
   </p>
 
   <pre id="json"></pre>
@@ -1089,48 +879,63 @@ pre{
     JSON 명세 복사
   </button>
 
-  <p class="notice" id="copyStatus" role="status"></p>
+  <p id="copyStatus" class="notice" role="status"></p>
 
 </dialog>
 
 <script>
 'use strict';
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-const money = n => '$' + n.toLocaleString('en-US');
+const money=n=>'$'+n.toLocaleString('en-US');
 
-// =====================================
+// ===================================
 // COLOR LIBRARY
-// =====================================
+// ===================================
 
-const colors = [
-  ['블랙','#262b32'],
-  ['실버','#adb6bd'],
-  ['골드','#c4a15d'],
-  ['로즈골드','#bf8877'],
-  ['네이비','#294e80'],
-  ['브라운','#845d3d']
+const colors=[
+
+  ['#252a30','블랙'],
+
+  ['#b8c1c6','실버'],
+
+  ['#c5a05a','골드'],
+
+  ['#be8876','로즈골드'],
+
+  ['#294f83','네이비'],
+
+  ['#835b3d','브라운'],
+
+  ['#ece7dd','아이보리']
+
 ];
 
-const accents = [
-  ['스모크','#303941'],
-  ['그린','#315c4d'],
-  ['블루','#365d8b'],
-  ['브라운','#81583e'],
-  ['아이보리','#d8d2bd']
+const lensColors=[
+
+  ['#303941','스모크'],
+
+  ['#315c4d','그린'],
+
+  ['#365d8b','블루'],
+
+  ['#81583e','브라운'],
+
+  ['#a2aeb9','라이트']
+
 ];
 
-// =====================================
-// COMMON AI AND HARDWARE FEATURES
-// =====================================
+// ===================================
+// AI FEATURE DATABASE
+// ===================================
 
-const common = [
+const common=[
 
   [
     'translation',
     '양방향 AI 통역',
-    '스마트폰 번역 · 상대방용 휴대폰 스피커',
+    '스마트폰 번역 및 휴대폰 스피커',
     35,
     'software'
   ],
@@ -1138,7 +943,7 @@ const common = [
   [
     'assistant',
     'AI 음성 비서',
-    '스마트폰 및 AI 서비스 연동',
+    '앱 및 AI 서비스',
     25,
     'software'
   ],
@@ -1146,7 +951,7 @@ const common = [
   [
     'audio',
     '통화 및 음악',
-    '호환 오디오 모듈 및 앱 연동',
+    '오디오 서비스',
     15,
     'software'
   ],
@@ -1154,137 +959,157 @@ const common = [
   [
     'battery',
     '확장 배터리',
-    '별도 배터리 규격 검토 필요',
+    '별도 공간 검토',
     30,
     'hardware'
   ]
 
 ];
 
-// =====================================
-// PRODUCT DATABASE
-// =====================================
+const G={
 
-const products = {
+  name:'AI 선글라스',
 
-  glasses: {
+  base:249,
 
-    name:'AI 선글라스',
+  parts:[
 
-    base:249,
+    ['frame','프레임'],
 
-    shapes:[
-      ['square','웨이페어러'],
-      ['round','원형'],
-      ['aviator','보잉형']
-    ],
+    ['lens','렌즈'],
 
-    materials:[
-      ['acetate','아세테이트',0],
-      ['tr90','TR90',0],
-      ['titanium','티타늄',80]
-    ],
+    ['temple','안경 다리']
 
-    patterns:[
-      ['solid','단색'],
-      ['leopard','호피'],
-      ['carbon','카본 스타일']
-    ],
+  ],
 
-    features:[
-      ...common,
-      [
-        'camera',
-        '카메라 / 시각 AI',
-        '렌즈·회로·프라이버시 검토 필요',
-        70,
-        'hardware'
-      ]
+  features:[
+
+    ...common,
+
+    [
+      'camera',
+      '카메라 / 시각 AI',
+      '공간·전력·프라이버시 검토',
+      70,
+      'hardware'
     ]
 
-  },
-
-  watch: {
-
-    name:'AI 스마트워치',
-
-    base:299,
-
-    shapes:[
-      ['round','원형'],
-      ['square','사각형'],
-      ['octagon','팔각형']
-    ],
-
-    materials:[
-      ['steel','스테인리스',0],
-      ['titanium','티타늄',80],
-      ['ceramic','세라믹',150]
-    ],
-
-    patterns:[
-      ['solid','기본'],
-      ['brushed','브러싱'],
-      ['carbon','카본 스타일']
-    ],
-
-    features:[
-
-      ...common,
-
-      [
-        'health',
-        '심박 / 활동량',
-        '광학 센서 및 가속도 센서',
-        25,
-        'hardware'
-      ],
-
-      [
-        'sleep',
-        '수면 분석',
-        '센서 데이터 및 분석 소프트웨어',
-        15,
-        'software'
-      ],
-
-      [
-        'gps',
-        'GPS',
-        '위치 칩 및 안테나 검토',
-        30,
-        'hardware'
-      ]
-
-    ]
-
-  }
+  ]
 
 };
 
-// =====================================
-// DEVICE STATE
-// =====================================
+const W={
 
-const state = {
+  name:'AI 스마트워치',
+
+  base:299,
+
+  parts:[
+
+    ['case','케이스'],
+
+    ['bezel','베젤'],
+
+    ['crown','크라운'],
+
+    ['strap','스트랩'],
+
+    ['dial','화면']
+
+  ],
+
+  features:[
+
+    ...common,
+
+    [
+      'health',
+      '심박 / 활동량',
+      '광학 및 가속도 센서',
+      25,
+      'hardware'
+    ],
+
+    [
+      'sleep',
+      '수면 분석',
+      '건강 센서 필요',
+      15,
+      'software'
+    ],
+
+    [
+      'gps',
+      'GPS',
+      '안테나·공간 검토',
+      30,
+      'hardware'
+    ]
+
+  ]
+
+};
+
+const products={glasses:G,watch:W};
+
+// ===================================
+// INDEPENDENT PRODUCT STATE
+// ===================================
+
+const state={
 
   glasses:{
 
+    part:'frame',
+
     shape:'square',
+
     material:'acetate',
-    color:'#262b32',
-    accent:'#315c4d',
+
+    color:'#252a30',
+
     pattern:'solid',
+
+    finish:'gloss',
+
     size:138,
-    secondary:140,
+
+    rim:4,
+
+    bridge:16,
+
+    accent:'#315c4d',
+
     extra:'polarized',
 
+    opacity:85,
+
+    lensHeight:43,
+
+    templeColor:'#252a30',
+
+    templePattern:'solid',
+
+    templeFinish:'gloss',
+
+    secondary:140,
+
+    templeWidth:8,
+
+    templeHeight:9,
+
     features:{
+
       translation:true,
+
       assistant:true,
+
       audio:true,
+
       battery:false,
+
       camera:false
+
     },
 
     qty:1
@@ -1293,23 +1118,64 @@ const state = {
 
   watch:{
 
+    part:'case',
+
     shape:'round',
+
     material:'steel',
-    color:'#adb6bd',
-    accent:'#303941',
+
+    color:'#b8c1c6',
+
     pattern:'solid',
+
+    finish:'brushed',
+
     size:42,
-    secondary:170,
+
+    thickness:11,
+
+    bezelColor:'#b8c1c6',
+
+    bezelWidth:2,
+
+    bezelStyle:'smooth',
+
+    bezelFinish:'gloss',
+
+    crownColor:'#b8c1c6',
+
+    crownSize:5,
+
+    crownStyle:'fluted',
+
     extra:'rubber',
 
+    strapColor:'#252a30',
+
+    strapWidth:22,
+
+    secondary:170,
+
+    accent:'#303941',
+
+    dialStyle:'digital',
+
     features:{
+
       translation:false,
+
       assistant:true,
+
       audio:true,
+
       battery:false,
+
       health:true,
+
       sleep:false,
+
       gps:false
+
     },
 
     qty:1
@@ -1318,92 +1184,607 @@ const state = {
 
 };
 
-let cat = 'glasses';
-let xray = false;
-let spinning = false;
+let cat='glasses';
 
-const s = () => state[cat];
-const p = () => products[cat];
+let xray=false;
 
-// =====================================
-// ADDITIONAL PRODUCT OPTIONS
-// =====================================
+let spinning=false;
 
-const extraList = () => cat === 'glasses'
+const s=()=>state[cat];
+
+const p=()=>products[cat];
+
+// ===================================
+// DESIGN OPTIONS
+// ===================================
+
+const shapes=()=>cat==='glasses'
 
   ? [
-    ['standard','일반 렌즈',0],
-    ['polarized','편광 렌즈',25],
-    ['photochromic','변색 렌즈',45]
+
+    ['square','웨이페어러'],
+
+    ['round','원형'],
+
+    ['aviator','보잉형']
+
   ]
 
   : [
-    ['rubber','러버 스트랩',0],
-    ['leather','가죽 스트랩',20],
-    ['metal','메탈 스트랩',45]
+
+    ['round','원형'],
+
+    ['square','사각형'],
+
+    ['octagon','팔각형']
+
   ];
 
-const label = (arr,k) =>
-  arr.find(a => a[0] === k)?.[1] || k;
+const materials=()=>cat==='glasses'
 
-// =====================================
+  ? [
+
+    ['acetate','아세테이트',0],
+
+    ['tr90','TR90',0],
+
+    ['titanium','티타늄',80]
+
+  ]
+
+  : [
+
+    ['steel','스테인리스',0],
+
+    ['titanium','티타늄',80],
+
+    ['ceramic','세라믹',150]
+
+  ];
+
+const extras=()=>cat==='glasses'
+
+  ? [
+
+    ['standard','일반',0],
+
+    ['polarized','편광',25],
+
+    ['photochromic','변색',45]
+
+  ]
+
+  : [
+
+    ['rubber','러버',0],
+
+    ['leather','가죽',20],
+
+    ['metal','메탈',45]
+
+  ];
+
+const patterns=()=>cat==='glasses'
+
+  ? [
+
+    ['solid','단색'],
+
+    ['leopard','호피'],
+
+    ['carbon','카본 스타일']
+
+  ]
+
+  : [
+
+    ['solid','기본'],
+
+    ['brushed','브러싱'],
+
+    ['carbon','카본 스타일']
+
+  ];
+
+const finishes=[
+
+  ['gloss','유광'],
+
+  ['matte','무광'],
+
+  ['brushed','브러싱']
+
+];
+
+// ===================================
 // PRICE ENGINE
-// =====================================
+// ===================================
 
-const unitPrice = () =>
+const cost=(arr,k)=>
+
+  arr.find(v=>v[0]===k)?.[2]||0;
+
+const label=(arr,k)=>
+
+  arr.find(v=>v[0]===k)?.[1]||k;
+
+const unit=()=>
 
   p().base
 
-  + (
-    p().materials.find(
-      a => a[0] === s().material
-    )?.[2] || 0
-  )
+  +cost(materials(),s().material)
 
-  + (
-    extraList().find(
-      a => a[0] === s().extra
-    )?.[2] || 0
-  )
+  +cost(extras(),s().extra)
 
-  + p().features.reduce(
-    (v,f) => v + (
-      s().features[f[0]] ? f[3] : 0
-    ),
+  +p().features.reduce(
+
+    (a,f)=>a+(s().features[f[0]]?f[3]:0),
+
     0
+
   );
 
-// =====================================
-// CONCEPT BILL OF MATERIALS
-// =====================================
+// ===================================
+// UI COMPONENTS
+// ===================================
+
+function choices(k,arr){
+
+  return '<div class="choices">'
+
+    +arr.map(([v,n,c])=>`
+
+      <button
+
+        class="choice ${
+          String(s()[k])===String(v)
+          ?'active':''
+        }"
+
+        data-key="${k}"
+
+        data-value="${v}"
+
+        aria-pressed="${
+          String(s()[k])===String(v)
+        }">
+
+        ${n}${c?' +'+money(c):''}
+
+      </button>
+
+    `).join('')
+
+    +'</div>';
+
+}
+
+function select(n,k,arr){
+
+  return `<div class="label">${n}</div>`
+
+    +choices(k,arr);
+
+}
+
+function swatch(n,k,arr=colors){
+
+  return `<div class="label">${n}</div>`
+
+    +'<div class="swatches">'
+
+    +arr.map(([v,n])=>`
+
+      <button
+
+        class="swatch ${
+          s()[k]===v?'active':''
+        }"
+
+        data-key="${k}"
+
+        data-value="${v}"
+
+        aria-pressed="${s()[k]===v}">
+
+        <i style="background:${v}"></i>
+
+        ${n}
+
+      </button>
+
+    `).join('')
+
+    +'</div>';
+
+}
+
+function range(n,k,min,max,step=1,suffix='mm'){
+
+  return `
+
+    <div class="label row">
+
+      <span>${n}</span>
+
+      <b id="val-${k}">
+        ${s()[k]} ${suffix}
+      </b>
+
+    </div>
+
+    <input
+
+      type="range"
+
+      aria-label="${n}"
+
+      data-range="${k}"
+
+      data-suffix="${suffix}"
+
+      min="${min}"
+
+      max="${max}"
+
+      step="${step}"
+
+      value="${s()[k]}">
+
+  `;
+
+}
+
+// ===================================
+// PART-BY-PART DESIGN EDITOR
+// ===================================
+
+function editor(){
+
+  let a=s(),e='';
+
+  $('parts').innerHTML=
+
+    choices('part',p().parts);
+
+  if(cat==='glasses'){
+
+    // FRAME
+
+    if(a.part==='frame')
+
+      e=
+
+        select(
+          '프레임 형태','shape',shapes()
+        )
+
+        +select(
+          '소재','material',materials()
+        )
+
+        +swatch(
+          '프레임 색상','color'
+        )
+
+        +select(
+          '패턴','pattern',patterns()
+        )
+
+        +select(
+          '표면 마감','finish',finishes
+        )
+
+        +range(
+          '프레임 폭','size',120,160
+        )
+
+        +range(
+          '테두리 두께','rim',2.5,6,.5
+        )
+
+        +range(
+          '브릿지 폭','bridge',14,22
+        );
+
+    // LENS
+
+    if(a.part==='lens')
+
+      e=
+
+        select(
+          '렌즈 종류','extra',extras()
+        )
+
+        +swatch(
+          '렌즈 색상','accent',lensColors
+        )
+
+        +range(
+          '색상 농도 (시각 효과)',
+          'opacity',30,95,5,'%'
+        )
+
+        +range(
+          '렌즈 외형 높이',
+          'lensHeight',36,52
+        );
+
+    // TEMPLE
+
+    if(a.part==='temple')
+
+      e=
+
+        swatch(
+          '다리 색상','templeColor'
+        )
+
+        +select(
+          '다리 패턴',
+          'templePattern',patterns()
+        )
+
+        +select(
+          '다리 마감',
+          'templeFinish',finishes
+        )
+
+        +range(
+          '다리 길이','secondary',125,155
+        )
+
+        +range(
+          '다리 폭','templeWidth',6,12
+        )
+
+        +range(
+          '다리 높이','templeHeight',7,14
+        );
+
+  }else{
+
+    // WATCH CASE
+
+    if(a.part==='case')
+
+      e=
+
+        select(
+          '케이스 형태','shape',shapes()
+        )
+
+        +select(
+          '소재','material',materials()
+        )
+
+        +swatch(
+          '케이스 색상','color'
+        )
+
+        +select(
+          '패턴','pattern',patterns()
+        )
+
+        +select(
+          '마감','finish',finishes
+        )
+
+        +select(
+          '케이스 크기',
+          'size',
+          [
+            [33,'33mm'],
+            [38,'38mm'],
+            [42,'42mm']
+          ]
+        )
+
+        +range(
+          '케이스 두께','thickness',9,15
+        );
+
+    // WATCH BEZEL
+
+    if(a.part==='bezel')
+
+      e=
+
+        swatch(
+          '베젤 색상','bezelColor'
+        )
+
+        +select(
+          '베젤 형태',
+          'bezelStyle',
+          [
+            ['smooth','클래식'],
+            ['fluted','플루티드'],
+            ['sport','스포츠 눈금']
+          ]
+        )
+
+        +select(
+          '마감','bezelFinish',finishes
+        )
+
+        +range(
+          '베젤 폭','bezelWidth',1.5,3.5,.5
+        );
+
+    // WATCH CROWN
+
+    if(a.part==='crown')
+
+      e=
+
+        swatch(
+          '크라운 색상','crownColor'
+        )
+
+        +select(
+          '크라운 형태',
+          'crownStyle',
+          [
+            ['smooth','기본'],
+            ['fluted','홈 가공']
+          ]
+        )
+
+        +range(
+          '크라운 지름','crownSize',4,7,.5
+        );
+
+    // WATCH STRAP
+
+    if(a.part==='strap')
+
+      e=
+
+        select(
+          '스트랩 소재','extra',extras()
+        )
+
+        +swatch(
+          '스트랩 색상','strapColor'
+        )
+
+        +range(
+          '스트랩 폭','strapWidth',16,26
+        )
+
+        +range(
+          '손목 둘레','secondary',140,210
+        );
+
+    // WATCH DIAL
+
+    if(a.part==='dial')
+
+      e=
+
+        swatch(
+          '화면 색상','accent',lensColors
+        )
+
+        +select(
+          '화면 스타일',
+          'dialStyle',
+          [
+            ['digital','디지털'],
+            ['analog','클래식'],
+            ['sport','스포츠']
+          ]
+        );
+
+  }
+
+  $('edit').innerHTML=e;
+
+}
+
+// ===================================
+// AI FEATURE UI
+// ===================================
+
+function featureUI(){
+
+  $('features').innerHTML=
+
+    ['software','hardware'].map(t=>
+
+      `<div class="label">
+
+        ${
+          t==='software'
+          ?'소프트웨어 / 서비스'
+          :'하드웨어 옵션'
+        }
+
+      </div>`
+
+      +p().features
+
+        .filter(f=>f[4]===t)
+
+        .map(([k,n,d,c])=>`
+
+          <label class="option">
+
+            <input
+
+              type="checkbox"
+
+              data-feature="${k}"
+
+              ${s().features[k]?'checked':''}>
+
+            <span class="desc">
+
+              <strong>${n}</strong>
+
+              <small>${d}</small>
+
+            </span>
+
+            <span class="fee">
+
+              +${money(c)}
+
+            </span>
+
+          </label>
+
+        `).join('')
+
+    ).join('');
+
+}
+
+// ===================================
+// BILL OF MATERIALS
+// ===================================
 
 function bom(){
 
-  let f = s().features;
+  let f=s().features;
 
-  let a = cat === 'glasses'
+  let a=cat==='glasses'
 
     ? [
-      '프레임 / 렌즈',
+
+      '프레임 / 렌즈 / 힌지',
+
       '마이크 배열',
+
       '오픈이어 스피커',
+
       'Bluetooth / 오디오 보드',
+
       '배터리 / 충전 회로'
+
     ]
 
     : [
+
       '케이스 / 디스플레이',
+
       '메인 보드 / Bluetooth',
+
       '마이크 / 스피커',
+
       '배터리 / 충전 회로',
+
       '스트랩 / 장착 구조'
+
     ];
 
   if(f.battery)
     a.push('확장 배터리 후보');
 
   if(f.camera)
-    a.push('카메라 모듈 후보');
+    a.push('카메라 후보');
 
   if(f.health)
     a.push('PPG / 가속도 센서 후보');
@@ -1415,324 +1796,134 @@ function bom(){
 
 }
 
-// =====================================
-// UI GENERATION
-// =====================================
+// ===================================
+// REAL-TIME UI UPDATE
+// ===================================
 
-function choices(key,arr){
+function refresh(mesh=true){
 
-  return '<div class="choices">'
+  let a=s(),f=a.features;
 
-    + arr.map(a => `
+  $('hud').textContent=
 
-      <button
-        class="choice ${
-          String(s()[key]) === String(a[0])
-          ? 'active' : ''
-        }"
+    p().name+' / '+a.size+'mm'
 
-        data-key="${key}"
-        data-value="${a[0]}"
+    +(xray?' / X-RAY':'');
 
-        aria-pressed="${
-          String(s()[key]) === String(a[0])
-        }">
+  $('qty').textContent=a.qty;
 
-        ${a[1]}
-        ${a[2] ? ' +' + money(a[2]) : ''}
+  $('minus').disabled=a.qty<=1;
 
-      </button>
+  $('plus').disabled=a.qty>=99;
 
-    `).join('')
+  $('unit').textContent=
 
-    + '</div>';
+    '개당 '+money(unit());
 
-}
+  $('price').textContent=
 
-function swatches(key,arr){
+    money(unit()*a.qty);
 
-  return '<div class="swatches">'
+  $('summary').textContent=[
 
-    + arr.map(a => `
+    label(shapes(),a.shape),
 
-      <button
+    label(materials(),a.material),
 
-        class="swatch ${
-          s()[key] === a[1] ? 'active' : ''
-        }"
+    label(extras(),a.extra),
 
-        data-key="${key}"
-        data-value="${a[1]}"
+    a.size+'mm',
 
-        aria-pressed="${s()[key] === a[1]}">
-
-        <i style="background:${a[1]}"></i>
-
-        ${a[0]}
-
-      </button>
-
-    `).join('')
-
-    + '</div>';
-
-}
-
-function featureRows(type){
-
-  return p().features
-    .filter(f => f[4] === type)
-    .map(f => `
-
-      <label class="option">
-
-        <input
-          type="checkbox"
-          data-feature="${f[0]}"
-          ${s().features[f[0]] ? 'checked' : ''}>
-
-        <span class="desc">
-          <strong>${f[1]}</strong>
-          <small>${f[2]}</small>
-        </span>
-
-        <span class="fee">
-          +${money(f[3])}
-        </span>
-
-      </label>
-
-    `).join('');
-
-}
-
-function controls(){
-
-  let a = s();
-
-  $('tabs').innerHTML = Object.entries(products)
-    .map(([k,v]) => `
-
-      <button
-        class="choice ${cat === k ? 'active' : ''}"
-        data-open="${k}"
-        aria-pressed="${cat === k}">
-
-        ${v.name}
-
-      </button>
-
-    `).join('');
-
-  $('controls').innerHTML = `
-
-    <div class="control">
-
-      <div class="eyebrow">
-        DESIGN YOUR DEVICE
-      </div>
-
-      <h3>01 / 외관 디자인</h3>
-
-      <div class="label">제품 형상</div>
-
-      ${choices('shape',p().shapes)}
-
-      <div class="label">소재</div>
-
-      ${choices('material',p().materials)}
-
-      <div class="label">외관 색상</div>
-
-      ${swatches('color',colors)}
-
-      <div class="label">
-        ${cat === 'glasses'
-          ? '렌즈 색상'
-          : '화면 테마 색상'}
-      </div>
-
-      ${swatches('accent',accents)}
-
-      <div class="label">표면 스타일</div>
-
-      ${choices('pattern',p().patterns)}
-
-      <div class="label">
-        ${cat === 'glasses'
-          ? '렌즈 종류'
-          : '스트랩'}
-      </div>
-
-      ${choices('extra',extraList())}
-
-      <div class="label row">
-
-        <span>
-          ${cat === 'glasses'
-            ? '프레임 폭'
-            : '케이스 크기'}
-        </span>
-
-        <b id="sizeValue">${a.size} mm</b>
-
-      </div>
-
-      ${
-        cat === 'glasses'
-
-        ? '<input aria-label="프레임 폭" type="range" data-range="size" min="120" max="160" value="'
-          + a.size + '">'
-
-        : choices(
-            'size',
-            [
-              [33,'33mm'],
-              [38,'38mm'],
-              [42,'42mm']
-            ]
-          )
-      }
-
-      <div class="label row">
-
-        <span>
-          ${cat === 'glasses'
-            ? '안경 다리 길이'
-            : '손목 둘레'}
-        </span>
-
-        <b id="secondaryValue">
-          ${a.secondary} mm
-        </b>
-
-      </div>
-
-      <input
-        aria-label="보조 치수"
-        type="range"
-        data-range="secondary"
-        min="${cat === 'glasses' ? 125 : 140}"
-        max="${cat === 'glasses' ? 155 : 210}"
-        value="${a.secondary}">
-
-    </div>
-
-    <div class="control">
-
-      <h3>02 / AI 및 하드웨어 기능</h3>
-
-      <div class="label">
-        소프트웨어 / 서비스 옵션
-      </div>
-
-      ${featureRows('software')}
-
-      <div class="label">
-        물리적 하드웨어 옵션
-      </div>
-
-      ${featureRows('hardware')}
-
-      <div id="translationInfo"></div>
-
-    </div>
-
-  `;
-
-  update();
-
-}
-
-// =====================================
-// LIVE UI UPDATE
-// =====================================
-
-function update(){
-
-  let a = s();
-
-  $('sizeValue').textContent =
-    a.size + ' mm';
-
-  $('secondaryValue').textContent =
-    a.secondary + ' mm';
-
-  $('stageLabel').textContent =
-    p().name + ' / ' + a.size + ' mm'
-    + (xray ? ' / X-RAY' : '');
-
-  $('qty').textContent = a.qty;
-
-  $('minus').disabled = a.qty <= 1;
-  $('plus').disabled = a.qty >= 99;
-
-  $('unit').textContent =
-    '개당 ' + money(unitPrice());
-
-  $('price').textContent =
-    money(unitPrice() * a.qty);
-
-  $('summary').textContent = [
-
-    label(p().shapes,a.shape),
-
-    label(p().materials,a.material),
-
-    label(extraList(),a.extra),
-
-    a.size + 'mm',
-
-    Object.values(a.features)
-      .filter(Boolean).length + '개 기능'
+    Object.values(f)
+      .filter(Boolean).length+'개 기능'
 
   ].join(' · ');
 
   $('bom').replaceChildren(
 
-    ...bom().map(v => {
+    ...bom().map(v=>
 
-      let el = document.createElement('span');
+      Object.assign(
 
-      el.textContent = v;
+        document.createElement('span'),
 
-      return el;
+        {textContent:v}
 
-    })
+      )
+
+    )
 
   );
 
-  let warnings = [
+  let w=[
 
-    '개념 견적 · 모든 조합은 실제 제조 검토가 필요합니다.'
+    '개념 모델 · 실제 제조 가능성 미검증.'
 
   ];
 
-  if(a.features.battery)
-    warnings.push(
-      '확장 배터리는 무게와 두께가 증가할 수 있습니다.'
+  if(f.battery)
+
+    w.push(
+
+      '확장 배터리의 공간과 무게 검토 필요.'
+
     );
 
-  if(a.features.camera)
-    warnings.push(
-      '카메라의 공간·전력·개인정보 보호 검토 필요.'
+  if(f.camera)
+
+    w.push(
+
+      '카메라 공간 및 개인정보 보호 검토.'
+
     );
 
   if(
-    cat === 'watch' &&
-    a.size === 33 &&
-    (a.features.gps || a.features.battery)
+
+    cat==='watch' &&
+
+    a.size===33 &&
+
+    (f.gps||f.battery)
+
   )
-    warnings.push(
-      '33mm 케이스의 내부 공간 확인 필요.'
+
+    w.push('33mm 내부 공간 검토 필요.');
+
+  if(
+
+    cat==='watch' &&
+
+    a.strapWidth>a.size*.6
+
+  )
+
+    w.push(
+
+      '스트랩과 러그의 결합 검토 필요.'
+
     );
 
-  $('warning').textContent =
-    warnings.join(' ');
+  if(
 
-  $('translationInfo').innerHTML =
+    cat==='glasses' &&
 
-    a.features.translation
+    a.templeHeight<9 &&
+
+    f.battery
+
+  )
+
+    w.push(
+
+      '안경 다리와 배터리 간섭 검토 필요.'
+
+    );
+
+  $('warning').textContent=w.join(' ');
+
+  $('route').innerHTML=
+
+    f.translation
 
     ? `
 
@@ -1743,9 +1934,13 @@ function update(){
         <span>→ 번역 →</span>
 
         <b>
-          ${cat === 'glasses'
-            ? '내 안경 스피커'
-            : '내 워치 / 앱'}
+
+          ${
+            cat==='glasses'
+            ?'안경 스피커'
+            :'워치 / 앱'
+          }
+
         </b>
 
         <span>내 음성</span>
@@ -1754,1158 +1949,786 @@ function update(){
 
         <b>휴대폰 스피커</b>
 
-        <div class="wide">
-          스마트폰 연동 · 양방향 통역 설계
-        </div>
-
       </div>
 
     `
 
     : '';
 
-  build();
+  if(mesh)build();
+
   draw();
 
 }
 
-function choose(k){
+function controls(){
 
-  cat = k;
+  $('tabs').innerHTML=
 
-  resetView();
+    Object.entries(products)
 
-  controls();
+      .map(([k,v])=>`
+
+        <button
+
+          class="choice ${
+            cat===k?'active':''
+          }"
+
+          data-open="${k}"
+
+          aria-pressed="${cat===k}">
+
+          ${v.name}
+
+        </button>
+
+      `).join('');
+
+  editor();
+
+  featureUI();
+
+  refresh();
 
 }
 
-// =====================================
-// UI EVENTS
-// =====================================
+// ===================================
+// EVENT CONTROLS
+// ===================================
 
-document.addEventListener('click',e => {
+document.addEventListener('click',e=>{
 
-  let open = e.target.closest('[data-open]');
+  let b=e.target.closest('[data-open]');
 
-  if(open){
+  if(b){
 
-    choose(open.dataset.open);
+    cat=b.dataset.open;
 
-    if(!open.closest('#tabs')){
+    resetView();
 
-      $('studio').scrollIntoView({
-        behavior:'smooth'
-      });
+    controls();
 
-    }
+    if(!b.closest('#tabs'))
+
+      $('studio').scrollIntoView();
 
     return;
 
   }
 
-  let b = e.target.closest('[data-key]');
+  b=e.target.closest('[data-key]');
 
-  if(b){
+  if(!b)return;
 
-    let k = b.dataset.key;
+  let k=b.dataset.key;
 
-    s()[k] = k === 'size'
-      ? Number(b.dataset.value)
-      : b.dataset.value;
+  let v=b.dataset.value;
 
-    controls();
+  s()[k]=typeof s()[k]==='number'
 
-    [...$('controls').querySelectorAll('[data-key]')]
-      .find(el =>
-        el.dataset.key === k &&
-        el.dataset.value === b.dataset.value
-      )?.focus({preventScroll:true});
+    ?Number(v)
 
-  }
+    :v;
+
+  editor();
+
+  refresh(k!=='part');
+
+  [...document.querySelectorAll('[data-key]')]
+
+    .find(el=>
+
+      el.dataset.key===k
+
+      &&el.dataset.value===v
+
+    )?.focus({preventScroll:true});
 
 });
 
-$('controls').addEventListener('input',e => {
+$('edit').addEventListener('input',e=>{
 
-  let k = e.target.dataset.range;
+  let k=e.target.dataset.range;
 
   if(k){
 
-    s()[k] = Number(e.target.value);
+    s()[k]=Number(e.target.value);
 
-    update();
+    $('val-'+k).textContent=
 
-  }
+      s()[k]+' '+e.target.dataset.suffix;
 
-});
-
-$('controls').addEventListener('change',e => {
-
-  let k = e.target.dataset.feature;
-
-  if(k){
-
-    s().features[k] = e.target.checked;
-
-    if(k === 'sleep' && e.target.checked)
-      s().features.health = true;
-
-    if(k === 'health' && !e.target.checked)
-      s().features.sleep = false;
-
-    controls();
-
-    $('controls')
-      .querySelector('[data-feature="' + k + '"]')
-      ?.focus({preventScroll:true});
+    refresh();
 
   }
 
 });
 
-$('minus').onclick = () => {
+$('features').addEventListener('change',e=>{
 
-  s().qty = Math.max(1,s().qty - 1);
+  let k=e.target.dataset.feature;
 
-  update();
+  if(!k)return;
+
+  let f=s().features;
+
+  f[k]=e.target.checked;
+
+  if(k==='sleep'&&f.sleep)
+
+    f.health=true;
+
+  if(k==='health'&&!f.health)
+
+    f.sleep=false;
+
+  featureUI();
+
+  refresh();
+
+  $('features')
+
+    .querySelector('[data-feature="'+k+'"]')
+
+    ?.focus({preventScroll:true});
+
+});
+
+$('minus').onclick=()=>{
+
+  s().qty=Math.max(1,s().qty-1);
+
+  refresh(false);
 
 };
 
-$('plus').onclick = () => {
+$('plus').onclick=()=>{
 
-  s().qty = Math.min(99,s().qty + 1);
+  s().qty=Math.min(99,s().qty+1);
 
-  update();
+  refresh(false);
 
 };
 
-$('xray').onclick = () => {
+$('xray').onclick=()=>{
 
-  xray = !xray;
+  xray=!xray;
 
-  $('xray').textContent =
-    'X-Ray ' + (xray ? 'ON' : 'OFF');
+  $('xray').textContent=
+
+    'X-Ray '+(xray?'ON':'OFF');
 
   $('xray').classList.toggle('active',xray);
 
   $('xray').setAttribute('aria-pressed',xray);
 
-  update();
+  refresh();
 
 };
 
-$('spin').onclick = () => {
+$('spin').onclick=()=>{
 
-  spinning = !spinning;
+  spinning=!spinning;
 
-  $('spin').classList.toggle('active',spinning);
+  $('spin').classList.toggle(
 
-  $('spin').setAttribute('aria-pressed',spinning);
+    'active',spinning
+
+  );
+
+  $('spin').setAttribute(
+
+    'aria-pressed',spinning
+
+  );
 
 };
 
-// =====================================
-// ORDER SPECIFICATION
-// =====================================
+// ===================================
+// ORDER ENGINE
+// ===================================
 
-$('order').onclick = () => {
+$('order').onclick=()=>{
 
-  let a = s();
+  let {part,features,qty,...design}=s();
 
-  let payload = {
+  $('json').textContent=
 
-    simulation:true,
+    JSON.stringify({
 
-    manufacturingVerified:false,
+      version:'2.1',
 
-    product:cat,
+      simulation:true,
 
-    design:{
+      manufacturingVerified:false,
 
-      shape:a.shape,
+      product:cat,
 
-      material:a.material,
+      design,
 
-      color:a.color,
+      selectedFeatures:
 
-      accentColor:a.accent,
+        Object.keys(features)
 
-      pattern:a.pattern,
+          .filter(k=>features[k]),
 
-      sizeMm:a.size,
+      translationRouting:
 
-      secondaryMm:a.secondary,
+        features.translation
 
-      secondaryType:cat === 'glasses'
-        ? 'templeLength'
-        : 'wristCircumference',
+        ? {
 
-      option:a.extra
+          incoming:
 
-    },
+            cat==='glasses'
 
-    selectedFeatures:Object.keys(a.features)
-      .filter(k => a.features[k]),
+            ?'glasses_speaker'
 
-    translationRouting:a.features.translation
+            :'watch_or_phone_app',
 
-      ? {
+          outgoing:'phone_speaker'
 
-        incoming:cat === 'glasses'
-          ? 'glasses_speaker'
-          : 'watch_or_phone_app',
+        }
 
-        outgoing:'phone_speaker'
+        :null,
 
-      }
+      quantity:qty,
 
-      : null,
+      unitPriceUsd:unit(),
 
-    quantity:a.qty,
+      totalPriceUsd:unit()*qty,
 
-    unitPriceUsd:unitPrice(),
+      bomConcept:bom()
 
-    totalPriceUsd:unitPrice() * a.qty,
+    },null,2);
 
-    bomConcept:bom()
-
-  };
-
-  $('json').textContent =
-    JSON.stringify(payload,null,2);
-
-  $('copyStatus').textContent = '';
+  $('copyStatus').textContent='';
 
   $('modal').showModal();
 
 };
 
-$('close').onclick = () => {
+$('close').onclick=()=>
 
   $('modal').close();
 
-};
-
-$('copy').onclick = async () => {
+$('copy').onclick=async()=>{
 
   try{
 
     await navigator.clipboard.writeText(
+
       $('json').textContent
+
     );
 
-    $('copyStatus').textContent = '복사 완료';
+    $('copyStatus').textContent='복사 완료';
 
   }catch{
 
-    $('copyStatus').textContent =
-      '자동 복사 불가: 위 명세를 직접 선택하여 복사하세요.';
+    $('copyStatus').textContent=
+
+      '자동 복사 불가. 명세를 직접 선택해 복사하세요.';
 
   }
 
 };
 
-// =====================================
-// INDEPENDENT CANVAS 3D ENGINE
-// =====================================
+// ===================================
+// PREMIUM OFFLINE 3D ENGINE
+// ===================================
 
-// 외부 라이브러리를 사용하지 않는 XYZ 메시,
-// 원근 투영, 면 정렬 및 조명 엔진.
-// 실제 제조용 CAD가 아닌 개념 모델.
+// Beveled polygon meshes
+// Perspective projection
+// Simulated studio lighting
+// No external libraries
 
-const canvas = $('canvas');
+const canvas=$('canvas');
 
-const ctx = canvas.getContext('2d');
+const ctx=canvas.getContext('2d');
 
-let faces = [];
+let faces=[];
 
-let dialStart = Infinity;
+let dialStart=Infinity;
 
-let yaw = .48;
+let yaw=.46;
 
-let pitch = .22;
+let pitch=.21;
 
-let zoom = 1;
+let zoom=1;
 
-let W = 1;
+let CW=1;
 
-let H = 1;
+let CH=1;
 
-const V = (x,y,z) => [x,y,z];
+const V=(x,y,z)=>[x,y,z];
 
-function face(v,color,alpha=1,edge=false){
+const clamp=(v,l,h)=>
 
-  faces.push({
-    v,
-    color,
-    alpha,
-    edge
-  });
+  Math.max(l,Math.min(h,v));
 
-}
+function rgb(hex){
 
-function tint(hex,k){
+  let n=parseInt(hex.slice(1),16);
 
-  let n = parseInt(hex.slice(1),16);
+  return [
 
-  return '#'
+    n>>16&255,
 
-    + [
-      n >> 16 & 255,
-      n >> 8 & 255,
-      n & 255
-    ]
+    n>>8&255,
 
-    .map(v =>
-      Math.round(
-        Math.max(0,Math.min(255,v*k))
-      )
-      .toString(16)
-      .padStart(2,'0')
-    )
-
-    .join('');
-
-}
-
-function skin(hex,i){
-
-  let pat = s().pattern;
-
-  if(pat === 'leopard')
-
-    return i % 11 < 3
-
-      ? tint(hex,.37)
-
-      : i % 7 < 2
-
-        ? tint(hex,1.7)
-
-        : hex;
-
-  if(pat === 'carbon')
-
-    return tint(hex,i % 2 ? .7 : 1.25);
-
-  if(pat === 'brushed')
-
-    return tint(hex,.94 + (i % 5) * .035);
-
-  return hex;
-
-}
-
-// =====================================
-// 3D SHAPE GENERATOR
-// =====================================
-
-function outline(w,h,kind,cx=0,cy=0){
-
-  let out = [];
-
-  for(let i=0;i<48;i++){
-
-    let t = i * Math.PI / 24;
-
-    let c = Math.cos(t);
-
-    let d = Math.sin(t);
-
-    let pow = kind === 'round'
-
-      ? 1
-
-      : kind === 'octagon'
-
-        ? .65
-
-        : kind === 'aviator'
-
-          ? .9
-
-          : .46;
-
-    let x = Math.sign(c)
-      * Math.pow(Math.abs(c),pow)
-      * w / 2;
-
-    let y = Math.sign(d)
-      * Math.pow(Math.abs(d),pow)
-      * h / 2;
-
-    if(kind === 'aviator')
-      x *= .82 + .18 * (y/h + .5);
-
-    out.push([
-      cx+x,
-      cy+y
-    ]);
-
-  }
-
-  return out;
-
-}
-
-function extrude(
-  poly,z,d,col,
-  a=1,
-  patterned=false,
-  hole=null
-){
-
-  let n = poly.length;
-
-  for(let i=0;i<n;i++){
-
-    let j = (i+1) % n;
-
-    let P = poly[i];
-
-    let Q = poly[j];
-
-    let c = patterned
-      ? skin(col,i)
-      : col;
-
-    let p0 = V(...P,z-d/2);
-
-    let q0 = V(...Q,z-d/2);
-
-    let p1 = V(...P,z+d/2);
-
-    let q1 = V(...Q,z+d/2);
-
-    face(
-      [p0,q0,q1,p1],
-      c,a
-    );
-
-    if(hole){
-
-      let R = hole[i];
-
-      let S = hole[j];
-
-      let r0 = V(...R,z-d/2);
-
-      let s0 = V(...S,z-d/2);
-
-      let r1 = V(...R,z+d/2);
-
-      let s1 = V(...S,z+d/2);
-
-      face(
-        [p1,q1,s1,r1],
-        c,a
-      );
-
-      face(
-        [p0,r0,s0,q0],
-        c,a
-      );
-
-      face(
-        [r0,r1,s1,s0],
-        c,a
-      );
-
-    }else if(patterned){
-
-      face([
-
-        p1,
-
-        q1,
-
-        V(
-
-          poly.reduce(
-            (v,b)=>v+b[0],0
-          ) / n,
-
-          poly.reduce(
-            (v,b)=>v+b[1],0
-          ) / n,
-
-          z+d/2
-
-        )
-
-      ],c,a);
-
-      face([
-
-        p0,
-
-        V(
-
-          poly.reduce(
-            (v,b)=>v+b[0],0
-          ) / n,
-
-          poly.reduce(
-            (v,b)=>v+b[1],0
-          ) / n,
-
-          z-d/2
-
-        ),
-
-        q0
-
-      ],c,a);
-
-    }
-
-  }
-
-  if(!hole && !patterned){
-
-    face(
-      poly.map(P=>V(...P,z+d/2)),
-      col,a
-    );
-
-    face(
-      poly.slice()
-        .reverse()
-        .map(P=>V(...P,z-d/2)),
-      col,a
-    );
-
-  }
-
-}
-
-// =====================================
-// 3D BOX
-// =====================================
-
-function box(x,y,z,w,h,d,c,a=1){
-
-  let p = [
-
-    [-1,-1,-1],
-
-    [1,-1,-1],
-
-    [1,1,-1],
-
-    [-1,1,-1],
-
-    [-1,-1,1],
-
-    [1,-1,1],
-
-    [1,1,1],
-
-    [-1,1,1]
-
-  ].map(q =>
-
-    V(
-
-      x + q[0]*w/2,
-
-      y + q[1]*h/2,
-
-      z + q[2]*d/2
-
-    )
-
-  );
-
-  for(let ids of [
-
-    [0,3,2,1],
-
-    [4,5,6,7],
-
-    [0,1,5,4],
-
-    [1,2,6,5],
-
-    [2,3,7,6],
-
-    [3,0,4,7]
-
-  ])
-
-    face(
-      ids.map(i=>p[i]),
-      c,a
-    );
-
-}
-
-// =====================================
-// 3D TEMPLE SEGMENTS
-// =====================================
-
-function beam(A,B,w,h,col,a=1){
-
-  let dx = B[0]-A[0];
-
-  let dz = B[2]-A[2];
-
-  let l = Math.hypot(dx,dz) || 1;
-
-  let ox = -dz/l*w/2;
-
-  let oz = dx/l*w/2;
-
-  let p = [
-
-    V(A[0]+ox,A[1]-h/2,A[2]+oz),
-
-    V(A[0]-ox,A[1]-h/2,A[2]-oz),
-
-    V(B[0]-ox,B[1]-h/2,B[2]-oz),
-
-    V(B[0]+ox,B[1]-h/2,B[2]+oz)
+    n&255
 
   ];
 
-  p.push(
+}
 
-    ...p.map(v=>
+function tone(hex,k,shine=0){
 
-      V(v[0],v[1]+h,v[2])
+  return 'rgb('
 
-    )
+    +rgb(hex).map(v=>
 
-  );
+      Math.round(
 
-  for(let ids of [
+        clamp(
 
-    [0,1,2,3],
+          v*k+(255-v)*shine,
 
-    [4,7,6,5],
+          0,255
 
-    [0,4,5,1],
+        )
 
-    [1,5,6,2],
+      )
 
-    [2,6,7,3],
+    ).join(',')
 
-    [3,7,4,0]
-
-  ])
-
-    face(
-      ids.map(i=>p[i]),
-      col,a
-    );
+    +')';
 
 }
 
-// =====================================
-// PRODUCT MODEL ASSEMBLY
-// =====================================
+// ===================================
+// MATERIAL SYSTEM
+// ===================================
 
-function build(){
+function surface(
 
-  faces = [];
+  color,
 
-  dialStart = Infinity;
+  finish='gloss',
 
-  let a = s();
+  pattern='solid',
 
-  let f = a.features;
+  alpha=1
 
-  let alpha = xray ? .19 : 1;
+){
 
-  let c = a.color;
+  return {
 
-  let patterned = a.pattern !== 'solid';
+    color,
 
-  // ================================
-  // AI SUNGLASSES
-  // ================================
+    finish,
 
-  if(cat === 'glasses'){
+    pattern,
 
-    let width = a.size;
+    alpha
 
-    let lw = (width-16)/2;
+  };
 
-    let lh = lw * (
+}
 
-      a.shape === 'round'
+function face(v,m,i=0){
 
-        ? .87
+  faces.push({v,m,i});
 
-        : a.shape === 'aviator'
+}
 
-          ? .78
+// ===================================
+// PARAMETRIC OUTLINE
+// ===================================
 
-          : .68
+function ring(
 
-    );
+  w,h,kind,
 
-    let center = (lw+12)/2;
+  cx=0,cy=0,
 
-    let z = 25;
+  n=64
 
-    let thick =
-      a.material === 'titanium'
-        ? 2.5
-        : 4.5;
+){
 
-    for(let side of [-1,1]){
+  let a=[];
 
-      let x = side * center;
+  for(let i=0;i<n;i++){
 
-      // Frame rim
+    let t=i*2*Math.PI/n;
 
-      extrude(
+    let c=Math.cos(t);
 
-        outline(
-          lw,lh,a.shape,x,0
-        ),
+    let d=Math.sin(t);
 
-        z,
+    let pow=
 
-        5,
+      kind==='round'
 
-        c,
+      ?1
 
-        alpha,
+      :kind==='octagon'
 
-        patterned,
+        ?.72
 
-        outline(
-          lw-2*thick,
-          lh-2*thick,
-          a.shape,
-          x,0
-        )
+        :kind==='aviator'
 
-      );
+          ?.9
 
-      // Lens
+          :.44;
 
-      extrude(
+    let x=
 
-        outline(
-          lw-2*thick,
-          lh-2*thick,
-          a.shape,
-          x,0
-        ),
+      Math.sign(c)
 
-        z,
+      *Math.abs(c)**pow
 
-        1.8,
+      *w/2;
 
-        a.accent,
+    let y=
 
-        xray ? .08 : .94
+      Math.sign(d)
 
-      );
+      *Math.abs(d)**pow
 
-      // Temple
+      *h/2;
 
-      let tx = side * (width/2-3);
+    if(kind==='aviator')
 
-      let len = a.secondary * .72;
+      x*=.80+.20*(y/h+.5);
 
-      let ty = lh * .28;
+    a.push([cx+x,cy+y]);
 
-      let segments = [
+  }
 
-        V(tx,ty,z),
+  return a;
 
-        V(
-          tx+side*2,
-          ty,
-          z-len*.57
-        ),
+}
 
-        V(
-          tx+side*1,
-          ty-4,
-          z-len*.82
-        ),
+function shrink(poly,f){
 
-        V(
-          tx-side*4,
-          ty-15,
-          z-len
-        )
+  let x=
 
-      ];
+    poly.reduce((a,v)=>a+v[0],0)
 
-      for(let i=0;i<3;i++)
+    /poly.length;
 
-        beam(
+  let y=
 
-          segments[i],
+    poly.reduce((a,v)=>a+v[1],0)
 
-          segments[i+1],
+    /poly.length;
 
-          7,
+  return poly.map(v=>[
 
-          f.battery ? 12 : 9,
+    x+(v[0]-x)*f,
 
-          patterned
-            ? skin(c,i+2)
-            : c,
+    y+(v[1]-y)*f
 
-          alpha
+  ]);
 
-        );
+}
 
-      // Hinge
+function strip(A,za,B,zb,m){
 
-      box(
-        tx,ty,z,
-        6,5,6,
-        '#969da2',
-        alpha
-      );
+  for(let i=0;i<A.length;i++){
 
-      // Internal electronic components
+    let j=(i+1)%A.length;
 
-      if(xray){
+    face([
 
-        // PCB
+      V(...A[i],za),
 
-        box(
-          tx,ty,
-          z-len*.23,
-          4,4,23,
-          '#19795e'
-        );
+      V(...A[j],za),
 
-        // Main chip
+      V(...B[j],zb),
 
-        box(
-          tx,ty+1,
-          z-len*.23,
-          3,3,8,
-          '#aebfc9'
-        );
+      V(...B[i],zb)
 
-        // Battery
-
-        box(
-          tx,ty,
-          z-len*.48,
-          4,5,
-          f.battery ? 25 : 18,
-          '#d8a44e'
-        );
-
-        // Speaker module
-
-        box(
-          tx,ty-1,
-          z-len*.70,
-          5,5,10,
-          '#4c83a6'
-        );
-
-      }
-
-    }
-
-    // Nose bridge
-
-    box(
-      0,lh*.19,z,
-      18,4,5,
-      c,alpha
-    );
-
-    // Optional camera
-
-    if(f.camera){
-
-      box(
-        width/2-6,
-        lh*.28,
-        z+3,
-        6,6,3,
-        '#111a20',
-        alpha
-      );
-
-      if(xray)
-
-        box(
-          width/2-6,
-          lh*.28,z,
-          5,5,6,
-          '#7759b0'
-        );
-
-    }
-
-  // ================================
-  // AI SMARTWATCH
-  // ================================
-
-  }else{
-
-    let d = a.size;
-
-    let kind = a.shape;
-
-    let depth = f.battery ? 13 : 10;
-
-    let strap = a.secondary * .43;
-
-    let strapCol =
-
-      a.extra === 'metal'
-
-        ? c
-
-        : a.extra === 'leather'
-
-          ? '#694c38'
-
-          : '#30363b';
-
-    // Watch straps
-
-    for(let side of [-1,1]){
-
-      let y =
-        side * (d/2+strap/2-3);
-
-      extrude(
-
-        outline(
-          d*.57,
-          strap,
-          'square',
-          0,y
-        ),
-
-        -2,
-
-        3,
-
-        strapCol,
-
-        alpha
-
-      );
-
-      if(a.extra === 'metal')
-
-        for(
-          let i=0;
-          i<Math.floor(strap/8);
-          i++
-        )
-
-          box(
-            0,
-            side*(d/2+i*8),
-            .1,
-            d*.55,
-            1.2,
-            .8,
-            '#5e6970',
-            alpha
-          );
-
-    }
-
-    // Watch case
-
-    extrude(
-
-      outline(d,d,kind),
-
-      0,
-
-      depth,
-
-      c,
-
-      alpha,
-
-      patterned
-
-    );
-
-    // Display
-
-    extrude(
-
-      outline(
-        d*.88,
-        d*.88,
-        kind
-      ),
-
-      depth/2+.35,
-
-      1,
-
-      a.accent,
-
-      xray ? .09 : 1
-
-    );
-
-    // Crown
-
-    box(
-      d/2+1,
-      1,0,
-      4,5,5,
-      c,alpha
-    );
-
-    if(xray){
-
-      // Main circuit board
-
-      extrude(
-
-        outline(
-          d*.78,
-          d*.76,
-          kind
-        ),
-
-        0,
-
-        1.5,
-
-        '#207f63'
-
-      );
-
-      // Processor
-
-      box(
-        -d*.12,
-        d*.1,
-        1.3,
-        d*.24,
-        d*.22,
-        2,
-        '#a9bdc8'
-      );
-
-      // Battery
-
-      box(
-        d*.08,
-        -d*.13,
-        -2,
-        d*.52,
-        d*.35,
-        f.battery ? 4 : 3,
-        '#d9a34d'
-      );
-
-      // Health sensor
-
-      if(f.health)
-
-        box(
-          0,0,
-          -depth/2-.4,
-          8,8,1,
-          '#48a67b'
-        );
-
-      // GPS module
-
-      if(f.gps)
-
-        box(
-          0,
-          d*.30,
-          2,
-          9,3,2,
-          '#8b66bc'
-        );
-
-    }else{
-
-      dialStart = faces.length;
-
-      let zz = depth/2+1;
-
-      // Dial index
-
-      for(let i=0;i<12;i++){
-
-        let t = i*Math.PI/6;
-
-        box(
-          Math.sin(t)*d*.33,
-          Math.cos(t)*d*.33,
-          zz,
-          1.1,1.1,.15,
-          '#c9d2d4'
-        );
-
-      }
-
-      // 3D 7세그먼트 표시
-
-      for(let [x,num] of [
-
-        [-d*.24,1],
-
-        [-d*.10,0],
-
-        [d*.08,0],
-
-        [d*.22,8]
-
-      ])
-
-        digits(
-          x,0,zz,
-          num,
-          d*.095
-        );
-
-      box(
-        0,1.2,zz,
-        .8,.8,.3,
-        '#dbe2e3'
-      );
-
-      box(
-        0,-1.2,zz,
-        .8,.8,.3,
-        '#dbe2e3'
-      );
-
-      if(f.health)
-
-        box(
-          0,-d*.19,zz,
-          3,1,.3,
-          '#8ad2a7'
-        );
-
-    }
+    ],m,i);
 
   }
 
 }
 
-// =====================================
+// ===================================
+// BEVELED SOLID GEOMETRY
+// ===================================
+
+function solid(
+
+  poly,z,d,m,
+
+  hole=null,
+
+  b=.055
+
+){
+
+  let z0=z-d/2;
+
+  let z1=z+d/2;
+
+  let e=Math.min(d*.27,1.2);
+
+  let P=shrink(poly,1-b);
+
+  strip(P,z0,poly,z0+e,m);
+
+  strip(poly,z0+e,poly,z1-e,m);
+
+  strip(poly,z1-e,P,z1,m);
+
+  if(hole){
+
+    let Q=shrink(hole,1+b*.35);
+
+    strip(P,z1,Q,z1,m);
+
+    strip(Q,z0,P,z0,m);
+
+    strip(Q,z1,hole,z1-e,m);
+
+    strip(hole,z1-e,hole,z0+e,m);
+
+    strip(hole,z0+e,Q,z0,m);
+
+  }else{
+
+    face(
+
+      P.map(v=>V(...v,z1)),
+
+      m
+
+    );
+
+    face(
+
+      P.slice()
+
+        .reverse()
+
+        .map(v=>V(...v,z0)),
+
+      m
+
+    );
+
+  }
+
+}
+
+function box(x,y,z,w,h,d,m){
+
+  solid(
+
+    ring(w,h,'square',x,y,16),
+
+    z,d,m,null,.06
+
+  );
+
+}
+
+// ===================================
+// CURVED TEMPLE GEOMETRY
+// ===================================
+
+function tube(points,w,h,m,n=12){
+
+  let loops=points.map((p,i)=>{
+
+    let A=points[Math.max(0,i-1)];
+
+    let B=points[
+
+      Math.min(points.length-1,i+1)
+
+    ];
+
+    let dx=B[0]-A[0];
+
+    let dz=B[2]-A[2];
+
+    let l=Math.hypot(dx,dz)||1;
+
+    return Array.from(
+
+      {length:n},
+
+      (_,j)=>{
+
+        let t=j*2*Math.PI/n;
+
+        return V(
+
+          p[0]-dz/l*Math.cos(t)*w/2,
+
+          p[1]+Math.sin(t)*h/2,
+
+          p[2]+dx/l*Math.cos(t)*w/2
+
+        );
+
+      }
+
+    );
+
+  });
+
+  for(let i=0;i<loops.length-1;i++)
+
+    for(let j=0;j<n;j++){
+
+      let k=(j+1)%n;
+
+      face([
+
+        loops[i][j],
+
+        loops[i][k],
+
+        loops[i+1][k],
+
+        loops[i+1][j]
+
+      ],m,i*7+j);
+
+    }
+
+  face(loops[0],m);
+
+  face(
+
+    loops.at(-1).slice().reverse(),
+
+    m
+
+  );
+
+}
+
+// ===================================
+// CATMULL-ROM CURVE
+// ===================================
+
+function curve(points,steps=8){
+
+  let out=[];
+
+  for(let i=0;i<points.length-1;i++){
+
+    let A=points[Math.max(0,i-1)];
+
+    let B=points[i];
+
+    let C=points[i+1];
+
+    let D=points[
+
+      Math.min(points.length-1,i+2)
+
+    ];
+
+    for(let j=0;j<steps;j++){
+
+      let t=j/steps;
+
+      out.push(
+
+        B.map((v,k)=>
+
+          .5*(
+
+            2*v
+
+            +(-A[k]+C[k])*t
+
+            +(2*A[k]-5*v+4*C[k]-D[k])*t*t
+
+            +(-A[k]+3*v-3*C[k]+D[k])*t*t*t
+
+          )
+
+        )
+
+      );
+
+    }
+
+  }
+
+  return [...out,points.at(-1)];
+
+}
+
+// ===================================
+// ELECTRONIC MATERIALS
+// ===================================
+
+const metal=surface('#c1cbd0','metal');
+
+const pcb=surface('#278367','matte');
+
+const chip=surface('#9baeb9','metal');
+
+const battery=surface('#d7a24d','metal');
+
+const speaker=surface('#4d89a9','matte');
+
+const dark=surface('#222c32','matte');
+
+// ===================================
+// WATCH HAND AND INDEX GEOMETRY
+// ===================================
+
+function bar(
+
+  x,y,z,len,width,angle,m
+
+){
+
+  let c=Math.cos(angle);
+
+  let q=Math.sin(angle);
+
+  let a=[
+
+    [-width/2,0],
+
+    [width/2,0],
+
+    [width/2,len],
+
+    [-width/2,len]
+
+  ].map(([u,v])=>[
+
+    x+u*c-v*q,
+
+    y+u*q+v*c
+
+  ]);
+
+  solid(a,z,.32,m,null,0);
+
+}
+
+// ===================================
 // DIGITAL WATCH DISPLAY
-// =====================================
+// ===================================
 
-function digits(x,y,z,n,k){
+function digit(x,y,z,num,k,m){
 
-  let seg = [
+  let str=[
 
     'abcdef',
 
@@ -2927,29 +2750,27 @@ function digits(x,y,z,n,k){
 
     'abcdfg'
 
-  ][n];
+  ][num];
 
-  let a = [
+  for(let [ch,dx,dy,w,h] of [
 
-    ['a',0,1,1,.18],
+    ['a',0,1,1,.16],
 
-    ['g',0,0,1,.18],
+    ['g',0,0,1,.16],
 
-    ['d',0,-1,1,.18],
+    ['d',0,-1,1,.16],
 
-    ['f',-.5,.5,.18,.85],
+    ['f',-.5,.5,.16,.85],
 
-    ['b',.5,.5,.18,.85],
+    ['b',.5,.5,.16,.85],
 
-    ['e',-.5,-.5,.18,.85],
+    ['e',-.5,-.5,.16,.85],
 
-    ['c',.5,-.5,.18,.85]
+    ['c',.5,-.5,.16,.85]
 
-  ];
+  ])
 
-  a.forEach(([ch,dx,dy,w,h])=>{
-
-    if(seg.includes(ch))
+    if(str.includes(ch))
 
       box(
 
@@ -2963,35 +2784,1143 @@ function digits(x,y,z,n,k){
 
         h*k,
 
-        .14,
+        .15,
 
-        '#edf1ef'
+        m
 
       );
 
-  });
+}
+
+// ===================================
+// PRODUCT MODEL ASSEMBLY
+// ===================================
+
+function build(){
+
+  faces=[];
+
+  dialStart=Infinity;
+
+  let a=s();
+
+  let f=a.features;
+
+  let alpha=xray?.21:1;
+
+  // ===============================
+  // AI SUNGLASSES
+  // ===============================
+
+  if(cat==='glasses'){
+
+    let w=a.size;
+
+    let lw=(w-a.bridge)/2;
+
+    let h=a.lensHeight;
+
+    let z=34;
+
+    let r=Math.min(a.rim,h*.19);
+
+    let m=surface(
+
+      a.color,
+
+      a.material==='titanium'
+
+        &&a.finish==='gloss'
+
+        ?'metal'
+
+        :a.finish,
+
+      a.pattern,
+
+      alpha
+
+    );
+
+    let tm=surface(
+
+      a.templeColor,
+
+      a.templeFinish,
+
+      a.templePattern,
+
+      alpha
+
+    );
+
+    let lm=surface(
+
+      a.accent,
+
+      'glass',
+
+      'solid',
+
+      xray?.06:a.opacity/100
+
+    );
+
+    for(let side of [-1,1]){
+
+      let x=side*(lw+a.bridge)/2;
+
+      // Beveled frame and lens
+
+      let outer=ring(
+
+        lw,h,a.shape,x,0
+
+      );
+
+      let inner=ring(
+
+        lw-2*r,h-2*r,a.shape,x,0
+
+      );
+
+      solid(
+
+        outer,
+
+        z,
+
+        a.material==='titanium'?3.2:5.4,
+
+        m,
+
+        inner,
+
+        .025
+
+      );
+
+      solid(
+
+        inner,z,1.6,lm,null,.018
+
+      );
+
+      // Temple geometry
+
+      let tx=side*(w/2-3);
+
+      let ty=h*.28;
+
+      let L=a.secondary*.76;
+
+      let hh=Math.max(
+
+        a.templeHeight,
+
+        f.battery?11:7
+
+      );
+
+      tube(
+
+        curve([
+
+          V(tx,ty,z),
+
+          V(tx+side*1.5,ty,z-16),
+
+          V(tx+side*2,ty-1,z-L*.55),
+
+          V(tx+side*1,ty-6,z-L*.83),
+
+          V(tx-side*4,ty-18,z-L)
+
+        ]),
+
+        a.templeWidth,
+
+        hh,
+
+        tm
+
+      );
+
+      // Hinge
+
+      box(
+
+        tx,ty,z,
+
+        5.5,5,5,
+
+        surface(
+
+          '#9eafb6','metal','solid',alpha
+
+        )
+
+      );
+
+      // Metallic rivets
+
+      for(let j=0;j<2;j++)
+
+        solid(
+
+          ring(
+
+            1.7,1.7,'round',
+
+            side*(w/2-5-j*2.7),
+
+            h*.28,
+
+            20
+
+          ),
+
+          z+3,
+
+          .5,
+
+          surface(
+
+            '#d8dcdd','metal','solid',alpha
+
+          )
+
+        );
+
+      // X-Ray internal electronics
+
+      if(xray){
+
+        box(
+
+          tx,ty,z-18,
+
+          4.4,4,18,pcb
+
+        );
+
+        box(
+
+          tx,ty+1,z-18,
+
+          3,3,6,chip
+
+        );
+
+        box(
+
+          tx,ty,z-L*.46,
+
+          4.8,5.4,
+
+          f.battery?25:17,
+
+          battery
+
+        );
+
+        box(
+
+          tx,ty-2,z-L*.70,
+
+          4,4,10,speaker
+
+        );
+
+        box(
+
+          tx,ty,z-5,
+
+          3,3,3,dark
+
+        );
+
+      }
+
+    }
+
+    // Curved nose bridge
+
+    tube(
+
+      curve([
+
+        V(-a.bridge/2-2,h*.12,z),
+
+        V(0,h*.23,z+1),
+
+        V(a.bridge/2+2,h*.12,z)
+
+      ]),
+
+      3.7,
+
+      4.2,
+
+      m
+
+    );
+
+    // Optional camera
+
+    if(f.camera){
+
+      let x=w/2-6;
+
+      let y=h*.27;
+
+      solid(
+
+        ring(5.3,5.3,'round',x,y,24),
+
+        z+3,
+
+        2,
+
+        dark
+
+      );
+
+      solid(
+
+        ring(2.9,2.9,'round',x,y,24),
+
+        z+4.2,
+
+        .5,
+
+        surface('#577e98','glass')
+
+      );
+
+      if(xray)
+
+        box(
+
+          x,y,z,
+
+          5,5,6,
+
+          surface('#8264bc','metal')
+
+        );
+
+    }
+
+  // ===============================
+  // AI SMARTWATCH
+  // ===============================
+
+  }else{
+
+    let d=a.size;
+
+    let h=Math.max(
+
+      a.thickness,
+
+      f.battery?13:9
+
+    );
+
+    let z=h/2;
+
+    let sw=a.strapWidth;
+
+    let L=Math.max(
+
+      42,
+
+      (a.secondary-d)/2
+
+    );
+
+    let m=surface(
+
+      a.color,
+
+      a.finish==='gloss'
+
+        &&a.material!=='ceramic'
+
+        ?'metal'
+
+        :a.finish,
+
+      a.pattern,
+
+      alpha
+
+    );
+
+    let bm=surface(
+
+      a.bezelColor,
+
+      a.bezelFinish==='gloss'
+
+        ?'metal'
+
+        :a.bezelFinish,
+
+      'solid',
+
+      alpha
+
+    );
+
+    let sm=surface(
+
+      a.strapColor,
+
+      a.extra==='metal'
+
+        ?'metal'
+
+        :a.extra==='leather'
+
+          ?'matte'
+
+          :'brushed',
+
+      'solid',
+
+      alpha
+
+    );
+
+    let faceM=surface(
+
+      a.accent,
+
+      'glass',
+
+      'solid',
+
+      xray?.07:1
+
+    );
+
+    let ink=surface(
+
+      '#eef2ef',
+
+      'gloss'
+
+    );
+
+    // =============================
+    // STRAP AND BRACELET
+    // =============================
+
+    for(let side of [-1,1]){
+
+      // Watch lugs
+
+      for(let x of [-1,1])
+
+        box(
+
+          x*(sw/2-1.2),
+
+          side*(d/2+2),
+
+          -1,
+
+          3.3,7,5,
+
+          m
+
+        );
+
+      let start=d/2+4;
+
+      // Metal bracelet links
+
+      if(a.extra==='metal'){
+
+        for(
+
+          let y=start;
+
+          y<start+L;
+
+          y+=6.4
+
+        ){
+
+          for(let j of [-1,0,1])
+
+            box(
+
+              j*sw/3,
+
+              side*y,
+
+              -2-Math.max(
+
+                0,y-start-L*.7
+
+              )*.14,
+
+              sw/3-.28,
+
+              6,
+
+              3.1,
+
+              sm
+
+            );
+
+        }
+
+      }else{
+
+        // Continuous curved strap mesh
+
+        let loops=[];
+
+        for(let j=0;j<=20;j++){
+
+          let t=j/20;
+
+          let y=start+t*L;
+
+          let zz=
+
+            -2-Math.max(0,t-.7)*L*.18;
+
+          let ww=sw*(1-.12*t);
+
+          loops.push(
+
+            Array.from(
+
+              {length:16},
+
+              (_,i)=>{
+
+                let q=i*Math.PI/8;
+
+                return V(
+
+                  Math.sign(Math.cos(q))
+
+                  *Math.abs(Math.cos(q))**.45
+
+                  *ww/2,
+
+                  side*y,
+
+                  zz
+
+                  +Math.sign(Math.sin(q))
+
+                  *Math.abs(Math.sin(q))**.45
+
+                  *1.5
+
+                );
+
+              }
+
+            )
+
+          );
+
+        }
+
+        for(let j=0;j<20;j++)
+
+          for(let i=0;i<16;i++){
+
+            let k=(i+1)%16;
+
+            face([
+
+              loops[j][i],
+
+              loops[j][k],
+
+              loops[j+1][k],
+
+              loops[j+1][i]
+
+            ],sm,j);
+
+          }
+
+        face(loops[0],sm);
+
+        face(loops.at(-1),sm);
+
+        // Leather stitching and rubber accents
+
+        for(
+
+          let y=start+3;
+
+          y<start+L-2;
+
+          y+=4
+
+        ){
+
+          let zz=
+
+            -2-Math.max(
+
+              0,y-start-L*.7
+
+            )*.18;
+
+          let ww=
+
+            sw*(1-.12*(y-start)/L);
+
+          if(a.extra==='leather'){
+
+            for(let x of [-1,1])
+
+              box(
+
+                x*(ww/2-1.2),
+
+                side*y,
+
+                zz+1.5,
+
+                .45,1.6,.12,
+
+                surface(
+
+                  '#c0a78d',
+
+                  'matte',
+
+                  'solid',
+
+                  alpha
+
+                )
+
+              );
+
+          }
+
+          if(
+
+            a.extra==='rubber'
+
+            &&Math.round(
+
+              (y-start)/4
+
+            )%3===0
+
+          )
+
+            box(
+
+              0,side*y,zz+1.5,
+
+              ww*.72,.45,.1,
+
+              surface(
+
+                '#4d555c',
+
+                'matte',
+
+                'solid',
+
+                alpha
+
+              )
+
+            );
+
+        }
+
+      }
+
+    }
+
+    // =============================
+    // WATCH CASE AND CASEBACK
+    // =============================
+
+    solid(
+
+      ring(d,d,a.shape),
+
+      0,h,m,null,.08
+
+    );
+
+    solid(
+
+      ring(d*.94,d*.94,a.shape),
+
+      -z-.3,
+
+      1.1,
+
+      surface(
+
+        '#c1cbd0','metal','solid',alpha
+
+      ),
+
+      null,
+
+      .04
+
+    );
+
+    // =============================
+    // INDEPENDENT BEZEL
+    // =============================
+
+    let screen=d-2*a.bezelWidth-2;
+
+    let outer=ring(d,d,a.shape);
+
+    let inner=ring(
+
+      screen,screen,a.shape
+
+    );
+
+    solid(
+
+      outer,
+
+      z+.15,
+
+      2.2,
+
+      bm,
+
+      inner,
+
+      .028
+
+    );
+
+    solid(
+
+      inner,
+
+      z+.55,
+
+      .7,
+
+      faceM,
+
+      null,
+
+      .01
+
+    );
+
+    if(a.bezelStyle!=='smooth'){
+
+      let n=
+
+        a.bezelStyle==='fluted'
+
+        ?48
+
+        :12;
+
+      for(let i=0;i<n;i++){
+
+        let t=i*2*Math.PI/n;
+
+        let idx=Math.floor(i*64/n);
+
+        let P=outer[idx];
+
+        let Q=inner[idx];
+
+        let x=(P[0]+Q[0])/2;
+
+        let y=(P[1]+Q[1])/2;
+
+        bar(
+
+          x,y,z+1.45,
+
+          a.bezelStyle==='sport'
+
+            ?1
+
+            :.55,
+
+          .38,
+
+          t-Math.PI/2,
+
+          surface(
+
+            a.bezelStyle==='sport'
+
+              ?'#1d272d'
+
+              :'#8b969b',
+
+            'metal',
+
+            'solid',
+
+            alpha
+
+          )
+
+        );
+
+      }
+
+    }
+
+    // =============================
+    // CROWN GEOMETRY
+    // =============================
+
+    let c=a.crownSize;
+
+    let cm=surface(
+
+      a.crownColor,
+
+      'metal',
+
+      'solid',
+
+      alpha
+
+    );
+
+    let before=faces.length;
+
+    solid(
+
+      ring(c,c,'round',0,0,32),
+
+      0,3.8,cm
+
+    );
+
+    if(a.crownStyle==='fluted')
+
+      for(let i=0;i<16;i++){
+
+        let t=i*Math.PI/8;
+
+        box(
+
+          Math.cos(t)*c*.48,
+
+          Math.sin(t)*c*.48,
+
+          0,
+
+          .55,.55,3.6,
+
+          cm
+
+        );
+
+      }
+
+    for(let f0 of faces.slice(before))
+
+      f0.v=f0.v.map(
+
+        ([x,y,zz])=>
+
+          V(d/2+1.8+zz,y,-x)
+
+      );
+
+    // =============================
+    // X-RAY INTERNAL MODULES
+    // =============================
+
+    if(xray){
+
+      solid(
+
+        ring(d*.76,d*.73,a.shape),
+
+        0,1.3,pcb
+
+      );
+
+      box(
+
+        -d*.15,d*.10,1.6,
+
+        d*.23,d*.22,2,
+
+        chip
+
+      );
+
+      box(
+
+        d*.07,-d*.13,-2,
+
+        d*.48,d*.34,
+
+        f.battery?4:3,
+
+        battery
+
+      );
+
+      box(
+
+        -d*.3,0,1,
+
+        3,8,3,
+
+        speaker
+
+      );
+
+      if(f.health)
+
+        box(
+
+          0,0,-z-.8,
+
+          8,8,1.2,
+
+          pcb
+
+        );
+
+      if(f.gps)
+
+        box(
+
+          0,d*.3,1.5,
+
+          8,3,2,
+
+          surface('#8664b6','metal')
+
+        );
+
+    }else{
+
+      // ===========================
+      // DIAL AND WATCH FACE
+      // ===========================
+
+      dialStart=faces.length;
+
+      let dz=z+1.0;
+
+      let rr=screen*.42;
+
+      for(let i=0;i<12;i++){
+
+        let t=i*Math.PI/6;
+
+        bar(
+
+          Math.sin(t)*rr,
+
+          Math.cos(t)*rr,
+
+          dz,
+
+          .9,
+
+          i%3===0?.65:.35,
+
+          -t,
+
+          ink
+
+        );
+
+      }
+
+      // Analog face
+
+      if(a.dialStyle==='analog'){
+
+        bar(
+
+          0,0,dz+.2,
+
+          screen*.23,
+
+          .95,
+
+          .95,
+
+          ink
+
+        );
+
+        bar(
+
+          0,0,dz+.4,
+
+          screen*.32,
+
+          .65,
+
+          -.95,
+
+          ink
+
+        );
+
+        bar(
+
+          0,0,dz+.5,
+
+          screen*.35,
+
+          .22,
+
+          2.8,
+
+          surface('#d5b36d','metal')
+
+        );
+
+        solid(
+
+          ring(1.8,1.8,'round'),
+
+          dz+.65,
+
+          .3,
+
+          ink
+
+        );
+
+      }else{
+
+        // Digital and sports face
+
+        let k=
+
+          screen*(
+
+            a.dialStyle==='sport'
+
+            ?.115
+
+            :.1
+
+          );
+
+        for(let [x,n] of [
+
+          [-.25,1],
+
+          [-.1,0],
+
+          [.09,0],
+
+          [.24,8]
+
+        ])
+
+          digit(
+
+            x*screen,
+
+            0,
+
+            dz+.2,
+
+            n,
+
+            k,
+
+            ink
+
+          );
+
+        box(
+
+          0,1,dz+.3,
+
+          .55,.55,.15,
+
+          ink
+
+        );
+
+        box(
+
+          0,-1,dz+.3,
+
+          .55,.55,.15,
+
+          ink
+
+        );
+
+        if(
+
+          f.health
+
+          ||a.dialStyle==='sport'
+
+        )
+
+          box(
+
+            0,-screen*.24,dz+.2,
+
+            screen*.18,.65,.15,
+
+            surface('#83d6ae','gloss')
+
+          );
+
+      }
+
+    }
+
+  }
 
 }
 
-// =====================================
+// ===================================
 // CAMERA ROTATION
-// =====================================
+// ===================================
 
-function rotate(v){
+function rotate([x,y,z]){
 
-  let [x,y,z] = v;
+  let c=Math.cos(yaw);
 
-  let cs = Math.cos(yaw);
+  let q=Math.sin(yaw);
 
-  let sn = Math.sin(yaw);
+  let u=x*c+z*q;
 
-  let u = x*cs+z*sn;
+  let w=-x*q+z*c;
 
-  let w = -x*sn+z*cs;
+  let cp=Math.cos(pitch);
 
-  let cp = Math.cos(pitch);
-
-  let sp = Math.sin(pitch);
+  let sp=Math.sin(pitch);
 
   return [
 
@@ -3005,110 +3934,135 @@ function rotate(v){
 
 }
 
-// =====================================
-// 3D RENDER ENGINE
-// =====================================
+// ===================================
+// PREMIUM LIGHTING AND RENDERING
+// ===================================
 
 function draw(){
 
-  if(!ctx) return;
+  if(!ctx)return;
 
-  ctx.clearRect(0,0,W,H);
+  ctx.clearRect(0,0,CW,CH);
 
-  let scale =
-    Math.min(W/190,H/205)*zoom;
+  let scale=Math.min(
 
-  let dist = 420;
+    CW/(cat==='glasses'?185:130),
 
-  let shadow = ctx.createRadialGradient(
+    CH/(
 
-    W/2,H*.80,0,
+      cat==='glasses'
 
-    W/2,H*.80,W*.34
+      ?155
 
-  );
+      :Math.max(
 
-  shadow.addColorStop(0,'#20282024');
+        180,s().secondary+25
 
-  shadow.addColorStop(1,'#20282000');
+      )
+
+    )
+
+  )*zoom;
+
+  let D=460;
+
+  // Studio ground shadow
 
   ctx.save();
 
-  ctx.translate(W/2,H*.80);
+  ctx.translate(CW/2,CH*.81);
 
-  ctx.scale(1,.22);
+  ctx.scale(1,.16);
 
-  ctx.translate(-W/2,-H*.80);
+  let sh=ctx.createRadialGradient(
 
-  ctx.fillStyle = shadow;
+    0,0,0,
 
-  ctx.fillRect(0,0,W,H*4);
-
-  ctx.restore();
-
-  let render = faces.map((f,i)=>{
-
-    let v = f.v.map(rotate);
-
-    return {
-
-      ...f,
-
-      r:v,
-
-      dial:i>=dialStart,
-
-      depth:v.reduce(
-        (n,p)=>n+p[2],0
-      ) / v.length
-
-    };
-
-  })
-
-  .filter(f=>
-
-    !f.dial ||
-
-    Math.cos(yaw)*Math.cos(pitch)>0
-
-  )
-
-  .sort((a,b)=>
-
-    Number(a.dial)-Number(b.dial)
-
-    || a.depth-b.depth
+    0,0,CW*.36
 
   );
 
-  for(let f of render){
+  sh.addColorStop(
 
-    let r = f.r;
+    0,'#1a22252c'
 
-    let p = r.map(v=>{
+  );
 
-      let k = dist/(dist-v[2]);
+  sh.addColorStop(
 
-      return [
+    1,'#1a222500'
 
-        W/2+v[0]*scale*k,
+  );
 
-        H/2-v[1]*scale*k
+  ctx.fillStyle=sh;
 
-      ];
+  ctx.fillRect(
 
-    });
+    -CW,-CW,2*CW,2*CW
 
-    let u = r[1].map(
-      (v,i)=>v-r[0][i]
+  );
+
+  ctx.restore();
+
+  // Camera-space geometry
+
+  let render=faces
+
+    .map((f,i)=>{
+
+      let r=f.v.map(rotate);
+
+      return {
+
+        ...f,
+
+        r,
+
+        dial:i>=dialStart,
+
+        depth:
+
+          r.reduce(
+
+            (a,v)=>a+v[2],0
+
+          )/r.length
+
+      };
+
+    })
+
+    .filter(f=>
+
+      !f.dial
+
+      ||Math.cos(yaw)*Math.cos(pitch)>0
+
+    )
+
+    .sort((a,b)=>
+
+      Number(a.dial)-Number(b.dial)
+
+      ||a.depth-b.depth
+
     );
 
-    let v = r[2].map(
-      (v,i)=>v-r[0][i]
+  for(let {m,i,r} of render){
+
+    let u=r[1].map(
+
+      (v,k)=>v-r[0][k]
+
     );
 
-    let n = [
+    let v=r[2].map(
+
+      (v,k)=>v-r[0][k]
+
+    );
+
+    let n=[
 
       u[1]*v[2]-u[2]*v[1],
 
@@ -3118,45 +4072,129 @@ function draw(){
 
     ];
 
-    let l = Math.hypot(...n) || 1;
+    let len=Math.hypot(...n)||1;
 
-    let light = .64+.42*Math.abs(
+    let light=Math.abs(
 
       (
 
-        n[0]*-.45
+        -.45*n[0]
 
-        +n[1]*.65
+        +.65*n[1]
 
-        +n[2]*.61
+        +.61*n[2]
 
-      ) / l
+      )/len
 
     );
 
-    ctx.globalAlpha = f.alpha;
+    let spec=Math.abs(
 
-    ctx.fillStyle = tint(f.color,light);
+      (
+
+        .25*n[0]
+
+        +.18*n[1]
+
+        +.95*n[2]
+
+      )/len
+
+    );
+
+    let k=.60+.48*light;
+
+    let shine=
+
+      m.finish==='metal'
+
+      ?.32*spec**7
+
+      :m.finish==='glass'
+
+        ?.17*spec**12
+
+        :m.finish==='gloss'
+
+          ?.12*spec**9
+
+          :.025*spec;
+
+    // Procedural patterns
+
+    if(m.pattern==='leopard')
+
+      k*=
+
+        i%13<4
+
+        ?.43
+
+        :i%11<2
+
+          ?1.55
+
+          :1;
+
+    if(m.pattern==='carbon')
+
+      k*=i%2?.72:1.15;
+
+    if(
+
+      m.pattern==='brushed'
+
+      ||m.finish==='brushed'
+
+    )
+
+      k*=.94+(i%5)*.027;
+
+    // Perspective projection
+
+    let pts=r.map(([x,y,z])=>{
+
+      let q=D/Math.max(100,D-z);
+
+      return [
+
+        CW/2+x*scale*q,
+
+        CH/2-y*scale*q
+
+      ];
+
+    });
+
+    ctx.globalAlpha=m.alpha;
 
     ctx.beginPath();
 
-    p.forEach(([x,y],i)=>
+    pts.forEach(([x,y],j)=>
 
-      i
-        ? ctx.lineTo(x,y)
-        : ctx.moveTo(x,y)
+      j
+
+        ?ctx.lineTo(x,y)
+
+        :ctx.moveTo(x,y)
 
     );
 
     ctx.closePath();
 
+    ctx.fillStyle=tone(
+
+      m.color,k,shine
+
+    );
+
     ctx.fill();
 
-    if(f.alpha === 1){
+    if(m.alpha===1){
 
-      ctx.strokeStyle = ctx.fillStyle;
+      ctx.strokeStyle=ctx.fillStyle;
 
-      ctx.lineWidth = .55;
+      ctx.lineWidth=.5;
 
       ctx.stroke();
 
@@ -3164,30 +4202,33 @@ function draw(){
 
   }
 
-  ctx.globalAlpha = 1;
+  ctx.globalAlpha=1;
 
 }
 
-// =====================================
-// RESPONSIVE RENDER SIZE
-// =====================================
+// ===================================
+// RESPONSIVE CANVAS
+// ===================================
 
 function resize(){
 
-  let r = canvas.getBoundingClientRect();
+  let r=canvas.getBoundingClientRect();
 
-  let d = Math.min(
-    devicePixelRatio || 1,
+  let d=Math.min(
+
+    devicePixelRatio||1,
+
     2
+
   );
 
-  W = Math.max(1,r.width);
+  CW=Math.max(1,r.width);
 
-  H = Math.max(1,r.height);
+  CH=Math.max(1,r.height);
 
-  canvas.width = Math.round(W*d);
+  canvas.width=Math.round(CW*d);
 
-  canvas.height = Math.round(H*d);
+  canvas.height=Math.round(CH*d);
 
   ctx.setTransform(d,0,0,d,0,0);
 
@@ -3197,11 +4238,23 @@ function resize(){
 
 function resetView(){
 
-  yaw = .48;
+  yaw=.46;
 
-  pitch = .22;
+  pitch=.21;
 
-  zoom = 1;
+  zoom=1;
+
+  draw();
+
+}
+
+function view(y,p){
+
+  yaw=y;
+
+  pitch=p;
+
+  zoom=1;
 
   draw();
 
@@ -3209,34 +4262,48 @@ function resetView(){
 
 function zoomBy(k){
 
-  zoom = Math.max(
+  zoom=clamp(
+
+    zoom*k,
+
     .55,
-    Math.min(2.2,zoom*k)
+
+    2.2
+
   );
 
   draw();
 
 }
 
-$('reset').onclick = resetView;
+$('reset').onclick=resetView;
 
-$('zoomIn').onclick = () => zoomBy(1.15);
+$('front').onclick=()=>view(0,0);
 
-$('zoomOut').onclick = () => zoomBy(1/1.15);
+$('side').onclick=()=>view(Math.PI/2,0);
 
-// =====================================
-// MOUSE AND MOBILE TOUCH CONTROLS
-// =====================================
+$('back').onclick=()=>view(Math.PI,0);
 
-let pointers = new Map();
+$('plusZoom').onclick=()=>zoomBy(1.15);
 
-const distance = () => {
+$('minusZoom').onclick=()=>zoomBy(1/1.15);
 
-  let [a,b] = [...pointers.values()];
+// ===================================
+// TOUCH AND MOUSE INPUT
+// ===================================
+
+let pointers=new Map();
+
+const dist=()=>{
+
+  let [a,b]=[...pointers.values()];
 
   return Math.hypot(
+
     a.x-b.x,
+
     a.y-b.y
+
   );
 
 };
@@ -3246,58 +4313,74 @@ canvas.addEventListener('pointerdown',e=>{
   canvas.setPointerCapture(e.pointerId);
 
   pointers.set(
+
     e.pointerId,
+
     {
+
       x:e.clientX,
+
       y:e.clientY
+
     }
+
   );
 
 });
 
 canvas.addEventListener('pointermove',e=>{
 
-  if(!pointers.has(e.pointerId))
-    return;
+  if(!pointers.has(e.pointerId))return;
 
-  let old = pointers.get(e.pointerId);
+  let old=pointers.get(e.pointerId);
 
-  let before =
-    pointers.size === 2
-      ? distance()
-      : 0;
+  let before=
+
+    pointers.size===2
+
+      ?dist()
+
+      :0;
 
   pointers.set(
+
     e.pointerId,
+
     {
+
       x:e.clientX,
+
       y:e.clientY
+
     }
+
   );
 
-  if(pointers.size === 1){
+  if(pointers.size===1){
 
-    yaw += (e.clientX-old.x)*.012;
+    yaw+=(e.clientX-old.x)*.012;
 
-    pitch = Math.max(
+    pitch=clamp(
+
+      pitch+(e.clientY-old.y)*.012,
 
       -1.45,
 
-      Math.min(
-        1.45,
-        pitch+(e.clientY-old.y)*.012
-      )
+      1.45
 
     );
 
     draw();
 
   }else if(
-    pointers.size === 2 &&
-    before > 1
+
+    pointers.size===2
+
+    &&before>1
+
   ){
 
-    zoomBy(distance()/before);
+    zoomBy(dist()/before);
 
   }
 
@@ -3311,11 +4394,13 @@ canvas.addEventListener('pointermove',e=>{
 
   'lostpointercapture'
 
-].forEach(k =>
+].forEach(k=>
 
-  canvas.addEventListener(k,e=>
+  canvas.addEventListener(
 
-    pointers.delete(e.pointerId)
+    k,
+
+    e=>pointers.delete(e.pointerId)
 
   )
 
@@ -3326,14 +4411,16 @@ canvas.addEventListener('wheel',e=>{
   e.preventDefault();
 
   zoomBy(
+
     Math.exp(-e.deltaY*.001)
+
   );
 
 },{passive:false});
 
 canvas.addEventListener('keydown',e=>{
 
-  let keys = [
+  if(![
 
     'ArrowLeft',
 
@@ -3349,67 +4436,81 @@ canvas.addEventListener('keydown',e=>{
 
     '-'
 
-  ];
-
-  if(!keys.includes(e.key))
-    return;
+  ].includes(e.key))return;
 
   e.preventDefault();
 
-  if(e.key === 'ArrowLeft')
-    yaw -= .12;
+  if(e.key==='ArrowLeft')
 
-  if(e.key === 'ArrowRight')
-    yaw += .12;
+    yaw-=.12;
 
-  if(e.key === 'ArrowUp')
-    pitch = Math.max(
-      -1.45,pitch-.12
+  if(e.key==='ArrowRight')
+
+    yaw+=.12;
+
+  if(e.key==='ArrowUp')
+
+    pitch=clamp(
+
+      pitch-.12,-1.45,1.45
+
     );
 
-  if(e.key === 'ArrowDown')
-    pitch = Math.min(
-      1.45,pitch+.12
+  if(e.key==='ArrowDown')
+
+    pitch=clamp(
+
+      pitch+.12,-1.45,1.45
+
     );
 
-  if(e.key === '+' || e.key === '=')
+  if(e.key==='+'||e.key==='=')
+
     zoomBy(1.15);
 
-  if(e.key === '-')
+  if(e.key==='-')
+
     zoomBy(1/1.15);
 
   draw();
 
 });
 
-// =====================================
+// ===================================
 // INITIALIZATION
-// =====================================
-
-new ResizeObserver(resize)
-  .observe(canvas);
+// ===================================
 
 controls();
 
 resize();
 
-let last = 0;
+new ResizeObserver(resize)
+
+  .observe(canvas);
+
+let last=0;
 
 function animate(t){
 
   if(
-    spinning &&
-    pointers.size === 0 &&
-    last
+
+    spinning
+
+    &&!pointers.size
+
+    &&last
+
   ){
 
-    yaw += Math.min(t-last,50)*.00045;
+    yaw+=
+
+      Math.min(t-last,50)*.00045;
 
     draw();
 
   }
 
-  last = t;
+  last=t;
 
   requestAnimationFrame(animate);
 

@@ -2,133 +2,61 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141311">
+<title>FORMVERSE — The art of being yourself</title>
+
 <style>
-
-/* =========================================
-   FORMVERSE V3.1
-   PRIVATE GALLERY EXPERIENCE
-   ========================================= */
-
 :root{
   color-scheme:dark;
-
-  --paper:#181716;
-  --ink:#e9e4da;
-  --muted:#aaa296;
-  --line:#38332d;
-
-  --accent:#c0a47b;
-  --dark:#28231e;
-  --white:#f1eadf;
-
-  --side:220px;
-  --gallery:#201e1b;
-  --bronze:#9d805d;
+  --bg:#141311;
+  --panel:#1e1b18;
+  --ink:#f0e9df;
+  --muted:#b8aea1;
+  --gold:#d2b58b;
+  --line:#494039;
+  --serif:Georgia,'Times New Roman',serif
 }
 
-/* GLOBAL ATMOSPHERE */
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:95px
+}
 
 body{
-  background:var(--paper);
+  margin:0;
+  background:var(--bg);
   color:var(--ink);
-  font-weight:400;
-  line-height:1.7;
-  accent-color:var(--accent);
+  font:14px/1.75 system-ui,-apple-system,sans-serif
 }
 
-h1,
-h2,
-.post h3,
-.railbox h3,
-.sidefoot h3{
-  font-family:Georgia,"Times New Roman",serif;
-  font-weight:400;
-  letter-spacing:-.035em;
+button,input,select,textarea{
+  font:inherit;
+  color:inherit
 }
 
-.kicker{
-  font-weight:500;
-  letter-spacing:2.7px;
-  color:var(--accent);
+button,a{
+  -webkit-tap-highlight-color:transparent
 }
 
-/* GALLERY HEADER */
+button{cursor:pointer}
 
-.top{
-  background:#181716f7;
-  border-color:var(--line);
-  backdrop-filter:blur(18px);
+button:disabled{
+  opacity:.55;
+  cursor:not-allowed
 }
 
-.brand{
-  font:400 25px/1 Georgia,serif;
-  letter-spacing:2px;
+input::placeholder,textarea::placeholder{
+  color:#b8aea1;
+  opacity:1
 }
 
-.brand em{
-  color:var(--accent);
-}
-
-.search{
-  border-radius:2px;
-  background:#201e1b;
-  border-color:var(--line);
-}
-
-.search input{
-  color:var(--ink);
-}
-
-input::placeholder,
-textarea::placeholder{
-  color:#aaa296;
-}
-
-/* PREMIUM BUTTONS */
-
-.btn,
-.pill,
-.iconbtn{
-  border-radius:2px;
-  font-weight:500;
-  letter-spacing:.25px;
-  border-color:#484139;
-
-  transition:
-    background .18s,
-    border-color .18s,
-    color .18s;
-}
-
-.btn:hover,
-.pill:hover,
-.iconbtn:hover{
-  background:#302a23;
-  border-color:var(--accent);
-  color:var(--ink);
-}
-
-.btn.dark,
-.btn.lime,
-.btn.light{
-  background:var(--accent);
-  color:#211b14;
-  border-color:var(--accent);
-}
-
-.btn.dark:hover,
-.btn.lime:hover,
-.btn.light:hover{
-  background:#d4bd99;
-  color:#211b14;
-}
-
-.iconbtn.on,
-.pill.on{
-  background:#393027;
-  color:#e3c9a1;
-  border-color:#9d805d;
+a{
+  color:inherit;
+  text-decoration:none
 }
 
 button:focus-visible,
@@ -136,1112 +64,921 @@ a:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible{
-  outline-color:var(--accent);
+  outline:2px solid var(--gold);
+  outline-offset:4px
 }
 
-.ico{
-  stroke-width:1.35;
-}
-
-.avatar{
-  background:#3c352d;
-  color:#e2c49a;
-  border:1px solid #514539;
-}
-
-/* SIDE NAVIGATION */
-
-.side{
-  background:#1b1917;
-  border-color:var(--line);
-}
-
-.navgroup button{
-  border-radius:0;
-  border-left:2px solid transparent;
-  color:#c4bcb0;
-}
-
-.navgroup button.on{
-  background:#29241f;
-  border-left-color:var(--accent);
-  color:#e9d6b9;
-  font-weight:600;
-}
-
-.navgroup button:hover{
-  background:#28231f;
-}
-
-.sidefoot{
-  background:#211e1b;
-  border:1px solid var(--line);
-  border-radius:0;
-  padding:18px 14px;
-}
-
-/* MAIN EXHIBITION */
-
-.hero{
-  background:#1d1a17;
-  color:#f1e9dc;
-  border-radius:0;
-  border:1px solid #433a30;
-  min-height:445px;
-}
-
-.hero-copy{
-  padding:clamp(26px,4vw,60px);
-  gap:24px;
-}
-
-.hero-copy h1{
-  font-weight:400;
-  font-size:clamp(48px,5.7vw,90px);
-  line-height:1.02;
-}
-
-.hero-copy h1 em{
-  color:#c0a47b;
-}
-
-.hero-copy p{
-  color:#c4b9aa;
-  line-height:1.9;
-}
-
-.hero-copy .kicker,
-.profilebanner .kicker{
-  color:var(--accent)!important;
-}
-
-.hero-copy .btn:not(.lime){
-  border-color:#75624d!important;
-  color:#e7dbca!important;
-}
-
-.hero-art{
-  background:radial-gradient(
-    ellipse at 48% 40%,
-    #51473b,
-    #241f1a 64%,
-    #1d1a17 90%
-  );
-}
-
-.hero-art svg{
-  filter:saturate(.58);
-  max-height:500px;
-}
-
-.hero-art svg
-radialGradient[id$="b"]
-stop:first-child{
-  stop-color:#544b40;
-}
-
-.hero-art svg
-radialGradient[id$="b"]
-stop:last-child{
-  stop-color:#1d1a17;
-}
-
-.hero-art .edition{
-  color:#c9b7a0;
-  font-size:9px;
-  letter-spacing:2.3px;
-}
-
-/* EXHIBITION CATEGORIES */
-
-.category{
-  border-bottom:1px solid var(--line);
-  padding:0 0 16px;
-  gap:9px;
-  margin-bottom:30px;
-}
-
-.sectionhead{
-  margin-top:34px;
-  margin-bottom:22px;
-}
-
-.sectionhead h2{
-  color:#eee5d6;
-}
-
-/* LIVING GALLERY */
-
-.feedlayout{
-  gap:30px;
-}
-
-.feed{
-  gap:35px;
-}
-
-.post{
-  padding-top:22px;
-}
-
-.post .author{
-  margin-bottom:16px;
-}
-
-.author .name{
-  font-weight:600;
-  letter-spacing:.6px;
-}
-
-.art{
-  background:#28241f;
-  border-radius:0;
-}
-
-.art svg{
-  filter:saturate(.58) contrast(1.045);
-}
-
-.post .art .tag,
-.post .art .openhint{
-  background:#201c18e8;
-  color:#e6d3b6;
-  border:1px solid #b29a7860;
-  font-weight:400;
-}
-
-.post h3{
-  font-size:34px;
-  margin-top:15px;
-  color:#f1e7d7;
-}
-
-.post p{
-  color:#c1b9ae;
-}
-
-.post-actions .iconbtn{
-  border-color:transparent;
-  padding:7px 10px;
-  color:#c4b8a6;
-}
-
-.post-actions .iconbtn:hover,
-.post-actions .iconbtn.on{
-  border-color:#776048;
-  color:#f0d4aa;
-}
-
-/* CURATED GALLERY PANELS */
-
-.railbox,
-.card{
-  background:#201e1b;
-  border-color:var(--line);
-  border-radius:0;
-}
-
-.railbox{
-  padding:20px;
-}
-
-.railbox h3{
-  color:#eee1ce;
-}
-
-.challenge{
-  background:#28221d;
-  border:1px solid #514235;
-}
-
-/* INDEPENDENT CREATOR GALLERY */
-
-.profilebanner{
-  background:linear-gradient(
-    120deg,
-    #2f271f,
-    #201d19
-  );
-
-  border-radius:0;
-  border:1px solid #514235;
-  color:#eee3d2;
-}
-
-.profilebanner .stats small{
-  color:#bcb0a1;
-}
-
-/* CREATIVE STUDIO */
-
-.field input,
-.field select,
-.field textarea,
-.linkfield{
-  background:#171614;
-  color:var(--ink);
-  border-color:#484139;
-  border-radius:2px;
-}
-
-/* DESIGN POLLS */
-
-.vote button{
-  border-radius:2px;
-  background:#1a1816;
-}
-
-.vote .fill{
-  background:#534231;
-}
-
-.badge{
-  border-color:#746047;
-  color:#d4b58b;
-  border-radius:2px;
-}
-
-.empty{
-  border-color:#665746;
-}
-
-.preview canvas{
-  background:#211d19;
-}
-
-/* DIALOGS AND MESSAGES */
-
-.toast{
-  background:#302820;
-  border:1px solid #82694e;
-  color:#f0e6d6;
-  border-radius:2px;
-}
-
-dialog{
-  border-radius:4px;
-  background:#201d19;
-  color:var(--ink);
-}
-
-dialog::backdrop{
-  background:#0b0908d9;
-}
-
-/* MOBILE GALLERY */
-
-.mobile-nav{
-  background:#181716f5;
-  border-color:var(--line);
-}
-
-.mobile-nav button{
-  color:#bdb4a8;
-}
-
-.mobile-nav button.on{
-  color:#e1c399;
-}
-
-.mobile-nav button[data-nav="create"] .ico{
-  background:var(--accent);
-  color:#211b14;
-  border-radius:2px;
-}
-
-/* RESPONSIVE LAYOUT */
-
-@media(max-width:1100px){
-
-  .feedlayout{
-    gap:16px;
-  }
-
-  .hero-copy{
-    padding:30px;
-  }
-
-  .hero{
-    min-height:340px;
-  }
-
-}
-
-@media(max-width:860px){
-
-  .brand{
-    font-size:20px;
-    letter-spacing:1.1px;
-  }
-
-}
-
-@media(max-width:600px){
-
-  .brand{
-    font-size:18px;
-    letter-spacing:.8px;
-  }
-
-  .hero{
-    min-height:0;
-  }
-
-  .hero-copy{
-    padding:26px;
-    gap:15px;
-  }
-
-  .hero-copy h1{
-    font-size:clamp(41px,12vw,55px);
-  }
-
-  .hero-art{
-    height:245px;
-  }
-
-  .sectionhead{
-    margin-top:23px;
-    margin-bottom:16px;
-  }
-
-  .post h3{
-    font-size:28px;
-  }
-
-  .feed{
-    gap:25px;
-  }
-
-  .category{
-    gap:6px;
-    margin-bottom:18px;
-  }
-
-  .railbox{
-    padding:17px;
-  }
-
-  .hero-art .edition{
-    font-size:8px;
-  }
-
-}
-
-</style>
-
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f3ee">
-<title>FORMVERSE — A world made by you</title>
-<style>
-:root{
-  --paper:#f5f3ee;
-  --ink:#20231e;
-  --muted:#74766e;
-  --line:#deded5;
-  --accent:#c5f16c;
-  --dark:#202822;
-  --white:#fff;
-  --side:220px
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font:14px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif
-}
-button,input,select,textarea{font:inherit}
-button,a{-webkit-tap-highlight-color:transparent}
-button{cursor:pointer;color:inherit}
-a{color:inherit;text-decoration:none}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
-  outline:2px solid #667d32;
-  outline-offset:3px
-}
-button:disabled{opacity:.5;cursor:not-allowed}
 h1,h2,h3,p{margin:0}
-h1,h2{
-  font-family:Georgia,"Times New Roman",serif;
+
+h1,h2,h3{
+  font-family:var(--serif);
   font-weight:400;
-  letter-spacing:-.045em;
-  line-height:1.04
+  line-height:1.1
 }
-h1{font-size:clamp(44px,5.5vw,88px)}
-h2{font-size:clamp(30px,3vw,47px)}
-h3{font-size:17px}
-small,.muted{color:var(--muted)}
-.kicker{
-  font-size:10px;
-  letter-spacing:2.2px;
-  text-transform:uppercase;
-  font-weight:750
+
+h1{
+  font-size:clamp(48px,6.3vw,104px);
+  letter-spacing:-.055em
 }
-.shell{max-width:1640px;margin:auto}
-.top{
-  height:76px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  gap:24px;
-  padding:0 30px;
-  background:var(--paper);
-  position:sticky;
-  top:0;
-  z-index:5
+
+h2{
+  font-size:clamp(32px,4vw,58px);
+  letter-spacing:-.035em
 }
-.brand{
-  font-size:24px;
-  font-weight:850;
-  letter-spacing:-1.7px;
-  white-space:nowrap
-}
-.brand em{font-style:normal;color:#6a8340}
-.search{
-  margin-left:auto;
-  display:flex;
-  align-items:center;
-  gap:8px;
-  border:1px solid var(--line);
-  border-radius:30px;
-  padding:8px 14px;
-  width:min(330px,30vw)
-}
-.search input{
-  border:0;
-  background:transparent;
-  min-width:0;
-  width:100%;
-  outline:none
-}
-.btn,.pill,.iconbtn{
-  border:1px solid var(--line);
-  background:transparent;
-  padding:10px 16px;
-  border-radius:24px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  white-space:nowrap;
-  font-weight:650;
-  font-size:12px
-}
-.btn:hover,.pill:hover,.iconbtn:hover{
-  border-color:#606c4d
-}
-.btn.dark{
-  background:var(--dark);
-  color:white;
-  border-color:var(--dark)
-}
-.btn.lime{
-  background:var(--accent);
-  color:#202822;
-  border-color:var(--accent)
-}
-.btn.light{
-  background:#fff;
-  border-color:#fff
-}
-.iconbtn{padding:8px 11px}
-.iconbtn.on,.pill.on{
-  background:#e0e9cd;
-  border-color:#a8b995
-}
-.ico{
-  width:19px;
-  height:19px;
-  display:inline-block;
-  vertical-align:middle;
-  flex:none;
-  stroke:currentColor;
-  fill:none;
-  stroke-width:1.6;
-  stroke-linecap:round;
-  stroke-linejoin:round
-}
-.avatar{
-  height:36px;
-  width:36px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  flex:none;
-  background:#d9d4c6;
-  font:italic 19px Georgia;
-  color:#343b31
-}
-.layout{
-  display:grid;
-  grid-template-columns:var(--side) minmax(0,1fr)
-}
-.side{
-  position:sticky;
-  top:76px;
-  height:calc(100dvh - 76px);
-  padding:30px 19px 22px;
-  border-right:1px solid var(--line);
-  display:flex;
-  flex-direction:column;
-  gap:20px;
-  overflow:auto
-}
-.navgroup{display:grid;gap:4px}
-.navgroup button{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  border:0;
-  background:none;
-  text-align:left;
-  padding:11px 12px;
-  border-radius:8px;
-  font-size:13px
-}
-.navgroup button.on{
-  background:#e4e7dc;
-  font-weight:750
-}
-.navgroup button:hover{background:#e9e9e1}
-.side .kicker{
-  padding-left:12px;
+
+h3{font-size:26px}
+
+small,.muted,.note{
   color:var(--muted)
 }
-.sidefoot{
-  margin-top:auto;
-  padding:14px;
-  background:#e9e7de;
-  border-radius:10px
-}
-.sidefoot h3{
-  font:23px Georgia;
-  margin:7px 0
-}
-.sidefoot p{
-  font-size:11px;
-  margin-bottom:12px
-}
-.main{
-  min-width:0;
-  padding:28px clamp(18px,3vw,44px) 60px
-}
-.hero{
-  min-height:405px;
-  background:#222a23;
-  color:#f5f3ee;
-  display:grid;
-  grid-template-columns:1fr 1.08fr;
-  overflow:hidden;
-  border-radius:4px;
-  position:relative
-}
-.hero-copy{
-  z-index:1;
-  padding:clamp(26px,4vw,60px);
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:flex-start;
-  gap:20px
-}
-.hero-copy h1 em{
-  color:var(--accent);
-  font-weight:400
-}
-.hero-copy p{
-  font-size:13px;
-  color:#d0d4c9;
-  max-width:360px
-}
-.hero-art{
-  min-width:0;
-  position:relative;
-  display:grid;
-  place-items:center;
-  overflow:hidden;
-  background:radial-gradient(ellipse at 45% 38%,#69705b,#313b30 55%,#222a23 85%)
-}
-.hero-art svg{
-  width:100%;
-  height:100%;
-  max-height:440px
-}
-.hero-art .edition{
-  position:absolute;
-  right:17px;
-  bottom:15px;
+
+.note{font-size:12px}
+
+.eyebrow{
   font-size:10px;
-  letter-spacing:2px;
-  color:#dbdfd1
+  letter-spacing:2.6px;
+  text-transform:uppercase;
+  color:var(--gold);
+  font-weight:600
 }
-.flex{
+
+.row{
   display:flex;
   align-items:center;
   gap:10px;
   flex-wrap:wrap
 }
+
 .between{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px
+  gap:12px;
+  flex-wrap:wrap
 }
-.category{
+
+.stack{
+  display:grid;
+  gap:16px
+}
+
+/* PREMIUM BUTTON SYSTEM */
+
+.btn,.tab,.icon{
+  background:transparent;
+  border:1px solid var(--line);
+  padding:10px 16px;
+  border-radius:0;
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.2px
+}
+
+.btn:hover,
+.tab:hover,
+.icon:hover,
+.active{
+  border-color:var(--gold);
+  color:var(--gold)
+}
+
+.primary{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:#201a15
+}
+
+.primary:hover{
+  background:#e5cfad;
+  color:#201a15
+}
+
+.icon{padding:6px 10px}
+
+.icon.active{
+  background:#392f25
+}
+
+/* GALLERY HEADER */
+
+.top{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#141311f5;
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line)
+}
+
+.head{
+  max-width:1540px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:22px;
+  padding:19px 4vw
+}
+
+.brand{
+  font:29px/1 var(--serif);
+  letter-spacing:3px;
+  white-space:nowrap
+}
+
+.brand b{
+  font-weight:400;
+  color:var(--gold)
+}
+
+.nav{
+  display:flex;
+  gap:18px;
+  margin:auto
+}
+
+.nav button,
+.bottom button{
+  border:0;
+  background:none;
+  padding:6px 0;
+  color:var(--muted);
+  font-size:12px;
+  white-space:nowrap
+}
+
+.nav .active,
+.bottom .active{
+  color:var(--gold);
+  border-bottom:1px solid var(--gold)
+}
+
+.search{
+  display:flex;
+  min-width:0;
+  gap:5px;
+  margin-left:auto
+}
+
+.search input{
+  width:160px;
+  min-width:0;
+  padding:8px 10px;
+  border:1px solid var(--line);
+  background:#201d1a
+}
+
+.avatar{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border:1px solid #796751;
+  background:#312820;
+  color:var(--gold);
+  border-radius:50%;
+  font:italic 20px var(--serif);
+  flex:none
+}
+
+.main{
+  max-width:1460px;
+  margin:auto;
+  padding:0 4vw 55px
+}
+
+/* IMMERSIVE PRIVATE EXHIBITION */
+
+.hero{
+  position:relative;
+  min-height:550px;
+  display:grid;
+  grid-template-columns:.85fr 1.15fr;
+  align-items:center;
+  isolation:isolate;
+  border-bottom:1px solid var(--line);
+  background:#181512;
+  overflow:hidden;
+  margin:0 -4vw;
+  padding:0 4vw
+}
+
+.hero-copy{
+  padding:45px 0;
+  position:relative;
+  z-index:2;
+  max-width:600px
+}
+
+.hero h1 em{
+  color:var(--gold);
+  font-weight:400
+}
+
+.hero p{
+  max-width:390px;
+  margin:22px 0 28px;
+  color:#d1c6b7
+}
+
+.hero-art{
+  padding:0;
+  border:0;
+  background:none;
+  min-width:0;
+  position:relative;
+  overflow:hidden
+}
+
+.hero-art svg{
+  display:block;
+  width:100%;
+  animation:reveal 1s ease-out both
+}
+
+.hero-art:after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    90deg,
+    #181512 0%,
+    transparent 20%,
+    transparent 87%,
+    #181512 100%
+  );
+  pointer-events:none
+}
+
+.hero-caption{
+  position:absolute;
+  bottom:18px;
+  right:0;
+  z-index:2;
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--gold)
+}
+
+@keyframes reveal{
+  from{
+    opacity:.3;
+    transform:scale(1.035)
+  }
+  to{
+    opacity:1;
+    transform:scale(1)
+  }
+}
+
+.ticker{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:17px 0;
+  border-bottom:1px solid var(--line);
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px
+}
+
+.categories{
   display:flex;
   gap:8px;
   flex-wrap:wrap;
-  margin:22px 0 30px
+  padding:22px 0
 }
-.sectionhead{
-  display:flex;
-  align-items:end;
-  justify-content:space-between;
-  gap:12px;
-  margin:26px 0 16px
+
+.section{
+  padding:36px 0 18px
 }
-.sectionhead p{
-  font-size:12px;
-  color:var(--muted);
-  margin-top:8px
+
+.section p{
+  margin-top:9px;
+  color:var(--muted)
 }
-.feedlayout{
+
+/* ASYMMETRIC EDITORIAL GALLERY */
+
+.feed{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(215px,.42fr);
-  gap:26px;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  gap:40px 26px;
   align-items:start
 }
-.feed{display:grid;gap:24px;min-width:0}
+
 .post{
+  grid-column:span 6;
+  min-width:0;
   border-top:1px solid var(--line);
-  padding-top:18px;
-  min-width:0
+  padding-top:16px
 }
-.post .author{margin-bottom:12px}
-.author .name{font-size:13px;font-weight:750}
-.author small{display:block;font-size:11px}
-.art{
-  width:100%;
-  display:block;
-  background:#ddd8cd;
-  overflow:hidden;
-  position:relative;
+
+.post:nth-child(3n+1){
+  grid-column:span 7
+}
+
+.post:nth-child(3n+2){
+  grid-column:span 5;
+  margin-top:65px
+}
+
+.post:nth-child(3n){
+  grid-column:span 12;
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:20px;
+  align-items:center
+}
+
+.post:nth-child(3n) .author{
+  grid-column:1/-1
+}
+
+.post:nth-child(3n) .postbody{
+  padding:20px
+}
+
+.author{
+  margin-bottom:14px
+}
+
+.person{
+  display:flex;
+  align-items:center;
+  text-align:left;
+  gap:10px;
   border:0;
+  background:none;
+  padding:0
+}
+
+.person strong{
+  font-size:12px;
+  letter-spacing:1px
+}
+
+.person small{
+  display:block;
+  font-size:11px
+}
+
+.art{
+  display:block;
+  width:100%;
   padding:0;
-  text-align:left
+  border:0;
+  position:relative;
+  overflow:hidden;
+  background:#201b17
 }
-.art svg{display:block;width:100%;height:auto}
-.post .art svg{
-  aspect-ratio:1.55;
-  object-fit:contain
+
+.art svg{
+  display:block;
+  width:100%;
+  height:auto;
+  transition:transform .7s ease
 }
-.post .art .tag{
+
+.art:hover svg{
+  transform:scale(1.025)
+}
+
+.art .tag{
   position:absolute;
   left:12px;
   top:12px;
-  background:#f5f3eeec;
-  padding:6px 10px;
-  font-size:10px;
-  letter-spacing:1px
+  font-size:9px;
+  letter-spacing:1.2px;
+  padding:5px 9px;
+  background:#181411e8;
+  color:#e2c6a1;
+  border:1px solid #6c5740
 }
-.post .art .openhint{
-  position:absolute;
-  right:12px;
-  bottom:12px;
-  background:#f5f3eeeb;
-  padding:6px 10px;
-  font-size:10px
+
+.postbody h3{
+  margin:15px 0 7px;
+  font-size:34px
 }
-.post h3{
-  font:30px Georgia,serif;
-  letter-spacing:-1px;
-  margin:10px 0 5px
+
+.postbody p{
+  color:#c8bfb3;
+  font-size:13px
 }
-.post p{font-size:13px;color:#555b50}
-.post-actions{
-  margin:12px 0;
-  display:flex;
-  gap:8px;
-  align-items:center;
-  flex-wrap:wrap
+
+.actions{
+  margin:14px 0
 }
-.post-actions .push{margin-left:auto}
-.post .cta{
-  border-top:1px solid var(--line);
-  padding-top:12px
+
+.push{
+  margin-left:auto
 }
-.rail{display:grid;gap:24px;min-width:0}
-.railbox{
-  padding:18px;
+
+.cta{
+  padding-top:14px;
+  border-top:1px solid var(--line)
+}
+
+/* GALLERY COLLECTIONS */
+
+.card{
+  padding:22px;
+  background:var(--panel);
   border:1px solid var(--line);
-  border-radius:4px;
-  background:#faf9f5
-}
-.railbox h3{font:25px Georgia;margin:6px 0 12px}
-.railbox .person{
-  display:flex;
-  gap:9px;
-  align-items:center;
-  margin:12px 0
-}
-.railbox .person>div:nth-child(2){
-  flex:1;
   min-width:0
 }
-.railbox .person strong{font-size:12px}
-.railbox .person small{
-  display:block;
-  font-size:10px
+
+.card h3{
+  margin-bottom:8px
 }
-.challenge{background:#dfe5d3;border:0}
-.challenge .art{margin:12px 0}
-.challenge h3{font-size:30px}
-.empty{
-  padding:40px 20px;
-  border:1px dashed #b2b5a8;
-  text-align:center;
-  color:var(--muted)
-}
-.pagehead{padding:22px 0 26px}
-.detailgrid,.creategrid{
+
+.split{
   display:grid;
   grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
-  gap:28px;
+  gap:26px;
   align-items:start
 }
-.card{
-  border:1px solid var(--line);
-  background:#faf9f5;
-  padding:20px;
-  border-radius:8px;
-  min-width:0
+
+.challenge{
+  margin-top:45px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:#241e19;
+  align-items:center;
+  border:1px solid var(--line)
 }
-.stack{display:grid;gap:14px}
+
+.challenge>div:last-child{
+  padding:30px
+}
+
+.people,.tiles,.stats{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:16px
+}
+
+.people .card{
+  padding:16px
+}
+
+.stats strong{
+  font:32px var(--serif);
+  display:block;
+  margin:10px 0
+}
+
+/* CREATOR PRIVATE GALLERY */
+
+.profile{
+  padding:35px;
+  background:linear-gradient(
+    120deg,
+    #3a2d22,
+    #1c1916
+  );
+  border:1px solid #685441
+}
+
+.profile .avatar{
+  width:78px;
+  height:78px;
+  font-size:40px
+}
+
+/* CREATIVE ATELIER */
+
 .field{
   display:grid;
-  gap:6px;
-  font-size:12px;
-  color:var(--muted)
+  gap:5px;
+  color:var(--muted);
+  font-size:12px
 }
-.field input,.field select,.field textarea{
+
+.field input,
+.field textarea,
+.field select,
+.link{
+  padding:11px;
   width:100%;
   min-width:0;
-  background:#fff;
+  background:#151310;
   color:var(--ink);
-  border:1px solid var(--line);
-  border-radius:7px;
-  padding:10px 12px
+  border:1px solid #62564a;
+  border-radius:0
 }
+
 .field textarea{
-  resize:vertical;
-  min-height:90px
+  min-height:90px;
+  resize:vertical
 }
-.note{
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.65
-}
-.profilebanner{
-  padding:32px;
-  background:#28362d;
-  color:white;
-  border-radius:5px;
-  display:flex;
-  align-items:center;
-  gap:20px;
-  flex-wrap:wrap
-}
-.profilebanner .avatar{
-  width:76px;
-  height:76px;
-  font-size:36px
-}
-.profilebanner .stats{
-  margin-left:auto;
-  display:flex;
-  gap:22px
-}
-.profilebanner .stats b{
-  display:block;
-  font-size:21px
-}
-.profilebanner .stats small{color:#c9d2c6}
-.tiles{
+
+/* DESIGN VOTING */
+
+.vote{
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:14px
+  gap:8px;
+  margin:15px 0
 }
-.tile{min-width:0}
-.tile h3{font-size:15px;margin-top:8px}
-.tile .art svg{aspect-ratio:1.05}
-.numbers{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:12px
+
+.vote button{
+  text-align:left;
+  background:#211c17;
+  border:1px solid var(--line);
+  padding:9px 12px
 }
-.numbers strong{
-  display:block;
-  font:31px Georgia;
-  margin-top:7px
+
+.vote .active{
+  background:#3b2e21;
+  color:#f2d6ad
 }
-.tablewrap{overflow:auto}
+
+/* CREATOR ECONOMY */
+
+.table{
+  overflow:auto
+}
+
 table{
   width:100%;
   border-collapse:collapse;
   white-space:nowrap;
   font-size:12px
 }
-th,td{
-  text-align:left;
+
+td,th{
+  padding:12px 8px;
   border-bottom:1px solid var(--line);
-  padding:12px 8px
+  text-align:left
 }
-th{color:var(--muted);font-weight:600}
-.vote{display:grid;gap:7px;margin-top:12px}
-.vote button{
-  position:relative;
-  overflow:hidden;
-  text-align:left;
-  border:1px solid var(--line);
-  border-radius:6px;
-  background:none;
-  padding:8px 12px
-}
-.vote button span{position:relative;z-index:1}
-.vote .fill{
-  position:absolute;
-  inset:0 auto 0 0;
-  background:#dbe7c3
-}
-.mobile-nav{display:none}
-.footnote{
-  font-size:11px;
+
+th{
   color:var(--muted);
-  margin-top:36px;
+  font-weight:400
+}
+
+.empty{
+  padding:35px;
+  border:1px dashed var(--line);
+  color:var(--muted);
+  grid-column:1/-1
+}
+
+.footer{
+  margin-top:50px;
+  padding:20px 0;
   border-top:1px solid var(--line);
-  padding-top:15px
+  font-size:11px;
+  color:var(--muted)
 }
-.toast{
-  position:fixed;
-  bottom:24px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#263128;
-  color:white;
-  padding:12px 20px;
-  border-radius:8px;
-  z-index:20;
-  max-width:90%;
-  font-size:13px
+
+.bottom{
+  display:none
 }
-.toast[hidden]{display:none}
+
+/* MODAL AND CAMPAIGN STUDIO */
+
 dialog{
-  width:min(660px,94vw);
+  width:min(650px,94vw);
   max-height:88dvh;
   overflow:auto;
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:22px;
-  background:var(--paper);
-  color:var(--ink)
+  background:var(--panel);
+  color:var(--ink);
+  border:1px solid #8a745b;
+  padding:23px
 }
-dialog::backdrop{background:#18201bc0}
-.preview canvas{
+
+dialog::backdrop{
+  background:#080706d9
+}
+
+canvas{
+  display:block;
   width:100%;
   max-height:420px;
   object-fit:contain;
-  display:block;
-  background:#e3e3db
+  background:#181512
 }
-.linkfield{
-  width:100%;
-  min-width:0;
-  padding:9px;
-  border:1px solid var(--line);
-  border-radius:5px;
-  background:white
-}
-.badge{
-  display:inline-block;
-  font-size:10px;
-  color:#586346;
-  border:1px solid #bac3a9;
-  padding:3px 8px;
-  border-radius:20px
-}
-.divider{
-  height:1px;
-  background:var(--line);
-  margin:8px 0
-}
-.logo-mobile{display:none}
 
-@media(max-width:1100px){
-  :root{--side:182px}
-  .side{padding:22px 10px}
-  .feedlayout{
-    grid-template-columns:minmax(0,1fr) 225px;
-    gap:16px
+.toast{
+  position:fixed;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  max-width:90vw;
+  background:#312820;
+  border:1px solid #8a745b;
+  padding:12px 20px;
+  z-index:50;
+  color:var(--ink)
+}
+
+.toast[hidden]{
+  display:none
+}
+
+/* TABLET */
+
+@media(max-width:1120px){
+
+  .nav{gap:12px}
+
+  .head{gap:12px}
+
+  .search input{
+    width:120px
   }
-  .main{padding:22px}
-  .hero-copy{padding:30px}
-  .hero{min-height:340px}
-  .top{padding:0 20px;gap:14px}
+
+  .hero{
+    min-height:430px
+  }
+
+  .people{
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+
 }
 
-@media(max-width:860px){
-  .layout{display:block}
-  .side{display:none}
-  .top{height:62px;padding:0 15px}
-  .top .desktop-only{display:none}
-  .search{width:40vw}
-  .main{padding:17px 15px 95px}
-  .mobile-nav{
+@media(max-width:900px){
+
+  .nav,.desktop{
+    display:none
+  }
+
+  .head{
+    padding:16px 4vw
+  }
+
+  .brand{
+    font-size:23px;
+    letter-spacing:1.6px
+  }
+
+  .search{
+    flex:1;
+    justify-content:flex-end
+  }
+
+  .search input{
+    width:min(100%,220px)
+  }
+
+  .bottom{
+    display:flex;
     position:fixed;
     bottom:0;
     left:0;
     right:0;
-    background:#f5f3eef7;
-    backdrop-filter:blur(12px);
+    z-index:12;
+    background:#141311f8;
     border-top:1px solid var(--line);
-    display:flex;
     justify-content:space-around;
-    z-index:6;
-    padding:8px 4px max(8px,env(safe-area-inset-bottom))
+    padding:9px 4px max(9px,env(safe-area-inset-bottom))
   }
-  .mobile-nav button{
-    border:0;
-    background:none;
+
+  .bottom button{
     display:grid;
     justify-items:center;
-    gap:3px;
-    font-size:10px;
-    min-width:52px;
-    padding:4px
+    gap:2px;
+    font-size:11px
   }
-  .mobile-nav button.on{
-    color:#56772b;
-    font-weight:750
+
+  .bottom b{
+    font-size:20px;
+    font-weight:400;
+    line-height:1.2
   }
-  .mobile-nav button[data-nav="create"] .ico{
-    background:var(--accent);
-    border-radius:8px;
-    width:30px;
-    height:30px;
-    padding:5px
+
+  .main{
+    padding-bottom:100px
   }
-  .toast{bottom:80px}
+
+  .toast{
+    bottom:85px
+  }
+
+  .hero{
+    min-height:390px
+  }
+
+  .post:nth-child(3n+2){
+    margin-top:35px
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+
 }
 
+/* MOBILE PRIVATE GALLERY */
+
 @media(max-width:600px){
-  .brand{font-size:21px}
-  .top{gap:10px}
-  .search{width:auto;flex:1;padding:6px 9px}
-  .top .avatar{width:30px;height:30px}
-  .hero{grid-template-columns:1fr;min-height:0}
-  .hero-copy{padding:25px;gap:13px}
-  .hero-copy h1{font-size:50px}
-  .hero-art{height:235px}
-  .hero-art svg{max-height:260px}
-  .category{margin:16px 0 20px;gap:5px}
-  .pill{padding:7px 11px}
-  .feedlayout,.detailgrid,.creategrid{
+
+  .head{
+    gap:8px
+  }
+
+  .brand{
+    font-size:20px;
+    letter-spacing:1px
+  }
+
+  .search input{
+    width:100%;
+    font-size:12px
+  }
+
+  .search button{
+    display:none
+  }
+
+  .head .avatar{
+    width:30px;
+    height:30px
+  }
+
+  .hero{
+    grid-template-columns:1fr;
+    min-height:0
+  }
+
+  .hero-copy{
+    padding:34px 0 12px
+  }
+
+  .hero h1{
+    font-size:clamp(49px,13vw,74px)
+  }
+
+  .hero p{
+    margin:15px 0 19px
+  }
+
+  .hero-art svg{
+    max-height:300px
+  }
+
+  .hero-art:after{
+    background:linear-gradient(
+      180deg,
+      #181512,
+      transparent 18%
+    )
+  }
+
+  .hero-caption{
+    bottom:8px;
+    font-size:8px
+  }
+
+  .ticker{
+    font-size:8px;
+    letter-spacing:1px
+  }
+
+  .section{
+    padding:24px 0 14px
+  }
+
+  .categories{
+    padding:16px 0
+  }
+
+  .tab,.btn{
+    padding:8px 12px
+  }
+
+  .feed,.split,.challenge{
+    grid-template-columns:1fr;
+    gap:24px
+  }
+
+  .feed .post{
+    grid-column:auto!important;
+    display:block!important;
+    margin:0!important
+  }
+
+  .post:nth-child(3n) .postbody{
+    padding:0
+  }
+
+  .postbody h3{
+    font-size:29px
+  }
+
+  .people,.tiles{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px
+  }
+
+  .people .card{
+    padding:12px
+  }
+
+  .stats{
     grid-template-columns:1fr
   }
-  .rail{grid-template-columns:1fr}
-  .sectionhead{margin:20px 0 13px;align-items:start}
-  .sectionhead h2{font-size:32px}
-  .sectionhead .pill{font-size:10px}
-  .post h3{font-size:26px}
-  .post .art svg{aspect-ratio:1.25}
-  .post-actions .push{margin-left:0}
-  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .numbers{grid-template-columns:1fr}
-  .profilebanner{padding:20px}
-  .profilebanner .stats{margin-left:0;width:100%}
-  .card{padding:15px}
-  .btn{padding:9px 12px}
-  .footnote{margin-top:20px}
+
+  .card{
+    padding:15px
+  }
+
+  .challenge>div:last-child{
+    padding:19px
+  }
+
+  .profile{
+    padding:20px
+  }
+
+  .profile .avatar{
+    width:56px;
+    height:56px
+  }
+
+  .bottom button{
+    font-size:10px
+  }
+
+  .push{
+    margin-left:0
+  }
+
 }
 
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
+  *{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="shell">
+<header class="top">
 
-  <header class="top">
+  <div class="head">
 
     <a class="brand" href="#discover">
-      FORMVERSE<em>.</em>
+      FORMVERSE<b>.</b>
     </a>
 
-    <span class="kicker muted desktop-only">
-      CULTURE OF ORIGINALITY
-    </span>
+    <nav class="nav" id="nav"></nav>
 
-    <form class="search" id="searchForm">
-
-      <span id="searchIcon"></span>
+    <form class="search" id="search">
 
       <input
-        id="searchInput"
-        placeholder="작품, 창작자 검색"
-        aria-label="작품 및 창작자 검색">
+        id="q"
+        aria-label="작품 검색"
+        placeholder="작품, 창작자 검색">
+
+      <button class="icon" aria-label="검색">
+        ⌕
+      </button>
 
     </form>
 
-    <button class="btn dark desktop-only" data-nav="create">
-      + Create
-    </button>
-
-    <button
-      class="iconbtn desktop-only"
-      data-nav="saved"
-      aria-label="저장한 작품"
-      id="savedTop">
-    </button>
-
     <button
       class="avatar"
-      data-nav="dashboard"
-      aria-label="내 공간"
-      style="border:0">
+      data-go="dashboard"
+      aria-label="내 스튜디오">
       M
     </button>
 
-  </header>
-
-  <div class="layout">
-
-    <aside class="side" id="side"></aside>
-
-    <main class="main" id="app"></main>
-
   </div>
 
-  <nav
-    class="mobile-nav"
-    id="mobileNav"
-    aria-label="모바일 메뉴">
-  </nav>
+</header>
 
-</div>
+<main class="main" id="app"></main>
 
-<dialog id="modal">
-  <div id="modalContent"></div>
+<nav
+  class="bottom"
+  id="bottom"
+  aria-label="모바일 메뉴">
+</nav>
+
+<dialog id="dialog">
+  <div id="modal"></div>
 </dialog>
 
-<div id="toast" class="toast" role="status" hidden></div>
+<div
+  class="toast"
+  id="toast"
+  role="status"
+  hidden>
+</div>
 
 <script>
 'use strict';
+
+/* =========================================
+   FORMVERSE V3.2
+   LUXURY GALLERY EXPERIENCE
+   ========================================= */
 
 const $=id=>document.getElementById(id);
 
@@ -1256,75 +993,22 @@ const esc=v=>String(v??'').replace(
   }[c])
 );
 
-// ==========================================
-// SVG ICON LIBRARY
-// ==========================================
+const money=n=>'$'+Number(n).toLocaleString('en-US');
 
-const icons={
-
-  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
-
-  home:'<path d="m3 10 9-7 9 7v10h-6v-7H9v7H3z"/>',
-
-  compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
-
-  users:'<circle cx="9" cy="8" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2M17 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5"/>',
-
-  trend:'<path d="m3 17 6-6 4 4 8-10m-6 0h6v6"/>',
-
-  plus:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',
-
-  heart:'<path d="M20 9c0 4-8 9-8 9S4 13 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1z"/>',
-
-  bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',
-
-  share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.5 10.5 7-4m-7 7 7 4"/>',
-
-  comment:'<path d="M21 11a8 8 0 0 1-8 8H5l1-4a8 8 0 1 1 15-4z"/>',
-
-  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',
-
-  bag:'<path d="M5 8h14l2 13H3zM9 8V6a3 3 0 0 1 6 0v2"/>',
-
-  arrow:'<path d="M5 19 19 5M8 5h11v11"/>',
-
-  award:'<circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8"/>',
-
-  close:'<path d="m5 5 14 14M19 5 5 19"/>'
-
-};
-
-const ico=n=>`
-  <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
-    ${icons[n]||icons.compass}
-  </svg>
-`;
-
-// ==========================================
-// PRODUCT CATEGORIES
-// ==========================================
+/* PRODUCT CATEGORIES */
 
 const cats=[
-
   ['all','전체'],
-
   ['watch','시계'],
-
   ['glasses','선글라스'],
-
   ['bracelet','팔찌'],
-
   ['necklace','목걸이'],
-
   ['ring','반지']
-
 ];
 
 const catName=k=>cats.find(x=>x[0]===k)?.[1]||k;
 
-// ==========================================
-// CREATOR DATABASE
-// ==========================================
+/* GLOBAL CREATOR DATABASE */
 
 const creators={
 
@@ -1370,9 +1054,7 @@ const creators={
 
 };
 
-// ==========================================
-// EXAMPLE DESIGNS
-// ==========================================
+/* EXHIBITION COLLECTION */
 
 const seed=[
 
@@ -1381,15 +1063,13 @@ const seed=[
     creator:'yuna',
     cat:'ring',
     title:'Liquid Form / 001',
-    story:'금속이 물처럼 흐르는 순간. 완벽하게 대칭적이지 않은 형태가 오히려 자연스럽다고 생각했어요.',
+    story:'금속이 물처럼 흐르는 순간. 비대칭의 아름다움을 담은 작은 조각품.',
     price:129,
     metal:'silver',
     bg:'sage',
     likes:284,
-    comments:[],
-    tag:'EDITORIAL · 01',
-    remix:true,
-    stage:'판매 작품 예시'
+    tag:'EXHIBITION / 01',
+    remix:true
   },
 
   {
@@ -1397,15 +1077,13 @@ const seed=[
     creator:'marco',
     cat:'watch',
     title:'Time Beyond',
-    story:'시간을 읽는 도구를 넘어, 손목 위에 놓인 작은 건축물. 고전적인 원형과 새로운 선의 조화입니다.',
+    story:'손목 위의 작은 건축물. 시간을 읽는 새로운 방식.',
     price:389,
     metal:'silver',
     bg:'sand',
     likes:218,
-    comments:[],
-    tag:'DESIGN STORY · 02',
-    remix:true,
-    stage:'판매 작품 예시'
+    tag:'DESIGN STORY / 02',
+    remix:true
   },
 
   {
@@ -1413,15 +1091,13 @@ const seed=[
     creator:'kai',
     cat:'glasses',
     title:'Vision X',
-    story:'실버와 매트 블랙 중 어느 색상이 더 잘 어울릴까요? 첫 번째 디자인을 함께 완성해 주세요.',
+    story:'실버와 매트 블랙 중 어떤 색상이 더 좋을까요?',
     price:159,
     metal:'silver',
     bg:'blue',
     likes:176,
-    comments:[],
-    tag:'WORK IN PROGRESS · 03',
+    tag:'WORK IN PROGRESS / 03',
     remix:false,
-    stage:'콘셉트 · 판매 전',
     poll:['티타늄 실버','매트 블랙']
   },
 
@@ -1435,10 +1111,8 @@ const seed=[
     metal:'gold',
     bg:'sand',
     likes:155,
-    comments:[],
-    tag:'NEW CREATION · 04',
-    remix:true,
-    stage:'판매 작품 예시'
+    tag:'NEW CREATION / 04',
+    remix:true
   },
 
   {
@@ -1446,26 +1120,20 @@ const seed=[
     creator:'yuna',
     cat:'bracelet',
     title:'Flow Cuff',
-    story:'손목을 감싸는 하나의 유연한 곡선. 움직임마다 달라지는 반사광을 담았습니다.',
+    story:'손목을 감싸는 유연한 곡선과 반사광.',
     price:139,
     metal:'gold',
     bg:'rose',
     likes:134,
-    comments:[],
-    tag:'STUDIO NOTES · 05',
-    remix:true,
-    stage:'판매 작품 예시'
+    tag:'STUDIO NOTES / 05',
+    remix:true
   }
 
 ];
 
-// ==========================================
-// LOCAL STORAGE AND APPLICATION STATE
-// ==========================================
+/* LOCAL STORAGE */
 
 const key='formverse-v3-local';
-
-let storeOK=true;
 
 let db={
   likes:{},
@@ -1478,41 +1146,41 @@ let db={
   interests:[]
 };
 
+let storeOK=true;
+
 try{
-
-  const raw=localStorage.getItem(key);
-
-  if(raw)db={...db,...JSON.parse(raw)};
-
+  db={
+    ...db,
+    ...JSON.parse(localStorage.getItem(key)||'{}')
+  }
 }catch{
-
-  storeOK=false;
-
+  storeOK=false
 }
 
 function save(){
 
   try{
 
-    localStorage.setItem(key,JSON.stringify(db));
+    localStorage.setItem(
+      key,
+      JSON.stringify(db)
+    )
 
   }catch{
 
     storeOK=false;
 
-    toast('브라우저 저장 제한: 현재 탭에만 유지됩니다.');
+    toast('저장 제한: 현재 탭에만 유지됩니다.')
 
   }
 
 }
 
-let category='all';
+const all=()=>[...seed,...db.works];
 
-let query='';
+const get=id=>all().find(p=>p.id===id);
 
-let feedMode='for-you';
-
-let draft={
+const fresh=()=>({
   cat:'ring',
   title:'',
   story:'',
@@ -1521,23 +1189,21 @@ let draft={
   price:129,
   remix:false,
   source:null
-};
+});
 
-let shareId=null;
+let draft=fresh();
 
-let shareRatio='1:1';
-
+let category='all';
+let query='';
+let mode='for-you';
 let serial=0;
+let shareId='';
+let ratio='1:1';
+let promoVersion=0;
 
-const all=()=>[...seed,...db.works];
+function toast(t){
 
-const get=id=>all().find(p=>p.id===id);
-
-const money=n=>'$'+Number(n).toLocaleString('en-US');
-
-function toast(s){
-
-  $('toast').textContent=s;
+  $('toast').textContent=t;
 
   $('toast').hidden=false;
 
@@ -1546,333 +1212,217 @@ function toast(s){
   toast.t=setTimeout(
     ()=>$('toast').hidden=true,
     2800
-  );
+  )
 
 }
 
-function nav(page){
+/* UI ELEMENTS */
 
-  location.hash=page;
+const btn=(label,act,id='',cls='')=>`
 
-}
+  <button
+    type="button"
+    class="btn ${cls}"
+    data-act="${act}"
+    data-id="${esc(id)}">
 
-function route(){
+    ${label}
 
-  const [page,id]=location.hash.slice(1).split('/');
+  </button>
 
-  return {
-    page:page||'discover',
-    id:id||''
-  };
+`;
 
-}
+const go=(label,p,cls='')=>`
 
-function avatar(c){
+  <button
+    type="button"
+    class="btn ${cls}"
+    data-go="${esc(p)}">
+
+    ${label}
+
+  </button>
+
+`;
+
+const avatar=c=>`
+
+  <span class="avatar">
+    ${esc(c.initial)}
+  </span>
+
+`;
+
+const person=id=>{
+
+  let c=creators[id];
 
   return `
-    <span class="avatar" aria-hidden="true">
-      ${esc(c.initial)}
-    </span>
-  `;
 
-}
-
-function creatorLink(id){
-
-  const c=creators[id];
-
-  return `
     <button
-      class="btn"
-      data-profile="${id}"
-      style="border:0;padding:0;text-align:left;justify-content:flex-start">
+      class="person"
+      data-go="profile/${id}">
 
       ${avatar(c)}
 
       <span>
 
-        <span class="name">
-          ${esc(c.name)}
-        </span>
+        <strong>${esc(c.name)}</strong>
 
         <small>${esc(c.city)}</small>
 
       </span>
 
     </button>
-  `;
 
-}
+  `
 
-// ==========================================
-// ORIGINAL VECTOR PRODUCT ILLUSTRATIONS
-// No external image or font dependencies.
-// ==========================================
+};
 
-function art(p,hero=false){
+const follow=id=>id==='me'
+  ?''
+  :btn(
+    db.follows[id]?'팔로잉 ✓':'+ 팔로우',
+    'follow',
+    id,
+    db.follows[id]?'active':''
+  );
 
-  const id='a'+(++serial);
+/* =========================================
+   ORIGINAL PRODUCT RENDERING ENGINE
 
-  const g='url(#'+id+'m)';
+   Luxury material gradients
+   Gallery lighting
+   Reflections
+   Shadows
+   No external image dependencies
+   ========================================= */
 
-  const d='url(#'+id+'d)';
+function art(p){
 
-  const l='url(#'+id+'l)';
+  const a='g'+(++serial);
+
+  const u=k=>`url(#${a}${k})`;
+
+  const m=u('m');
+
+  const d=u('d');
+
+  const l=u('l');
 
   const colors={
 
     silver:[
-      '#424a4d',
-      '#dfe7e5',
-      '#8c9695',
-      '#f8fbf4',
-      '#545f60'
+      '#393b40',
+      '#ece9e3',
+      '#8b8d92',
+      '#fffaf0',
+      '#53565b'
     ],
 
     gold:[
-      '#765025',
-      '#f4dca2',
-      '#b48c47',
-      '#fff1c9',
-      '#96703b'
+      '#59402a',
+      '#e8c990',
+      '#a67e49',
+      '#fff0c5',
+      '#735234'
     ],
 
     black:[
-      '#15191a',
-      '#737f81',
-      '#272e30',
-      '#a7b0ad',
-      '#141818'
+      '#111112',
+      '#85817c',
+      '#343235',
+      '#b9b4ae',
+      '#171617'
     ],
 
     rose:[
-      '#795147',
-      '#eab6a7',
-      '#ad7464',
-      '#ffe4ce',
-      '#805448'
+      '#67433c',
+      '#e6b5a5',
+      '#a66e60',
+      '#ffe4d2',
+      '#754a40'
     ]
 
   };
 
-  const m=colors[p.metal]||colors.silver;
+  const c=colors[p.metal]||colors.silver;
 
-  const bgs={
+  const bg={
 
-    sage:['#d6d9c7','#818b72'],
+    sage:['#61534a','#181512'],
 
-    sand:['#eee6d7','#ae9d81'],
+    sand:['#7b644d','#201911'],
 
-    blue:['#cedbe0','#758a92'],
+    blue:['#50505b','#18171b'],
 
-    rose:['#e9d7cc','#b79b8e']
+    rose:['#704c43','#211716']
 
-  };
-
-  const bg=bgs[p.bg]||bgs.sage;
+  }[p.bg]||['#61534a','#181512'];
 
   let obj='';
 
-  // ========================================
-  // RING
-  // ========================================
+  /* SCULPTURAL RING */
 
   if(p.cat==='ring')
 
     obj=`
 
-      <g transform="rotate(-24 350 230)">
+      <g transform="rotate(-28 350 230)">
 
         <ellipse
           cx="350"
-          cy="253"
-          rx="122"
-          ry="104"
-          fill="none"
-          stroke="${m[0]}"
-          stroke-width="39"/>
+          cy="255"
+          rx="124"
+          ry="102"
+          stroke="${c[0]}"
+          stroke-width="42"
+          fill="none"/>
 
         <ellipse
           cx="350"
-          cy="242"
-          rx="121"
-          ry="103"
-          fill="none"
-          stroke="${g}"
-          stroke-width="36"/>
+          cy="243"
+          rx="124"
+          ry="102"
+          stroke="${m}"
+          stroke-width="39"
+          fill="none"/>
 
-        <path
-          d="M231 229C201 188 227 139 269 135C304 132 320 160 349 146C390 124 437 130 463 169C488 206 459 250 426 255C392 260 382 228 350 239C303 260 252 266 231 229Z"
-          fill="${g}"
-          stroke="${m[2]}"
-          stroke-width="1.5"/>
-
-        <path
-          d="M239 207C253 160 294 156 326 175S389 153 432 163"
-          fill="none"
-          stroke="${m[3]}"
-          opacity=".8"
-          stroke-width="8"
-          stroke-linecap="round"/>
-
-        <path
-          d="M245 229C286 247 321 213 353 218S414 250 451 211"
-          fill="none"
-          stroke="${m[0]}"
-          opacity=".34"
-          stroke-width="7"
-          stroke-linecap="round"/>
-
-      </g>
-
-    `;
-
-  // ========================================
-  // WATCH
-  // ========================================
-
-  if(p.cat==='watch')
-
-    obj=`
-
-      <g transform="translate(350 225) rotate(-17)">
-
-        <rect
-          x="-52"
-          y="-219"
-          width="104"
-          height="438"
-          rx="23"
-          fill="#262b29"/>
-
-        <path
-          d="M-41 -204V204M41 -204V204"
-          stroke="#777a70"
+        <ellipse
+          cx="350"
+          cy="243"
+          rx="103"
+          ry="82"
+          stroke="${c[0]}"
+          stroke-opacity=".6"
           stroke-width="2"
-          stroke-dasharray="5 6"/>
-
-        <rect
-          x="-66"
-          y="-116"
-          width="132"
-          height="35"
-          rx="8"
-          fill="${g}"/>
-
-        <rect
-          x="-66"
-          y="81"
-          width="132"
-          height="35"
-          rx="8"
-          fill="${g}"/>
-
-        <rect
-          x="104"
-          y="-16"
-          width="22"
-          height="32"
-          rx="5"
-          fill="${g}"/>
+          fill="none"/>
 
         <path
-          d="M-93-84L-46-112H46L93-84 108-35V35L93 84 46 112H-46L-93 84-108 35V-35Z"
-          fill="${g}"
-          stroke="${m[0]}"
-          stroke-width="2"/>
-
-        <circle
-          r="88"
-          fill="${d}"
-          stroke="${m[3]}"
-          stroke-width="2"/>
-
-        ${Array.from({length:12},(_,i)=>`
-
-          <path
-            d="M0 -80V-70"
-            transform="rotate(${i*30})"
-            stroke="#dcd9c9"
-            stroke-width="${i%3===0?4:2}"/>
-
-        `).join('')}
-
-        <circle
-          r="58"
-          fill="none"
-          stroke="#6e7d70"
-          stroke-width=".6"/>
-
-        <text
-          y="-39"
-          fill="#e8e6d8"
-          font-size="11"
-          letter-spacing="2"
-          text-anchor="middle">
-          MARCO V.
-        </text>
+          d="M227 228C201 182 236 132 273 132C309 132 320 159 350 144C392 121 439 130 465 168C493 207 462 252 426 255C391 258 380 229 350 240C302 259 252 268 227 228Z"
+          fill="${m}"
+          stroke="${c[2]}"/>
 
         <path
-          d="M0 0L-36-28"
-          stroke="#e8e3d5"
-          stroke-width="8"
-          stroke-linecap="round"/>
+          d="M236 204C255 154 294 153 326 174S390 150 435 163"
+          stroke="${c[3]}"
+          stroke-opacity=".86"
+          stroke-width="7"
+          stroke-linecap="round"
+          fill="none"/>
 
         <path
-          d="M0 0L46-43"
-          stroke="#e8e3d5"
+          d="M241 231C279 251 317 216 351 220S414 249 451 208"
+          stroke="${c[0]}"
+          stroke-opacity=".6"
           stroke-width="5"
-          stroke-linecap="round"/>
+          stroke-linecap="round"
+          fill="none"/>
 
         <path
-          d="M0 0L18 63"
-          stroke="#c6b075"
-          stroke-width="1.8"/>
-
-        <circle r="5" fill="#d2c4a0"/>
-
-      </g>
-
-    `;
-
-  // ========================================
-  // SUNGLASSES
-  // ========================================
-
-  if(p.cat==='glasses')
-
-    obj=`
-
-      <g transform="translate(0 0) rotate(-12 350 220)">
-
-        <path
-          d="M113 190 83 91Q82 75 102 71L167 79M587 190 617 91Q618 75 598 71L533 79"
-          stroke="${g}"
-          stroke-width="17"
-          fill="none"
-          stroke-linecap="round"/>
-
-        <path
-          d="M309 190Q350 151 391 190"
-          fill="none"
-          stroke="${g}"
-          stroke-width="12"/>
-
-        <path
-          d="M109 172Q191 147 295 171L312 202 275 267Q204 298 140 269L102 204Z M591 172Q509 147 405 171L388 202 425 267Q496 298 560 269L598 204Z"
-          fill="${l}"
-          stroke="${g}"
-          stroke-width="13"
-          stroke-linejoin="round"/>
-
-        <path
-          d="M122 183Q198 165 279 181L153 247Z M419 182Q499 165 576 183L447 247Z"
-          fill="#fff"
-          opacity=".15"/>
-
-        <path
-          d="M111 170Q190 145 295 169M405 169Q510 145 589 170"
-          stroke="${m[3]}"
+          d="M266 309Q350 374 433 308"
+          stroke="${c[3]}"
+          stroke-opacity=".55"
           stroke-width="2"
           fill="none"/>
 
@@ -1880,9 +1430,178 @@ function art(p,hero=false){
 
     `;
 
-  // ========================================
-  // BRACELET
-  // ========================================
+  /* ARCHITECTURAL WRISTWATCH */
+
+  if(p.cat==='watch')
+
+    obj=`
+
+      <g transform="translate(350 226) rotate(-16)">
+
+        <rect
+          x="-52"
+          y="-220"
+          width="104"
+          height="440"
+          rx="20"
+          fill="#201d1b"
+          stroke="#807268"/>
+
+        <path
+          d="M-42 -205V205M42 -205V205"
+          stroke="#b1a394"
+          stroke-width="1.5"
+          stroke-dasharray="3 5"/>
+
+        ${[-1,1].map(s=>`
+
+          <rect
+            x="-66"
+            y="${s<0?-120:86}"
+            width="132"
+            height="34"
+            rx="6"
+            fill="${m}"/>
+
+        `).join('')}
+
+        <rect
+          x="99"
+          y="-16"
+          width="27"
+          height="32"
+          rx="4"
+          fill="${m}"/>
+
+        <path
+          d="M-93-84L-46-112H46L93-84 108-35V35L93 84 46 112H-46L-93 84-108 35V-35Z"
+          fill="${m}"
+          stroke="${c[0]}"
+          stroke-width="3"/>
+
+        <circle
+          r="96"
+          fill="none"
+          stroke="${c[3]}"
+          stroke-opacity=".65"/>
+
+        <circle
+          r="88"
+          fill="${d}"
+          stroke="${c[3]}"
+          stroke-width="2"/>
+
+        <circle
+          r="60"
+          stroke="#87796b"
+          stroke-width=".7"
+          fill="none"/>
+
+        ${Array.from({length:60},(_,i)=>`
+
+          <path
+            d="M0 -83V-${i%5===0?73:80}"
+            transform="rotate(${i*6})"
+            stroke="#d6c8b7"
+            stroke-width="${i%5===0?3:1}"/>
+
+        `).join('')}
+
+        <text
+          y="-34"
+          font-family="Georgia"
+          font-size="12"
+          fill="#e4d6c4"
+          text-anchor="middle">
+          FORMVERSE
+        </text>
+
+        <circle
+          cy="40"
+          r="19"
+          fill="#211d1b"
+          stroke="#a29280"/>
+
+        <path
+          d="M0 40l8 -9"
+          stroke="#e6d4bb"/>
+
+        <path
+          d="M0 0L-36-28"
+          stroke="#f0e5d6"
+          stroke-width="7"
+          stroke-linecap="round"/>
+
+        <path
+          d="M0 0L46-43"
+          stroke="#f0e5d6"
+          stroke-width="5"
+          stroke-linecap="round"/>
+
+        <path
+          d="M0 0L18 63"
+          stroke="#d2b58b"
+          stroke-width="1.5"/>
+
+        <circle
+          r="5"
+          fill="#dbc7a8"/>
+
+        <path
+          d="M-67 -55Q-20 -98 58 -58"
+          stroke="white"
+          stroke-opacity=".12"
+          stroke-width="10"
+          fill="none"/>
+
+      </g>
+
+    `;
+
+  /* DESIGNER EYEWEAR */
+
+  if(p.cat==='glasses')
+
+    obj=`
+
+      <g transform="rotate(-12 350 220)">
+
+        <path
+          d="M113 190 83 91Q82 75 102 71L167 79M587 190 617 91Q618 75 598 71L533 79"
+          stroke="${m}"
+          stroke-width="16"
+          fill="none"
+          stroke-linecap="round"/>
+
+        <path
+          d="M309 190Q350 151 391 190"
+          stroke="${m}"
+          stroke-width="12"
+          fill="none"/>
+
+        <path
+          d="M109 172Q191 147 295 171L312 202 275 267Q204 298 140 269L102 204Z M591 172Q509 147 405 171L388 202 425 267Q496 298 560 269L598 204Z"
+          fill="${l}"
+          stroke="${m}"
+          stroke-width="13"
+          stroke-linejoin="round"/>
+
+        <path
+          d="M122 183Q198 165 279 181L153 247Z M419 182Q499 165 576 183L447 247Z"
+          fill="#fff"
+          opacity=".17"/>
+
+        <path
+          d="M111 170Q190 145 295 169M405 169Q510 145 589 170"
+          stroke="${c[3]}"
+          stroke-width="2"
+          fill="none"/>
+
+      </g>
+
+    `;
+
+  /* SCULPTURAL BRACELET */
 
   if(p.cat==='bracelet')
 
@@ -1892,11 +1611,11 @@ function art(p,hero=false){
 
         <ellipse
           cx="350"
-          cy="237"
+          cy="244"
           rx="180"
           ry="111"
           fill="none"
-          stroke="${m[0]}"
+          stroke="${c[0]}"
           stroke-width="46"/>
 
         <ellipse
@@ -1905,12 +1624,12 @@ function art(p,hero=false){
           rx="180"
           ry="111"
           fill="none"
-          stroke="${g}"
+          stroke="${m}"
           stroke-width="44"/>
 
         <path
           d="M171 214C176 286 251 334 350 326C423 320 437 282 529 216"
-          stroke="${g}"
+          stroke="${m}"
           fill="none"
           stroke-width="53"
           stroke-linecap="round"/>
@@ -1918,83 +1637,84 @@ function art(p,hero=false){
         <path
           d="M185 233Q256 329 365 306Q442 290 514 231"
           fill="none"
-          stroke="${m[3]}"
+          stroke="${c[3]}"
           stroke-width="4"
-          opacity=".7"/>
+          opacity=".8"/>
 
       </g>
 
     `;
 
-  // ========================================
-  // NECKLACE
-  // ========================================
+  /* ORBITAL NECKLACE */
 
   if(p.cat==='necklace')
 
     obj=`
 
-      <g>
+      <path
+        d="M120-15Q135 184 308 225Q350 238 392 225Q565 184 580-15"
+        fill="none"
+        stroke="${c[0]}"
+        stroke-width="8"/>
 
-        <path
-          d="M120-15Q135 184 308 225Q350 238 392 225Q565 184 580-15"
-          fill="none"
-          stroke="${m[0]}"
-          stroke-width="8"/>
+      <path
+        d="M120-15Q135 184 308 225Q350 238 392 225Q565 184 580-15"
+        fill="none"
+        stroke="${m}"
+        stroke-width="6"
+        stroke-dasharray="7 3"/>
 
-        <path
-          d="M120-15Q135 184 308 225Q350 238 392 225Q565 184 580-15"
-          fill="none"
-          stroke="${g}"
-          stroke-width="6"
-          stroke-dasharray="7 3"/>
+      <ellipse
+        cx="350"
+        cy="239"
+        rx="14"
+        ry="21"
+        stroke="${m}"
+        stroke-width="9"
+        fill="none"/>
+
+      <g transform="rotate(-27 350 320)">
 
         <ellipse
           cx="350"
-          cy="239"
-          rx="14"
-          ry="21"
-          stroke="${g}"
-          stroke-width="9"
+          cy="320"
+          rx="77"
+          ry="56"
+          stroke="${c[0]}"
+          stroke-width="26"
           fill="none"/>
 
-        <g transform="rotate(-27 350 320)">
+        <ellipse
+          cx="350"
+          cy="315"
+          rx="77"
+          ry="56"
+          stroke="${m}"
+          stroke-width="23"
+          fill="none"/>
 
-          <ellipse
-            cx="350"
-            cy="320"
-            rx="77"
-            ry="56"
-            stroke="${g}"
-            stroke-width="24"
-            fill="none"/>
+        <ellipse
+          cx="350"
+          cy="320"
+          rx="42"
+          ry="80"
+          stroke="${m}"
+          stroke-width="17"
+          fill="none"/>
 
-          <ellipse
-            cx="350"
-            cy="320"
-            rx="42"
-            ry="80"
-            stroke="${g}"
-            stroke-width="17"
-            fill="none"/>
-
-          <circle
-            cx="350"
-            cy="320"
-            r="25"
-            fill="${d}"
-            stroke="${g}"
-            stroke-width="5"/>
-
-        </g>
+        <circle
+          cx="350"
+          cy="320"
+          r="25"
+          fill="${d}"
+          stroke="${m}"
+          stroke-width="5"/>
 
       </g>
 
     `;
 
-  // ========================================
-  // STUDIO LIGHTING AND MATERIALS
-  // ========================================
+  /* GALLERY LIGHTING AND MATERIALS */
 
   return `
 
@@ -2002,66 +1722,83 @@ function art(p,hero=false){
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 700 450"
       role="img"
-      aria-label="${esc(p.title||catName(p.cat))} 개념 일러스트">
+      aria-label="${esc(p.title||catName(p.cat))} 디자인 일러스트">
 
       <defs>
 
         <linearGradient
-          id="${id}m"
-          x1="0"
+          id="${a}m"
+          x1=".1"
           y1="0"
-          x2="1"
+          x2=".9"
           y2=".8">
 
-          <stop stop-color="${m[0]}"/>
+          ${c.map((x,i)=>`
 
-          <stop offset=".19" stop-color="${m[1]}"/>
+            <stop
+              offset="${[0,.2,.4,.59,1][i]}"
+              stop-color="${x}"/>
 
-          <stop offset=".37" stop-color="${m[2]}"/>
-
-          <stop offset=".56" stop-color="${m[3]}"/>
-
-          <stop offset=".76" stop-color="${m[2]}"/>
-
-          <stop offset="1" stop-color="${m[4]}"/>
+          `).join('')}
 
         </linearGradient>
 
-        <radialGradient id="${id}d">
+        <radialGradient id="${a}d">
 
-          <stop stop-color="#4d6359"/>
+          <stop stop-color="#51443b"/>
 
-          <stop offset="1" stop-color="#17221e"/>
+          <stop
+            offset="1"
+            stop-color="#151313"/>
 
         </radialGradient>
 
         <linearGradient
-          id="${id}l"
+          id="${a}l"
           x2=".8"
           y2="1">
 
-          <stop stop-color="#8a9b93"/>
+          <stop stop-color="#a6a09c"/>
 
-          <stop offset=".55" stop-color="#3a514b"/>
+          <stop
+            offset=".38"
+            stop-color="#504a49"/>
 
-          <stop offset="1" stop-color="#152723"/>
+          <stop
+            offset="1"
+            stop-color="#17171b"/>
 
         </linearGradient>
 
         <radialGradient
-          id="${id}b"
-          cx=".42"
-          cy=".33"
+          id="${a}b"
+          cx=".48"
+          cy=".24"
           r=".8">
 
-          <stop stop-color="${hero?'#68765a':bg[0]}"/>
+          <stop stop-color="${bg[0]}"/>
 
-          <stop offset="1" stop-color="${hero?'#222a23':bg[1]}"/>
+          <stop
+            offset="1"
+            stop-color="${bg[1]}"/>
 
         </radialGradient>
 
+        <linearGradient
+          id="${a}floor"
+          x2="0"
+          y2="1">
+
+          <stop stop-color="#37302a"/>
+
+          <stop
+            offset="1"
+            stop-color="#151210"/>
+
+        </linearGradient>
+
         <filter
-          id="${id}s"
+          id="${a}s"
           x="-50%"
           y="-50%"
           width="200%"
@@ -2069,10 +1806,10 @@ function art(p,hero=false){
 
           <feDropShadow
             dx="10"
-            dy="20"
-            stdDeviation="17"
-            flood-color="#171c16"
-            flood-opacity=".31"/>
+            dy="23"
+            stdDeviation="15"
+            flood-color="#080706"
+            flood-opacity=".7"/>
 
         </filter>
 
@@ -2081,153 +1818,211 @@ function art(p,hero=false){
       <rect
         width="700"
         height="450"
-        fill="url(#${id}b)"/>
+        fill="${u('b')}"/>
 
       <path
-        d="M0 383Q330 310 700 372V450H0Z"
-        fill="#242820"
-        opacity=".055"/>
+        d="M0 345Q350 300 700 345V450H0Z"
+        fill="${u('floor')}"/>
 
       <ellipse
-        cx="357"
+        cx="350"
         cy="365"
-        rx="202"
+        rx="210"
         ry="33"
-        fill="#182019"
-        opacity=".11"/>
+        fill="#0c0a09"
+        opacity=".48"/>
 
-      <g filter="url(#${id}s)">
+      <g filter="${u('s')}">
+
         ${obj}
-      </g>
 
-      ${hero?'<text x="25" y="30" fill="#dce4cd" font-size="11" letter-spacing="3">OBJECTS / INDEPENDENT CREATION</text>':''}
+      </g>
 
     </svg>
 
-  `;
+  `
 
 }
 
-// ==========================================
-// NAVIGATION
-// ==========================================
+/* =========================================
+   APPLICATION NAVIGATION
+   ========================================= */
 
-const navItems=[
+const navs=[
 
-  ['discover','compass','발견하기'],
+  ['discover','◇','발견'],
 
-  ['following','users','팔로잉'],
+  ['following','◎','팔로잉'],
 
-  ['trending','trend','트렌딩'],
+  ['trending','↗','트렌딩'],
 
-  ['create','plus','창작하기'],
+  ['create','＋','창작'],
 
-  ['saved','bookmark','저장한 작품'],
+  ['saved','♡','보관'],
 
-  ['dashboard','user','내 스튜디오']
+  ['dashboard','○','내 공간']
 
 ];
 
+function route(){
+
+  const [page,id]=location.hash.slice(1).split('/');
+
+  return {
+    page:page||'discover',
+    id:id||''
+  }
+
+}
+
+function nav(p){
+
+  if(location.hash==='#'+p){
+
+    render();
+
+    scrollTo(0,0)
+
+  }else{
+
+    location.hash=p
+
+  }
+
+}
+
+function redraw(){
+
+  let y=scrollY;
+
+  render();
+
+  scrollTo({
+    top:y,
+    behavior:'instant'
+  })
+
+}
+
 function menus(page){
 
-  $('side').innerHTML=`
+  $('nav').innerHTML=navs.map(([p,i,n])=>`
 
-    <div class="navgroup">
+    <button
+      class="${p===page?'active':''}"
+      data-go="${p}">
 
-      <div class="kicker">Your world</div>
+      ${n}
 
-      ${navItems.map(([p,i,n])=>`
+    </button>
 
-        <button
-          data-nav="${p}"
-          class="${page===p?'on':''}">
+  `).join('');
 
-          ${ico(i)}
-          ${n}
-
-        </button>
-
-      `).join('')}
-
-    </div>
-
-    <div class="navgroup">
-
-      <div class="kicker">Explore objects</div>
-
-      ${cats.slice(1).map(([k,n])=>`
-
-        <button data-cat="${k}">
-
-          ${n}
-
-          <span style="margin-left:auto">↗</span>
-
-        </button>
-
-      `).join('')}
-
-    </div>
-
-    <div class="sidefoot">
-
-      <span class="kicker">OPEN STUDIO</span>
-
-      <h3>Everyone<br>is a creator.</h3>
-
-      <p>판매 등록 3개 무료. 창작 연습은 자유롭게.</p>
-
-      <button class="btn dark" data-nav="create">
-        첫 작품 시작 ↗
-      </button>
-
-    </div>
-
-  `;
-
-  $('mobileNav').innerHTML=
-
-    navItems.filter(v=>v[0]!=='trending')
-
-      .map(([p,i,n])=>`
-
-        <button
-          data-nav="${p}"
-          class="${p===page?'on':''}">
-
-          ${ico(i)}
-
-          ${n}
-
-        </button>
-
-      `).join('');
-
-}
-
-function followBtn(id){
-
-  return id==='me'
-
-    ?''
-
-    :`
+  $('bottom').innerHTML=navs
+    .filter(x=>x[0]!=='trending')
+    .map(([p,i,n])=>`
 
       <button
-        class="btn ${db.follows[id]?'':'dark'}"
-        data-follow="${id}">
+        class="${p===page?'active':''}"
+        data-go="${p}">
 
-        ${db.follows[id]?'팔로잉 ✓':'+ 팔로우'}
+        <b>${i}</b>
+
+        ${n}
 
       </button>
 
-    `;
+    `).join('')
 
 }
 
-// ==========================================
-// SOCIAL DESIGN FEED
-// ==========================================
+const stage=p=>p.poll
+  ?'콘셉트 · 판매 전'
+  :p.creator==='me'
+    ?'로컬 등록 데모'
+    :'판매 작품 예시';
+
+/* =========================================
+   SOCIAL ACTIONS
+   ========================================= */
+
+function actions(p){
+
+  return `
+
+    <div class="row actions">
+
+      ${btn(
+        '♡ '+(p.likes+!!db.likes[p.id]),
+        'like',
+        p.id,
+        db.likes[p.id]?'icon active':'icon'
+      )}
+
+      ${go(
+        '댓글 '+(db.comments[p.id]||[]).length,
+        'product/'+p.id,
+        'icon'
+      )}
+
+      ${btn(
+        db.saved[p.id]?'보관 ✓':'보관',
+        'save',
+        p.id,
+        db.saved[p.id]?'icon active':'icon'
+      )}
+
+      ${btn(
+        '공유 ↗',
+        'share',
+        p.id,
+        'icon push'
+      )}
+
+    </div>
+
+  `
+
+}
+
+/* DESIGN POLLS */
+
+function vote(p){
+
+  return `
+
+    <div class="vote">
+
+      <small>
+        DESIGN POLL · 함께 완성하는 작품
+      </small>
+
+      ${p.poll.map((x,i)=>`
+
+        <button
+          class="${db.votes[p.id]===i?'active':''}"
+          data-act="vote"
+          data-id="${p.id}|${i}">
+
+          ${esc(x)}
+
+          ${db.votes[p.id]===i?'✓ 내 선택':''}
+
+        </button>
+
+      `).join('')}
+
+      <small>
+        내 투표만 기록되는 데모입니다.
+      </small>
+
+    </div>
+
+  `
+
+}
+
+/* EXHIBITION POST */
 
 function post(p){
 
@@ -2237,122 +2032,64 @@ function post(p){
 
       <div class="between author">
 
-        ${creatorLink(p.creator)}
+        ${person(p.creator)}
 
-        ${followBtn(p.creator)}
+        ${follow(p.creator)}
 
       </div>
 
       <button
         class="art"
-        data-product="${esc(p.id)}">
+        data-go="product/${esc(p.id)}">
 
         ${art(p)}
 
         <span class="tag">
 
-          ${esc(p.tag||'INDEPENDENT CREATION')}
-
-        </span>
-
-        <span class="openhint">
-
-          작품 열기 ↗
+          ${esc(p.tag||'MY ORIGINAL')}
 
         </span>
 
       </button>
 
-      <h3>
+      <div class="postbody">
 
-        <a href="#product/${esc(p.id)}">
+        <h3>
 
-          ${esc(p.title)}
+          <a href="#product/${esc(p.id)}">
 
-        </a>
+            ${esc(p.title)}
 
-      </h3>
+          </a>
 
-      <p>${esc(p.story)}</p>
+        </h3>
 
-      <div class="post-actions">
+        <p>${esc(p.story)}</p>
 
-        <button
-          class="iconbtn ${db.likes[p.id]?'on':''}"
-          data-like="${esc(p.id)}"
-          aria-label="좋아요"
-          aria-pressed="${!!db.likes[p.id]}">
+        ${actions(p)}
 
-          ${ico('heart')}
+        ${p.poll?vote(p):''}
 
-          ${p.likes+(db.likes[p.id]?1:0)}
+        <div class="between cta">
 
-        </button>
+          <small>
 
-        <button
-          class="iconbtn"
-          data-product="${esc(p.id)}"
-          aria-label="댓글">
+            ${stage(p)}
 
-          ${ico('comment')}
+            ${p.poll?'':' · '+money(p.price)}
 
-          ${(db.comments[p.id]||[]).length}
+          </small>
 
-        </button>
+          <div class="row">
 
-        <button
-          class="iconbtn ${db.saved[p.id]?'on':''}"
-          data-save="${esc(p.id)}"
-          aria-label="작품 저장"
-          aria-pressed="${!!db.saved[p.id]}">
+            ${go('작품 감상 ↗','product/'+p.id)}
 
-          ${ico('bookmark')}
+            ${p.remix
+              ?btn('나만의 버전','remix',p.id)
+              :''
+            }
 
-        </button>
-
-        <button
-          class="iconbtn push"
-          data-share="${esc(p.id)}">
-
-          ${ico('share')}
-
-          공유
-
-        </button>
-
-      </div>
-
-      ${p.poll?vote(p):''}
-
-      <div class="between cta">
-
-        <small>
-
-          ${esc(p.stage)} · ${p.poll?'투표 참여':money(p.price)}
-
-        </small>
-
-        <div class="flex">
-
-          <button
-            class="btn"
-            data-product="${esc(p.id)}">
-
-            작품 스토리 ↗
-
-          </button>
-
-          ${p.remix?`
-
-            <button
-              class="btn"
-              data-remix="${esc(p.id)}">
-
-              나만의 버전
-
-            </button>
-
-          `:''}
+          </div>
 
         </div>
 
@@ -2360,195 +2097,31 @@ function post(p){
 
     </article>
 
-  `;
+  `
 
 }
 
-// ==========================================
-// DESIGN POLL
-// ==========================================
-
-function vote(p){
-
-  let selected=db.votes[p.id];
+function heading(k,t,sub=''){
 
   return `
 
-    <div class="vote">
+    <div class="section">
 
-      <small>
+      <div class="eyebrow">${k}</div>
 
-        DESIGN POLL · 선호하는 디자인에 투표
+      <h2>${t}</h2>
 
-      </small>
-
-      ${p.poll.map((v,i)=>`
-
-        <button
-          data-vote="${p.id}|${i}"
-          aria-pressed="${selected===i}">
-
-          ${selected!==undefined?`
-
-            <i
-              class="fill"
-              style="width:${selected===i?100:0}%">
-            </i>
-
-          `:''}
-
-          <span>
-
-            ${esc(v)}
-
-            ${selected===i?'✓ 내 선택':''}
-
-          </span>
-
-        </button>
-
-      `).join('')}
-
-      <small>내 투표만 기록되는 데모입니다.</small>
+      ${sub?`<p>${sub}</p>`:''}
 
     </div>
 
-  `;
+  `
 
 }
 
-// ==========================================
-// EDITORIAL AND CREATOR DISCOVERY SIDEBAR
-// ==========================================
-
-function rail(){
-
-  return `
-
-    <aside class="rail">
-
-      <div class="railbox challenge">
-
-        <span class="kicker">
-
-          Open challenge / 01
-
-        </span>
-
-        <h3>Beyond the ordinary.</h3>
-
-        <div class="art">
-
-          ${art({...seed[0],metal:'gold',bg:'sage'})}
-
-        </div>
-
-        <p>
-
-          일상의 반지를 작은 조각품으로.
-          새로운 형태에 도전하세요.
-
-        </p>
-
-        <button
-          class="btn dark"
-          data-challenge
-          style="margin-top:12px">
-
-          챌린지 참여 ↗
-
-        </button>
-
-        <p class="note" style="margin-top:8px">
-
-          콘셉트 이벤트 · 실제 대회 아님
-
-        </p>
-
-      </div>
-
-      <div class="railbox">
-
-        <span class="kicker muted">
-
-          People to discover
-
-        </span>
-
-        <h3>Meet the makers.</h3>
-
-        ${Object.entries(creators)
-
-          .filter(([k])=>k!=='me')
-
-          .map(([k,c])=>`
-
-            <div class="person">
-
-              ${avatar(c)}
-
-              <div>
-
-                <button
-                  data-profile="${k}"
-                  style="border:0;background:none;padding:0;text-align:left">
-
-                  <strong>${c.name}</strong>
-
-                </button>
-
-                <small>${c.city}</small>
-
-              </div>
-
-              <button
-                class="iconbtn ${db.follows[k]?'on':''}"
-                aria-label="${c.name} 팔로우"
-                data-follow="${k}">
-
-                ${db.follows[k]?'✓':'+'}
-
-              </button>
-
-            </div>
-
-          `).join('')}
-
-      </div>
-
-      <div class="railbox">
-
-        <span class="kicker">One of one</span>
-
-        <h3>Make it yours.</h3>
-
-        <p class="note">
-
-          좋아하는 작품에서 영감을 얻고,
-          내 이름이 담긴 새로운 디자인을 만들어 보세요.
-
-        </p>
-
-        <button
-          class="btn"
-          data-nav="create"
-          style="margin-top:12px">
-
-          스튜디오 열기
-
-        </button>
-
-      </div>
-
-    </aside>
-
-  `;
-
-}
-
-// ==========================================
-// PERSONALIZED DISCOVERY PAGE
-// ==========================================
+/* =========================================
+   PERSONALIZED GALLERY FEED
+   ========================================= */
 
 function feed(page){
 
@@ -2561,10 +2134,10 @@ function feed(page){
     (!query||
 
       (
-        p.title+' '+p.story+' '+
+        p.title+' '+
+        p.story+' '+
         creators[p.creator].name+' '+
         catName(p.cat)
-
       ).toLowerCase().includes(query.toLowerCase())
 
     )
@@ -2583,27 +2156,39 @@ function feed(page){
 
     items.sort((a,b)=>
 
-      (b.likes+!!db.likes[b.id])
+      b.likes+!!db.likes[b.id]
 
-      -(a.likes+!!db.likes[a.id])
+      -a.likes-!!db.likes[a.id]
 
     );
 
-  if(page==='discover'&&feedMode==='for-you')
+  if(page==='discover'){
 
-    items.sort((a,b)=>score(b)-score(a));
+    const score=p=>
 
-  if(page==='discover'&&feedMode==='latest')
+      4*db.interests.includes(p.cat)
 
-    items=[
+      +3*!!db.follows[p.creator]
 
-      ...items.filter(p=>p.creator==='me').reverse(),
+      +2*!!db.saved[p.id]
 
-      ...items.filter(p=>p.creator!=='me')
+      +!!db.likes[p.id];
 
-    ];
+    items.sort((a,b)=>
 
-  let hero=
+      mode==='latest'
+
+      ?Number(b.creator==='me')
+       -Number(a.creator==='me')
+       ||db.works.indexOf(b)-db.works.indexOf(a)
+
+      :score(b)-score(a)
+
+    )
+
+  }
+
+  const hero=
 
     page==='discover'
 
@@ -2619,47 +2204,41 @@ function feed(page){
 
         <div class="hero-copy">
 
-          <span
-            class="kicker"
-            style="color:#c5f16c">
+          <div class="eyebrow">
 
-            Issue 01 / The art of being different
+            Private exhibition · Volume 01
 
-          </span>
+          </div>
 
           <h1>
 
-            Not like<br>
+            The art of<br>
 
-            anyone <em>else.</em>
+            being <em>you.</em>
 
           </h1>
 
           <p>
 
-            누군가의 작품이 당신의 영감이 되는 곳.
-            발견하고, 직접 만들고, 세상에 공개하세요.
+            세상에 없던 형태, 당신만의 아름다움.<br>
+
+            창작자와 감상자가 함께 완성하는 살아 있는 갤러리.
 
           </p>
 
-          <div class="flex">
+          <div class="row">
 
-            <button
-              class="btn lime"
-              data-scroll>
+            ${btn(
+              '전시 관람 ↓',
+              'scroll',
+              '',
+              'primary'
+            )}
 
-              작품 발견하기 ↘
-
-            </button>
-
-            <button
-              class="btn"
-              style="color:white;border-color:#909a83"
-              data-nav="create">
-
-              나도 창작하기
-
-            </button>
+            ${go(
+              '나의 작품 만들기',
+              'create'
+            )}
 
           </div>
 
@@ -2667,12 +2246,11 @@ function feed(page){
 
         <button
           class="hero-art"
-          data-product="liquid-form"
-          style="border:0;padding:0;text-align:left">
+          data-go="product/liquid-form">
 
-          ${art(seed[0],true)}
+          ${art(seed[0])}
 
-          <span class="edition">
+          <span class="hero-caption">
 
             LIQUID FORM / YUNA STUDIO ↗
 
@@ -2682,110 +2260,74 @@ function feed(page){
 
       </section>
 
+      <div class="ticker">
+
+        <span>INDEPENDENT OBJECTS</span>
+
+        <span>DESIGNED BY PEOPLE · MADE FOR YOU</span>
+
+        <span>01 / 05</span>
+
+      </div>
+
     `:''}
 
-    <div class="category" id="feedStart">
+    <div id="gallery" class="categories">
 
-      ${cats.map(([k,n])=>`
+      ${cats.map(([k,n])=>btn(
 
-        <button
-          class="pill ${category===k?'on':''}"
-          data-cat="${k}">
+        n,
 
-          ${n}
+        'cat',
 
-        </button>
+        k,
 
-      `).join('')}
+        'tab '+(category===k?'active':'')
 
-      ${page==='discover'?
+      )).join('')}
 
-        '<button class="pill" data-nav="trending">↗ 트렌딩</button>'
-
-        :''
-
-      }
+      ${go('↗ 트렌딩','trending','tab')}
 
     </div>
 
-    <div class="sectionhead">
+    <div class="between">
 
-      <div>
+      ${heading(
 
-        <span class="kicker muted">
+        'THE LIVING GALLERY',
 
-          ${
+        query
 
-            page==='following'
+        ?'Search results'
 
-            ?'Your circle'
+        :({
 
-            :page==='saved'
+          following:'Your circle.',
 
-              ?'Your collection'
+          saved:'Your collection.',
 
-              :page==='trending'
+          trending:'In the spotlight.'
 
-                ?'What people love'
+        }[page]||'Objects of desire.'),
 
-                :'The living gallery'
+        query
 
-          }
+        ?'검색: '+esc(query)
 
-        </span>
+        :'작품을 발견하고, 그 뒤에 있는 사람을 만나세요.'
 
-        <h2>
-
-          ${
-
-            query
-
-            ?'Search results'
-
-            :page==='following'
-
-              ?'Following.'
-
-              :page==='saved'
-
-                ?'Saved works.'
-
-                :page==='trending'
-
-                  ?'In the spotlight.'
-
-                  :'Discover creations.'
-
-          }
-
-        </h2>
-
-        <p>
-
-          ${
-
-            query
-
-            ?'검색: '+esc(query)
-
-            :'작품과 그 뒤에 있는 사람들의 이야기.'
-
-          }
-
-        </p>
-
-      </div>
+      )}
 
       ${page==='discover'?`
 
         <select
-          class="pill"
-          id="feedMode"
+          id="mode"
+          class="tab"
           aria-label="피드 정렬">
 
           <option
             value="for-you"
-            ${feedMode==='for-you'?'selected':''}>
+            ${mode==='for-you'?'selected':''}>
 
             For you
 
@@ -2793,7 +2335,7 @@ function feed(page){
 
           <option
             value="latest"
-            ${feedMode==='latest'?'selected':''}>
+            ${mode==='latest'?'selected':''}>
 
             최근 등록
 
@@ -2805,85 +2347,116 @@ function feed(page){
 
     </div>
 
-    <div class="feedlayout">
+    <section class="feed">
 
-      <section class="feed">
+      ${items.length
 
-        ${items.length
+        ?items.map(post).join('')
 
-          ?items.map(post).join('')
+        :`
 
-          :`
+          <div class="empty">
 
-            <div class="empty">
+            표시할 작품이 없습니다.
 
-              표시할 작품이 없습니다.<br>
+            ${btn('전체 작품 보기','reset')}
 
-              <button
-                class="btn"
-                data-reset
-                style="margin-top:12px">
+          </div>
 
-                전체 작품 발견하기
+        `
 
-              </button>
+      }
 
-            </div>
+    </section>
 
-          `
+    ${page==='discover'?`
 
-        }
+      <section class="challenge">
+
+        <div class="art">
+
+          ${art({...seed[0],metal:'gold'})}
+
+        </div>
+
+        <div>
+
+          <div class="eyebrow">
+
+            OPEN CHALLENGE / 01
+
+          </div>
+
+          <h2>
+
+            Beyond the ordinary.
+
+          </h2>
+
+          <p>
+
+            일상의 반지를 작은 조각품으로.
+            새로운 형태에 도전하세요.
+
+          </p>
+
+          <br>
+
+          ${btn(
+            '챌린지 참여 ↗',
+            'challenge',
+            '',
+            'primary'
+          )}
+
+          <p class="note">
+
+            콘셉트 이벤트 · 실제 대회 아님
+
+          </p>
+
+        </div>
 
       </section>
 
-      ${rail()}
+      ${heading(
+        'THE PEOPLE',
+        'Meet the makers.'
+      )}
 
-    </div>
+      <div class="people">
 
-  `;
+        ${Object.keys(creators)
+          .filter(id=>id!=='me')
+          .map(id=>`
+
+            <div class="card stack">
+
+              ${person(id)}
+
+              <p class="note">
+
+                ${creators[id].bio}
+
+              </p>
+
+              ${follow(id)}
+
+            </div>
+
+          `).join('')}
+
+      </div>
+
+    `:''}
+
+  `
 
 }
 
-// ==========================================
-// LOCAL PERSONALIZATION ENGINE
-// ==========================================
-
-function score(p){
-
-  return
-
-    // Return value is written on the same
-    // logical expression below.
-
-    ;
-
-}
-</script>
-
-<script>
-/*
-  PERSONALIZATION ENGINE
-*/
-
-score=function(p){
-
-  return (
-
-    (db.interests.includes(p.cat)?4:0)
-
-    +(db.follows[p.creator]?3:0)
-
-    +(db.likes[p.id]?1:0)
-
-    +(db.saved[p.id]?2:0)
-
-  );
-
-};
-
-// ==========================================
-// PRODUCT DETAIL PAGE
-// ==========================================
+/* =========================================
+   PRIVATE PRODUCT EXHIBITION
+   ========================================= */
 
 function detail(p){
 
@@ -2894,43 +2467,22 @@ function detail(p){
       <div class="empty">
 
         작품을 찾을 수 없습니다.
-        내 기기에서 만든 작품은 다른 기기에서 열 수 없습니다.
+        로컬 작품은 다른 기기에서 열리지 않습니다.
 
-        <br>
-
-        <button class="btn" data-nav="discover">
-
-          홈으로
-
-        </button>
+        ${go('홈','discover')}
 
       </div>
 
     `;
 
-  let comments=db.comments[p.id]||[];
-
   return `
 
-    <button class="btn" data-nav="discover">
+    ${heading(
+      catName(p.cat)+' / '+stage(p),
+      esc(p.title)
+    )}
 
-      ← 발견하기
-
-    </button>
-
-    <div class="pagehead">
-
-      <span class="kicker muted">
-
-        ${catName(p.cat)} / ${esc(p.stage)}
-
-      </span>
-
-      <h2>${esc(p.title)}</h2>
-
-    </div>
-
-    <div class="detailgrid">
+    <div class="split">
 
       <div class="art">
 
@@ -2942,47 +2494,15 @@ function detail(p){
 
         <div class="between">
 
-          ${creatorLink(p.creator)}
+          ${person(p.creator)}
 
-          ${followBtn(p.creator)}
+          ${follow(p.creator)}
 
         </div>
 
         <p>${esc(p.story)}</p>
 
-        <div class="flex">
-
-          <button
-            class="iconbtn ${db.likes[p.id]?'on':''}"
-            data-like="${p.id}">
-
-            ${ico('heart')}
-
-            ${p.likes+(db.likes[p.id]?1:0)}
-
-          </button>
-
-          <button
-            class="iconbtn ${db.saved[p.id]?'on':''}"
-            data-save="${p.id}">
-
-            ${ico('bookmark')}
-
-            저장
-
-          </button>
-
-          <button
-            class="iconbtn"
-            data-share="${p.id}">
-
-            ${ico('share')}
-
-            공유
-
-          </button>
-
-        </div>
+        ${actions(p)}
 
         ${p.poll
 
@@ -2992,15 +2512,12 @@ function detail(p){
 
             <h2>${money(p.price)}</h2>
 
-            <button
-              class="btn dark"
-              data-buy="${p.id}">
-
-              ${ico('bag')}
-
-              원본 디자인 구매 미리보기
-
-            </button>
+            ${btn(
+              '원본 작품 구매 미리보기',
+              'buy',
+              p.id,
+              'primary'
+            )}
 
           `
 
@@ -3008,34 +2525,28 @@ function detail(p){
 
         ${p.remix
 
-          ?`
+          ?btn(
+            '나만의 커스텀 버전',
+            'remix',
+            p.id
+          )
 
-            <button
-              class="btn"
-              data-remix="${p.id}">
-
-              나만의 커스텀 버전 만들기 ↗
-
-            </button>
-
-          `
-
-          :'<small>이 작품은 커스텀 허용 상태가 아닙니다.</small>'
+          :'<small>개인 커스텀 미허용</small>'
 
         }
 
-        <button class="btn" data-new>
-
-          완전히 새로운 디자인 시작
-
-        </button>
+        ${btn(
+          '완전히 새로운 디자인 시작',
+          'new'
+        )}
 
         <div class="card note">
 
-          디자인 권리: 원본 창작자에게 귀속.
-          허용된 개인 커스텀은 구매 검토용이며
-          원본 또는 파생 디자인의 재판매를 허용하지 않습니다.
-          실제 제조·결제 없음.
+          원본 디자인 권리는 창작자에게 있습니다.
+
+          개인 커스텀은 재판매 등록 불가.
+
+          실제 주문·결제·제조 없음.
 
         </div>
 
@@ -3043,38 +2554,38 @@ function detail(p){
 
     </div>
 
-    <section
-      class="card stack"
-      style="margin-top:24px">
+    ${heading(
+      'CONVERSATION',
+      '작품에 대한 이야기'
+    )}
 
-      <h3>작품에 대한 이야기</h3>
+    <div class="card stack">
 
-      ${comments.map(c=>`
+      ${(db.comments[p.id]||[]).map(t=>`
 
         <p>
 
-          <b>MY STUDIO</b> · ${esc(c)}
+          MY STUDIO · ${esc(t)}
 
         </p>
 
       `).join('')
 
-      ||'<p class="muted">첫 번째 의견을 남겨 보세요.</p>'}
+      ||'<small>첫 번째 의견을 남겨 보세요.</small>'}
 
       <form
-        id="commentForm"
-        data-id="${p.id}"
-        class="flex">
+        id="comment"
+        data-id="${esc(p.id)}"
+        class="stack">
 
         <input
-          class="linkfield"
-          name="comment"
-          maxlength="240"
+          class="link"
+          name="text"
           required
-          placeholder="작품에 대한 의견"
-          style="flex:1">
+          maxlength="240"
+          placeholder="작품에 대한 의견">
 
-        <button class="btn dark">
+        <button class="btn primary">
 
           등록
 
@@ -3082,17 +2593,21 @@ function detail(p){
 
       </form>
 
-      <small>댓글은 이 브라우저에만 저장됩니다.</small>
+      <small>
 
-    </section>
+        댓글은 로컬에만 저장됩니다.
 
-  `;
+      </small>
+
+    </div>
+
+  `
 
 }
 
-// ==========================================
-// CREATOR PROFILE
-// ==========================================
+/* =========================================
+   CREATOR PRIVATE GALLERY
+   ========================================= */
 
 function profile(id){
 
@@ -3106,119 +2621,95 @@ function profile(id){
 
   return `
 
-    <div class="profilebanner">
+    <div class="section">
 
-      ${avatar(c)}
+      <div class="profile stack">
 
-      <div>
+        <div class="between">
 
-        <span
-          class="kicker"
-          style="color:#c5f16c">
+          ${avatar(c)}
 
-          Independent creator
+          <div class="eyebrow">
 
-        </span>
+            INDEPENDENT PRIVATE GALLERY
+
+          </div>
+
+          ${btn(
+            '프로필 공유 ↗',
+            'profileShare',
+            id
+          )}
+
+        </div>
 
         <h2>${esc(c.name)}</h2>
 
-        <p>${esc(c.city)}</p>
+        <p>
 
-        <p>${esc(c.bio)}</p>
+          ${esc(c.city)} · ${esc(c.bio)}
 
-      </div>
+        </p>
 
-      <div class="stats">
+        <div class="row">
 
-        <div>
+          <span>
 
-          <b>
+            ${c.followers+!!db.follows[id]}
 
-            ${c.followers+(db.follows[id]?1:0)}
+            팔로워 (예시)
 
-          </b>
+          </span>
 
-          <small>팔로워 · 예시</small>
+          <span> / ${items.length} 작품</span>
 
-        </div>
-
-        <div>
-
-          <b>${items.length}</b>
-
-          <small>작품</small>
+          ${follow(id)}
 
         </div>
 
       </div>
 
-      <div class="flex">
-
-        ${followBtn(id)}
-
-        <button
-          class="btn light"
-          data-profile-share="${id}">
-
-          ${ico('share')}
-
-          프로필 공유
-
-        </button>
-
-      </div>
-
     </div>
 
-    <div class="sectionhead">
-
-      <h2>The collection.</h2>
-
-    </div>
+    ${heading(
+      'CURATED OBJECTS',
+      'The collection.'
+    )}
 
     <div class="tiles">
 
       ${items.map(p=>`
 
-        <article class="tile">
+        <div>
 
           <button
             class="art"
-            data-product="${p.id}">
+            data-go="product/${esc(p.id)}">
 
             ${art(p)}
 
           </button>
 
-          <h3>
+          <h3 style="font-size:21px;margin-top:10px">
 
-            <a href="#product/${p.id}">
-
-              ${esc(p.title)}
-
-            </a>
+            ${esc(p.title)}
 
           </h3>
 
-          <small>
+          <small>${catName(p.cat)}</small>
 
-            ${catName(p.cat)} · ${esc(p.stage)}
-
-          </small>
-
-        </article>
+        </div>
 
       `).join('')
 
-      ||'<p>아직 공개 작품이 없습니다.</p>'}
+      ||'<small>아직 공개 작품이 없습니다.</small>'}
 
     </div>
 
-    <div class="sectionhead">
-
-      <h2>Studio stories.</h2>
-
-    </div>
+    ${heading(
+      'STUDIO JOURNAL',
+      'Behind the objects.'
+    )}
 
     <div class="feed">
 
@@ -3226,42 +2717,51 @@ function profile(id){
 
     </div>
 
-  `;
+  `
 
 }
 
-// ==========================================
-// CREATIVE DESIGN STUDIO
-// ==========================================
+/* =========================================
+   CREATIVE ATELIER
+   ========================================= */
+
+function options(vals,v){
+
+  return vals.map(([k,n])=>`
+
+    <option
+      value="${k}"
+      ${k===v?'selected':''}>
+
+      ${n}
+
+    </option>
+
+  `).join('')
+
+}
 
 function create(){
 
   return `
 
-    <div class="pagehead">
+    ${heading(
 
-      <span class="kicker muted">
+      'OPEN ATELIER',
 
-        Open studio / Your imagination
+      'Make something yours.',
 
-      </span>
+      '디자이너 자격은 필요 없습니다. 작은 아이디어에서 시작하세요.'
 
-      <h2>Make something yours.</h2>
+    )}
 
-      <p class="muted">
+    <div class="split">
 
-        디자이너 자격은 필요 없습니다.
-        작은 아이디어에서 시작하세요.
+      <div class="stack">
 
-      </p>
-
-    </div>
-
-    <div class="creategrid">
-
-      <section class="stack">
-
-        <div class="art" id="draftArt">
+        <div
+          class="art"
+          id="draftArt">
 
           ${art(draft)}
 
@@ -3269,7 +2769,11 @@ function create(){
 
         <div class="card">
 
-          <span class="kicker muted">Your canvas</span>
+          <div class="eyebrow">
+
+            YOUR CANVAS
+
+          </div>
 
           <h3 id="draftTitle">
 
@@ -3279,76 +2783,57 @@ function create(){
 
           <p class="note">
 
-            현재 편집기는 외관 조합형 2D 개념 미리보기입니다.
-            실제 AI 생성·CAD·제조 검증은 연결하지 않았습니다.
+            소재 및 배경 조합형 벡터 미리보기.
+
+            실제 AI·CAD·제조 검증 없음.
 
           </p>
 
         </div>
 
-        <div class="card">
+        <div class="card stack">
 
-          <h3>내 비공개 초안</h3>
+          <h3>비공개 초안</h3>
 
-          ${db.drafts.length
+          ${db.drafts.map((p,i)=>`
 
-            ?db.drafts.map((d,i)=>`
+            <div class="between">
 
-              <div
-                class="between"
-                style="margin-top:8px">
+              <span>${esc(p.title)}</span>
 
-                <span>
+              ${btn('불러오기','load',i)}
 
-                  ${esc(d.title||'Untitled')}
+            </div>
 
-                </span>
+          `).join('')
 
-                <button
-                  class="btn"
-                  data-draft="${i}">
-
-                  불러오기
-
-                </button>
-
-              </div>
-
-            `).join('')
-
-            :'<p class="note">저장된 초안이 없습니다.</p>'
-
-          }
+          ||'<small>저장된 초안 없음</small>'}
 
         </div>
 
-      </section>
+      </div>
 
-      <section class="card stack">
+      <div class="card stack">
 
         <div class="between">
 
-          <h3>Design your object</h3>
+          <h3>Design atelier</h3>
 
-          <span class="badge">
+          <small>
 
-            ${db.works.length}/3 판매 등록
+            ${db.works.length}/3 무료 판매 등록
 
-          </span>
+          </small>
 
         </div>
 
-        ${draft.source?`
+        ${draft.source
 
-          <div class="note">
+          ?'<p class="note">원본의 개인 커스텀입니다. 비공개 저장 및 주문 미리보기만 허용됩니다.</p>'
 
-            원본 ${esc(get(draft.source)?.title||'작품')}의 개인 커스텀.
-            비공개 저장 및 주문 미리보기만 가능하며
-            재판매 등록은 제한합니다.
+          :''
 
-          </div>
-
-        `:''}
+        }
 
         <label class="field">
 
@@ -3358,17 +2843,10 @@ function create(){
             data-field="cat"
             ${draft.source?'disabled':''}>
 
-            ${cats.slice(1).map(([k,n])=>`
-
-              <option
-                value="${k}"
-                ${draft.cat===k?'selected':''}>
-
-                ${n}
-
-              </option>
-
-            `).join('')}
+            ${options(
+              cats.slice(1),
+              draft.cat
+            )}
 
           </select>
 
@@ -3381,8 +2859,7 @@ function create(){
           <input
             data-field="title"
             maxlength="60"
-            value="${esc(draft.title)}"
-            placeholder="당신의 작품에 이름을 주세요">
+            value="${esc(draft.title)}">
 
         </label>
 
@@ -3392,8 +2869,7 @@ function create(){
 
           <textarea
             data-field="story"
-            maxlength="500"
-            placeholder="어떤 영감에서 시작했나요?">${esc(draft.story)}</textarea>
+            maxlength="500">${esc(draft.story)}</textarea>
 
         </label>
 
@@ -3403,27 +2879,17 @@ function create(){
 
           <select data-field="metal">
 
-            ${[
+            ${options([
 
               ['silver','실버'],
 
               ['gold','골드'],
 
-              ['black','매트 블랙'],
+              ['black','블랙'],
 
               ['rose','로즈골드']
 
-            ].map(([k,n])=>`
-
-              <option
-                value="${k}"
-                ${draft.metal===k?'selected':''}>
-
-                ${n}
-
-              </option>
-
-            `).join('')}
+            ],draft.metal)}
 
           </select>
 
@@ -3431,31 +2897,21 @@ function create(){
 
         <label class="field">
 
-          스튜디오 배경
+          전시 배경
 
           <select data-field="bg">
 
-            ${[
+            ${options([
 
-              ['sage','세이지'],
+              ['sage','웜 차콜'],
 
-              ['sand','샌드'],
+              ['sand','브론즈'],
 
-              ['blue','블루'],
+              ['blue','스톤'],
 
-              ['rose','로즈']
+              ['rose','코퍼']
 
-            ].map(([k,n])=>`
-
-              <option
-                value="${k}"
-                ${draft.bg===k?'selected':''}>
-
-                ${n}
-
-              </option>
-
-            `).join('')}
+            ],draft.bg)}
 
           </select>
 
@@ -3463,18 +2919,18 @@ function create(){
 
         <label class="field">
 
-          가상 판매 가격 (USD)
+          가상 판매 가격 USD
 
           <input
             type="number"
             min="1"
             max="100000"
             data-field="price"
-            value="${draft.price}">
+            value="${esc(draft.price)}">
 
         </label>
 
-        <label class="flex">
+        <label>
 
           <input
             type="checkbox"
@@ -3482,100 +2938,88 @@ function create(){
             ${draft.remix?'checked':''}
             ${draft.source?'disabled':''}>
 
-          구매자의 개인 커스텀 허용
+          개인 커스텀 허용
 
         </label>
 
-        <div class="flex">
+        ${btn(
+          '비공개 초안 저장',
+          'draft'
+        )}
 
-          <button
-            class="btn"
-            data-save-draft>
+        ${draft.source
 
-            비공개 초안 저장
+          ?btn(
+            '커스텀 주문 미리보기',
+            'customOrder',
+            '',
+            'primary'
+          )
 
-          </button>
+          :btn(
+            '작품 공개 등록 데모',
+            'publish',
+            '',
+            'primary'
+          )
 
-          ${draft.source
+        }
 
-            ?'<button class="btn dark" data-custom-order>커스텀 주문 미리보기</button>'
+        ${btn(
+          '새 디자인 초기화',
+          'new'
+        )}
 
-            :'<button class="btn dark" data-publish>작품 공개 등록 데모 ↗</button>'
+        <small>
 
-          }
+          3개 무료 동시 등록.
 
-        </div>
-
-        <p class="note">
-
-          무료 판매 등록은 동시에 3개까지.
-          추가 유료 등록은 정책 UI만 제공하며 결제하지 않습니다.
           새 작품은 이 브라우저에만 표시됩니다.
 
-        </p>
+        </small>
 
-        <button class="btn" data-new>
-
-          새 디자인으로 초기화
-
-        </button>
-
-      </section>
+      </div>
 
     </div>
 
-  `;
+  `
 
 }
 
-// ==========================================
-// CREATOR DASHBOARD
-// ==========================================
+/* =========================================
+   CREATOR DASHBOARD
+   ========================================= */
 
 function dashboard(){
 
   return `
 
-    <div class="pagehead">
+    ${heading(
 
-      <span class="kicker muted">
+      'ONE ACCOUNT / MY ATELIER',
 
-        Creator space / One account
+      'Your creative world.',
 
-      </span>
+      '구매자와 창작자가 함께 사용하는 공간'
 
-      <h2>Your creative world.</h2>
+    )}
 
-      <p class="muted">
-
-        구매자와 창작자가 함께 사용하는 나의 공간
-
-      </p>
-
-    </div>
-
-    <div class="numbers">
+    <div class="stats">
 
       <div class="card">
 
         <small>무료 판매 등록</small>
 
-        <strong>${db.works.length} / 3</strong>
+        <strong>
 
-        <div
-          style="height:5px;background:#deded5;margin:12px 0">
+          ${db.works.length} / 3
 
-          <div
-            style="height:5px;width:${db.works.length/3*100}%;background:#829c51">
-          </div>
+        </strong>
 
-        </div>
-
-        <button class="btn" data-plans>
-
-          추가 등록 플랜
-
-        </button>
+        ${btn(
+          '추가 등록 플랜',
+          'plans'
+        )}
 
       </div>
 
@@ -3587,7 +3031,7 @@ function dashboard(){
 
         <p class="note">
 
-          판매 및 결제 서버 미연결
+          판매·결제 미연결
 
         </p>
 
@@ -3595,7 +3039,11 @@ function dashboard(){
 
       <div class="card">
 
-        <small>비공개 초안 / 저장한 작품</small>
+        <small>
+
+          비공개 초안 / 보관한 작품
+
+        </small>
 
         <strong>
 
@@ -3605,33 +3053,31 @@ function dashboard(){
 
         </strong>
 
-        <button
-          class="btn"
-          data-nav="saved">
-
-          저장 작품 보기
-
-        </button>
+        ${go(
+          '보관 작품 보기',
+          'saved'
+        )}
 
       </div>
 
     </div>
 
-    <div class="sectionhead">
+    <div class="between">
 
-      <h2>My published works.</h2>
+      ${heading(
+        'PUBLISHED OBJECTS',
+        'My works.'
+      )}
 
-      <button
-        class="btn dark"
-        data-nav="create">
-
-        + 새 작품
-
-      </button>
+      ${go(
+        '+ 새 작품',
+        'create',
+        'primary'
+      )}
 
     </div>
 
-    <div class="card tablewrap">
+    <div class="card table">
 
       <table>
 
@@ -3661,7 +3107,7 @@ function dashboard(){
 
               <td>
 
-                <a href="#product/${p.id}">
+                <a href="#product/${esc(p.id)}">
 
                   ${esc(p.title)}
 
@@ -3677,21 +3123,17 @@ function dashboard(){
 
               <td>
 
-                <button
-                  class="btn"
-                  data-share="${p.id}">
+                ${btn(
+                  '공유',
+                  'share',
+                  p.id
+                )}
 
-                  공유
-
-                </button>
-
-                <button
-                  class="btn"
-                  data-unpublish="${p.id}">
-
-                  등록 해제
-
-                </button>
+                ${btn(
+                  '등록 해제',
+                  'unpublish',
+                  p.id
+                )}
 
               </td>
 
@@ -3707,53 +3149,32 @@ function dashboard(){
 
     </div>
 
-    <div class="sectionhead">
-
-      <h2>Creator earnings.</h2>
-
-      <small>정산 화면 예시</small>
-
-    </div>
+    ${heading(
+      'CREATOR ECONOMY',
+      'Creator earnings.'
+    )}
 
     <div class="card">
 
-      <div class="between">
-
-        <h3>판매 · 유입 · 정산</h3>
-
-        <span class="badge">
-
-          실제 데이터 없음
-
-        </span>
-
-      </div>
-
       <svg
-        viewBox="0 0 640 150"
-        style="width:100%;max-height:180px;margin:12px 0"
-        role="img"
-        aria-label="매출 데이터가 없는 빈 차트">
-
-        ${[20,55,90,125].map(y=>`
-
-          <path
-            d="M25 ${y}H620"
-            stroke="#deded5"/>
-
-        `).join('')}
+        viewBox="0 0 600 135"
+        style="width:100%;max-height:170px">
 
         <path
-          d="M25 125H620"
-          stroke="#83966d"
+          d="M20 20H580M20 55H580M20 90H580M20 125H580"
+          stroke="#494039"/>
+
+        <path
+          d="M20 125H580"
+          stroke="#d2b58b"
           stroke-width="2"/>
 
         <text
-          x="320"
-          y="75"
+          x="300"
+          y="70"
           text-anchor="middle"
-          fill="#74766e"
-          font-size="13">
+          fill="#b8aea1"
+          font-size="14">
 
           아직 실제 판매 기록이 없습니다
 
@@ -3763,95 +3184,64 @@ function dashboard(){
 
       <p class="note">
 
-        판매량, 환불, 순매출 기준 로열티, SNS 유입 및
-        전환율을 표시할 예정입니다.
-        로열티 비율과 유료 플랜 가격은 미확정입니다.
+        판매, 환불, 로열티, SNS 유입 및 전환율을
+
+        연결할 예정입니다. 요율 미확정.
 
       </p>
 
     </div>
 
-    <div class="sectionhead">
-
-      <h2>My identity.</h2>
-
-    </div>
+    ${heading(
+      'MY IDENTITY',
+      'My own world.'
+    )}
 
     <div class="card stack">
 
-      <p>
+      <div class="row">
 
-        한 계정으로 다른 디자이너의 작품을 탐색하고
-        직접 창작할 수 있습니다.
+        ${go('내 공개 프로필','profile/me')}
 
-      </p>
+        ${go('팔로잉','following')}
 
-      <div class="flex">
-
-        <button
-          class="btn"
-          data-profile="me">
-
-          내 공개 프로필 미리보기
-
-        </button>
-
-        <button
-          class="btn"
-          data-nav="following">
-
-          팔로잉 보기
-
-        </button>
-
-        <button
-          class="btn"
-          data-nav="discover">
-
-          작품 발견하기
-
-        </button>
+        ${go('작품 발견','discover')}
 
       </div>
 
-      <div>
+      <h3>관심 분야</h3>
 
-        <h3>나의 관심 카테고리</h3>
+      <div class="row">
 
-        <div class="category">
+        ${cats.slice(1).map(([k,n])=>btn(
 
-          ${cats.slice(1).map(([k,n])=>`
+          n,
 
-            <button
-              class="pill ${db.interests.includes(k)?'on':''}"
-              data-interest="${k}">
+          'interest',
 
-              ${n}
+          k,
 
-            </button>
+          db.interests.includes(k)?'active':''
 
-          `).join('')}
-
-        </div>
-
-        <p class="note">
-
-          관심 분야와 팔로우·저장·좋아요를 이용해
-          이 기기에서 추천 순서를 조정합니다.
-
-        </p>
+        )).join('')}
 
       </div>
+
+      <small>
+
+        관심 분야·팔로우·좋아요·보관으로 추천 순서를 조정합니다.
+
+      </small>
 
     </div>
 
-  `;
+  `
 
 }
 
-// ==========================================
-// APPLICATION ROUTER
-// ==========================================
+/* =========================================
+   APPLICATION ROUTER
+   ========================================= */
 
 function render(){
 
@@ -3859,100 +3249,86 @@ function render(){
 
   menus(page);
 
-  $('app').innerHTML=
+  $('app').innerHTML=(
 
-    (
+    page==='product'
 
-      page==='product'
+    ?detail(get(id))
 
-      ?detail(get(id))
+    :page==='profile'
 
-      :page==='profile'
+      ?profile(id)
 
-        ?profile(id)
+      :page==='create'
 
-        :page==='create'
+        ?create()
 
-          ?create()
+        :page==='dashboard'
 
-          :page==='dashboard'
+          ?dashboard()
 
-            ?dashboard()
+          :feed(
 
-            :feed(
+            ['discover','following','saved','trending']
+              .includes(page)
 
-              ['discover','following','trending','saved']
+            ?page
 
-                .includes(page)
+            :'discover'
 
-                ?page
+          )
 
-                :'discover'
+  )+`
 
-            )
+    <footer class="footer">
 
-    )
+      FORMVERSE / V3.2 LUXURY GALLERY EXPERIENCE
 
-    +`
+      <br>
 
-      <footer class="footnote">
+      독립 UI 프로토타입 · 가상 작품·가격·창작자 ·
 
-        FORMVERSE · V3.0 CREATIVE CULTURE EXPERIENCE · 독립 UI 프로토타입
+      ${storeOK?'브라우저 로컬 저장':'탭 임시 저장'}
 
-        <br>
+      · 실제 인증·결제·제조·SNS 발송 없음.
 
-        가상 작품 및 창작자, 예시 가격.
+    </footer>
 
-        ${storeOK?'로컬 브라우저 저장':'현재 탭 임시 저장'}
+  `;
 
-        · 실제 회원 인증, 판매, 제조, SNS 발송 없음.
+  document.title=
 
-      </footer>
+    page==='product'&&get(id)
 
-    `;
+    ?get(id).title+' | FORMVERSE'
 
-  if(page==='discover')
-
-    document.title='FORMVERSE — A world made by you';
-
-  else if(page==='product'&&get(id))
-
-    document.title=get(id).title+' | FORMVERSE';
-
-  else
-
-    document.title='FORMVERSE — '+page;
+    :'FORMVERSE — The art of being yourself'
 
 }
 
-// ==========================================
-// MODAL SYSTEM
-// ==========================================
+/* =========================================
+   MODAL SYSTEM
+   ========================================= */
 
 function modal(html){
 
-  $('modalContent').innerHTML=`
+  $('modal').innerHTML=`
 
     <div class="between">
 
-      <span class="kicker muted">
+      <span class="eyebrow">
 
-        FORMVERSE / STUDIO
+        FORMVERSE / PRIVATE ATELIER
 
       </span>
 
-      <button
-        class="iconbtn"
-        data-close
-        aria-label="닫기">
-
-        ${ico('close')}
-
-      </button>
+      ${btn('닫기 ×','close')}
 
     </div>
 
-    <div class="stack" style="margin-top:14px">
+    <div
+      class="stack"
+      style="margin-top:18px">
 
       ${html}
 
@@ -3960,23 +3336,23 @@ function modal(html){
 
   `;
 
-  if(!$('modal').open)
+  if(!$('dialog').open)
 
-    $('modal').showModal();
+    $('dialog').showModal()
 
 }
 
-// ==========================================
-// PRODUCT AND CREATOR SHARE LINKS
-// ==========================================
+/* =========================================
+   CREATOR SHARING SYSTEM
+   ========================================= */
 
-function urlFor(page,id){
+function urlFor(p,id){
 
-  const u=new URL(location.href);
+  let u=new URL(location.href);
 
-  u.hash=page+'/'+id;
+  u.hash=p+'/'+id;
 
-  return u.href;
+  return u.href
 
 }
 
@@ -3986,7 +3362,7 @@ async function copyText(t){
 
     await navigator.clipboard.writeText(t);
 
-    toast('복사했습니다.');
+    toast('복사했습니다.')
 
   }catch{
 
@@ -3994,11 +3370,14 @@ async function copyText(t){
 
     e.value=t;
 
-    e.style.cssText=
+    e.style.position='fixed';
 
-      'position:fixed;left:0;top:0;opacity:.01';
+    e.style.opacity='0';
 
-    ($('modal').open?$('modal'):document.body).append(e);
+    ($('dialog').open
+      ?$('dialog')
+      :document.body
+    ).append(e);
 
     e.select();
 
@@ -4006,7 +3385,7 @@ async function copyText(t){
 
     try{
 
-      ok=document.execCommand('copy');
+      ok=document.execCommand('copy')
 
     }catch{}
 
@@ -4018,17 +3397,15 @@ async function copyText(t){
 
       ?'복사했습니다.'
 
-      :'자동 복사가 제한됩니다. 링크를 직접 선택해 복사하세요.'
+      :'복사 제한: 링크를 직접 선택해 주세요.'
 
-    );
+    )
 
   }
 
 }
 
-// ==========================================
-// SNS SHARE CENTER
-// ==========================================
+/* SNS CAMPAIGN CENTER */
 
 function share(p){
 
@@ -4038,37 +3415,31 @@ function share(p){
 
     <h2>Share your creation.</h2>
 
-    <p>
-
-      작품별 링크와 홍보 이미지로 나의 디자인을 소개하세요.
-
-    </p>
-
     <label class="field">
 
       작품 링크
 
       <input
-        class="linkfield"
+        id="link"
+        class="link"
         readonly
-        value="${esc(urlFor('product',p.id))}"
-        id="shareLink">
+        value="${esc(urlFor('product',p.id))}">
 
     </label>
 
-    <div class="flex">
+    <div class="row">
 
-      <button class="btn dark" data-copy-link>
+      ${btn(
+        '링크 복사',
+        'copy',
+        '',
+        'primary'
+      )}
 
-        링크 복사
-
-      </button>
-
-      <button class="btn" data-copy-caption>
-
-        홍보 문구 + 링크 복사
-
-      </button>
+      ${btn(
+        '홍보 문구 + 링크',
+        'caption'
+      )}
 
     </div>
 
@@ -4076,93 +3447,84 @@ function share(p){
 
       ${p.creator==='me'
 
-        ?'새로 등록한 로컬 작품은 다른 기기에서 열리지 않습니다. 서버 공개 기능은 후속 개발입니다.'
+        ?'새 로컬 작품은 다른 기기에서 열리지 않습니다. 서버 공개는 후속 개발입니다.'
 
-        :'기본 예시 작품은 동일한 HTML이 GitHub Pages에 배포된 경우 #product/ 주소로 직접 열립니다.'
+        :'기본 작품은 동일 HTML 배포 시 고유 주소로 열립니다.'
 
       }
 
-      SNS에 자동 발송하지 않습니다.
-      SNS 링크 정책은 각 서비스에 따릅니다.
+      SNS 자동 발송 없음.
 
     </p>
 
     <div class="between">
 
-      <h3>홍보 이미지 생성</h3>
+      <h3>Campaign image</h3>
 
       <select
-        class="pill"
+        class="tab"
         id="ratio"
         aria-label="이미지 비율">
 
-        <option>1:1</option>
+        ${['1:1','9:16','16:9'].map(x=>`
 
-        <option>9:16</option>
+          <option ${x===ratio?'selected':''}>
 
-        <option>16:9</option>
+            ${x}
+
+          </option>
+
+        `).join('')}
 
       </select>
 
     </div>
 
-    <div class="preview">
-
-      <canvas
-        id="promo"
-        aria-label="SNS 홍보 이미지 미리보기">
-      </canvas>
-
-    </div>
+    <canvas id="promo"></canvas>
 
     <button
-      class="btn dark"
-      id="downloadPromo"
-      data-download
+      class="btn primary"
+      id="png"
+      data-act="download"
       disabled>
 
       PNG 이미지 저장
 
     </button>
 
-    <p class="note">
+    <small>
 
-      제품 벡터 일러스트를 이용하는 로컬 홍보 이미지 템플릿입니다.
-      생성형 AI는 사용하지 않습니다.
+      벡터 일러스트 기반 홍보 템플릿 · 생성형 AI 아님
 
-    </p>
+    </small>
 
   `);
 
-  $('ratio').value=shareRatio;
-
-  drawPromo();
+  drawPromo()
 
 }
 
-// ==========================================
-// SNS PROMOTIONAL IMAGE GENERATOR
-// ==========================================
-
-let promoVersion=0;
+/* =========================================
+   PREMIUM SNS IMAGE GENERATION
+   ========================================= */
 
 function drawPromo(){
-
-  const version=++promoVersion;
 
   let p=get(shareId);
 
   let c=$('promo');
 
+  let v=++promoVersion;
+
   if(!p||!c)return;
 
   let [w,h]=
 
-    shareRatio==='9:16'
+    ratio==='9:16'
 
     ?[900,1600]
 
-    :shareRatio==='16:9'
+    :ratio==='16:9'
 
       ?[1600,900]
 
@@ -4174,33 +3536,38 @@ function drawPromo(){
 
   let ctx=c.getContext('2d');
 
-  ctx.fillStyle='#222a23';
+  ctx.fillStyle='#181512';
 
   ctx.fillRect(0,0,w,h);
 
+  $('png').disabled=true;
+
   let img=new Image();
 
-  let blob=new Blob(
+  let url=URL.createObjectURL(
 
-    [art(p)],
+    new Blob(
 
-    {type:'image/svg+xml;charset=utf-8'}
+      [art(p)],
+
+      {type:'image/svg+xml;charset=utf-8'}
+
+    )
 
   );
-
-  let url=URL.createObjectURL(blob);
-
-  $('downloadPromo').disabled=true;
 
   img.onload=()=>{
 
     URL.revokeObjectURL(url);
 
-    if(c!==$('promo')||version!==promoVersion)return;
+    if(c!==$('promo')||v!==promoVersion)return;
 
-    let ww=w*.9;
+    let ww=Math.min(
+      w*.9,
+      h*.66*700/450
+    );
 
-    let hh=Math.min(h*.62,ww*450/700);
+    let hh=ww*450/700;
 
     ctx.drawImage(
 
@@ -4208,7 +3575,7 @@ function drawPromo(){
 
       (w-ww)/2,
 
-      h*.15,
+      (h-hh)/2,
 
       ww,
 
@@ -4216,25 +3583,25 @@ function drawPromo(){
 
     );
 
-    ctx.fillStyle='#c5f16c';
+    ctx.fillStyle='#d2b58b';
 
-    ctx.font=`bold ${Math.round(w*.022)}px sans-serif`;
+    ctx.font=`${Math.round(w*.025)}px Georgia`;
 
     ctx.fillText(
 
-      'F O R M V E R S E  /  ORIGINAL CREATION',
+      'F O R M V E R S E / PRIVATE COLLECTION',
 
       w*.05,
 
-      h*.075,
+      h*.08,
 
       w*.9
 
     );
 
-    ctx.fillStyle='#f5f3ee';
+    ctx.fillStyle='#f0e9df';
 
-    ctx.font=`${Math.round(Math.min(w*.075,h*.085))}px Georgia`;
+    ctx.font=`${Math.round(Math.min(w*.065,h*.075))}px Georgia`;
 
     ctx.fillText(
 
@@ -4242,15 +3609,15 @@ function drawPromo(){
 
       w*.05,
 
-      h*.83,
+      h*.85,
 
       w*.9
 
     );
 
-    ctx.fillStyle='#c5f16c';
+    ctx.fillStyle='#d2b58b';
 
-    ctx.font=`${Math.round(w*.029)}px sans-serif`;
+    ctx.font=`${Math.round(w*.026)}px sans-serif`;
 
     ctx.fillText(
 
@@ -4258,31 +3625,13 @@ function drawPromo(){
 
       w*.05,
 
-      h*.9,
+      h*.92,
 
       w*.9
 
     );
 
-    ctx.fillStyle='#d1d7c8';
-
-    ctx.font=`${Math.round(w*.018)}px sans-serif`;
-
-    ctx.fillText(
-
-      'DISCOVER. CREATE. INSPIRE.  /  CONCEPT',
-
-      w*.05,
-
-      h*.955,
-
-      w*.9
-
-    );
-
-    if($('downloadPromo'))
-
-      $('downloadPromo').disabled=false;
+    $('png').disabled=false
 
   };
 
@@ -4290,77 +3639,25 @@ function drawPromo(){
 
     URL.revokeObjectURL(url);
 
-    toast('홍보 이미지 렌더링 실패');
+    toast('이미지 생성 실패')
 
   };
 
-  img.src=url;
+  img.src=url
 
 }
 
-// ==========================================
-// DESIGN DRAFT MANAGEMENT
-// ==========================================
+/* =========================================
+   DESIGN VALIDATION
+   ========================================= */
 
-function newDraft(){
-
-  draft={
-
-    cat:'ring',
-
-    title:'',
-
-    story:'',
-
-    metal:'silver',
-
-    bg:'sage',
-
-    price:129,
-
-    remix:false,
-
-    source:null
-
-  };
-
-}
-
-function goCreate(){
-
-  if(route().page==='create')
-
-    render();
-
-  else
-
-    nav('create');
-
-}
-
-function reRender(){
-
-  let y=scrollY;
-
-  render();
-
-  window.scrollTo({
-
-    top:y,
-
-    behavior:'instant'
-
-  });
-
-}
-
-function validDraft(){
+function valid(){
 
   if(!draft.title.trim()){
 
     toast('작품명을 입력하세요.');
 
-    return false;
+    return false
 
   }
 
@@ -4374,19 +3671,47 @@ function validDraft(){
 
   ){
 
-    toast('가격은 $1~$100,000 범위로 입력하세요.');
+    toast('가격은 $1~$100,000 범위입니다.');
 
-    return false;
+    return false
 
   }
 
-  return true;
+  return true
 
 }
 
-// ==========================================
-// APPLICATION EVENT HANDLERS
-// ==========================================
+/* ORDER PREVIEW */
+
+function preview(p){
+
+  modal(`
+
+    <h2>Private order preview.</h2>
+
+    <div class="art">
+
+      ${art(p)}
+
+    </div>
+
+    <h3>${esc(p.title)}</h3>
+
+    <p>${money(p.price)} · 가상 가격</p>
+
+    <small>
+
+      실제 주문·결제·제조·배송을 수행하지 않습니다.
+
+    </small>
+
+  `)
+
+}
+
+/* =========================================
+   EVENT MANAGEMENT
+   ========================================= */
 
 document.addEventListener('click',e=>{
 
@@ -4394,547 +3719,515 @@ document.addEventListener('click',e=>{
 
   if(!b)return;
 
-  const d=b.dataset;
+  let {
+    go:g,
+    act:a,
+    id
+  }=b.dataset;
 
-  // NAVIGATION
+  /* NAVIGATION */
 
-  if(d.nav){
+  if(g){
 
     category='all';
 
     query='';
 
-    $('searchInput').value='';
+    $('q').value='';
 
-    if(route().page===d.nav){
+    nav(g);
 
-      render();
+    return
 
-      scrollTo(0,0);
+  }
 
-    }else{
+  switch(a){
 
-      nav(d.nav);
+    /* CATEGORY FILTER */
 
-    }
+    case 'cat':
 
-  // CATEGORY FILTER
+      category=id;
 
-  }else if(d.cat){
+      query='';
 
-    category=d.cat;
+      $('q').value='';
 
-    query='';
+      if(route().page==='discover'){
 
-    $('searchInput').value='';
+        render();
 
-    if(route().page!=='discover'){
+        $('gallery').scrollIntoView()
 
-      nav('discover');
+      }else{
 
-    }else{
-
-      render();
-
-      $('feedStart')?.scrollIntoView({
-
-        block:'start'
-
-      });
-
-    }
-
-  // CREATOR PROFILE
-
-  }else if(d.profile){
-
-    nav('profile/'+d.profile);
-
-  // PRODUCT DETAIL
-
-  }else if(d.product){
-
-    nav('product/'+d.product);
-
-  // SOCIAL LIKE
-
-  }else if(d.like){
-
-    db.likes[d.like]=!db.likes[d.like];
-
-    save();
-
-    reRender();
-
-  // FOLLOW CREATOR
-
-  }else if(d.follow){
-
-    db.follows[d.follow]=!db.follows[d.follow];
-
-    save();
-
-    reRender();
-
-  // SAVE PRODUCT
-
-  }else if(d.save){
-
-    db.saved[d.save]=!db.saved[d.save];
-
-    save();
-
-    reRender();
-
-  // DESIGN VOTE
-
-  }else if(d.vote){
-
-    let [id,i]=d.vote.split('|');
-
-    db.votes[id]=Number(i);
-
-    save();
-
-    reRender();
-
-  // SHARE PRODUCT
-
-  }else if(d.share){
-
-    let p=get(d.share);
-
-    if(p)share(p);
-
-  // SHARE CREATOR PROFILE
-
-  }else if(d.profileShare){
-
-    let u=urlFor('profile',d.profile);
-
-    modal(`
-
-      <h2>Share your studio.</h2>
-
-      <input
-        class="linkfield"
-        id="shareLink"
-        readonly
-        value="${esc(u)}">
-
-      <button class="btn dark" data-copy-link>
-
-        프로필 링크 복사
-
-      </button>
-
-      <p class="note">
-
-        예시 프로필 링크.
-        MY STUDIO의 새 작품은 로컬에서만 보입니다.
-
-      </p>
-
-    `);
-
-  // COPY LINK
-
-  }else if('copyLink'in d){
-
-    copyText($('shareLink').value);
-
-  // COPY PROMOTIONAL CAPTION
-
-  }else if('copyCaption'in d){
-
-    let p=get(shareId);
-
-    if(p)
-
-      copyText(
-
-        `${p.title} — ${creators[p.creator].name}\n${p.story}\n${urlFor('product',p.id)}\n#FORMVERSE #OriginalDesign`
-
-      );
-
-  // DOWNLOAD PROMOTIONAL PNG
-
-  }else if('download'in d){
-
-    let a=document.createElement('a');
-
-    a.download=
-
-      'formverse-'+shareId+'-'+
-
-      shareRatio.replace(':','x')+'.png';
-
-    $('promo').toBlob(blob=>{
-
-      if(!blob){
-
-        toast('이미지 저장 실패');
-
-        return;
+        nav('discover')
 
       }
 
-      let u=URL.createObjectURL(blob);
+      break;
 
-      a.href=u;
+    /* RESET */
 
-      document.body.append(a);
+    case 'reset':
 
-      a.click();
+      category='all';
 
-      a.remove();
+      query='';
 
-      setTimeout(
-
-        ()=>URL.revokeObjectURL(u),
-
-        1500
-
-      );
-
-    },'image/png');
-
-  // CLOSE MODAL
-
-  }else if('close'in d){
-
-    $('modal').close();
-
-  // PERSONAL CUSTOMIZATION
-
-  }else if(d.remix){
-
-    let p=get(d.remix);
-
-    if(!p||!p.remix)return;
-
-    draft={
-
-      cat:p.cat,
-
-      title:p.title+' / My version',
-
-      story:'',
-
-      metal:p.metal,
-
-      bg:p.bg,
-
-      price:p.price,
-
-      remix:false,
-
-      source:p.id
-
-    };
-
-    goCreate();
-
-  // CREATE NEW DESIGN
-
-  }else if('new'in d){
-
-    newDraft();
-
-    goCreate();
-
-  // CHALLENGE PARTICIPATION
-
-  }else if('challenge'in d){
-
-    newDraft();
-
-    draft.title='Beyond the ordinary';
-
-    goCreate();
-
-  // DISCOVER SCROLL
-
-  }else if('scroll'in d){
-
-    $('feedStart')?.scrollIntoView({
-
-      behavior:'smooth'
-
-    });
-
-  // RESET FILTER
-
-  }else if('reset'in d){
-
-    category='all';
-
-    query='';
-
-    $('searchInput').value='';
-
-    if(route().page==='discover')
-
-      render();
-
-    else
+      $('q').value='';
 
       nav('discover');
 
-  // SAVE PRIVATE DRAFT
+      break;
 
-  }else if('saveDraft'in d){
+    /* GALLERY SCROLL */
 
-    if(!validDraft())return;
+    case 'scroll':
 
-    db.drafts.push({...draft});
+      $('gallery').scrollIntoView();
 
-    save();
+      break;
 
-    render();
+    /* SOCIAL ACTIONS */
 
-    toast('비공개 초안 저장');
+    case 'like':
 
-  // LOAD DRAFT
+    case 'follow':
 
-  }else if(d.draft!==undefined){
+    case 'save':{
 
-    if(db.drafts[Number(d.draft)]){
+      let k={
 
-      draft={...db.drafts[Number(d.draft)]};
+        like:'likes',
 
-      render();
+        follow:'follows',
 
-      toast('초안을 불러왔습니다.');
+        save:'saved'
 
-    }
+      }[a];
 
-  // PUBLISH DESIGN
-  // THREE FREE ACTIVE LISTINGS
-
-  }else if('publish'in d){
-
-    if(draft.source||!validDraft())return;
-
-    if(db.works.length>=3){
-
-      toast('무료 판매 등록 3개를 모두 사용했습니다.');
-
-      return;
-
-    }
-
-    let id=
-
-      'local-'+
-
-      Date.now().toString(36)+'-'+
-
-      Math.random().toString(36).slice(2,7);
-
-    db.works.push({
-
-      ...draft,
-
-      id,
-
-      creator:'me',
-
-      title:draft.title.trim(),
-
-      likes:0,
-
-      comments:[],
-
-      tag:'MY ORIGINAL',
-
-      stage:'로컬 등록 데모'
-
-    });
-
-    save();
-
-    newDraft();
-
-    nav('product/'+id);
-
-    toast('이 기기에 작품을 공개했습니다. 실제 서버 전송 없음.');
-
-  // UNPUBLISH DESIGN
-
-  }else if(d.unpublish){
-
-    let p=get(d.unpublish);
-
-    if(
-
-      p?.creator==='me'
-
-      &&confirm(
-
-        '이 작품의 로컬 판매 등록을 해제할까요? 초안으로 보관합니다.'
-
-      )
-
-    ){
-
-      db.drafts.push({
-
-        cat:p.cat,
-
-        title:p.title,
-
-        story:p.story,
-
-        metal:p.metal,
-
-        bg:p.bg,
-
-        price:p.price,
-
-        remix:p.remix,
-
-        source:null
-
-      });
-
-      db.works=db.works.filter(w=>w.id!==p.id);
-
-      delete db.likes[p.id];
-
-      delete db.saved[p.id];
+      db[k][id]=!db[k][id];
 
       save();
 
-      render();
+      redraw();
+
+      break
 
     }
 
-  // CREATOR MEMBERSHIP PLANS
+    /* VOTE */
 
-  }else if('plans'in d){
+    case 'vote':{
 
-    modal(`
+      let [p,i]=id.split('|');
 
-      <h2>Room to create.</h2>
+      db.votes[p]=Number(i);
 
-      <div class="card">
+      save();
 
-        <h3>FREE</h3>
+      redraw();
 
-        <p>판매 등록 3개 · 비공개 초안</p>
+      break
 
-      </div>
+    }
 
-      <div class="card">
+    /* PRODUCT SHARING */
 
-        <h3>PLUS / PRO</h3>
+    case 'share':
 
-        <p>추가 판매 등록 · 향후 창작자 도구</p>
+      if(get(id))share(get(id));
 
-        <p class="note">
+      break;
 
-          요금 및 추가 등록 수는 검토 중입니다.
-          실제 가입 및 결제 없음.
+    /* CREATOR PROFILE SHARING */
 
-        </p>
-
-      </div>
-
-    `);
-
-  // ORDER PREVIEW
-
-  }else if(d.buy){
-
-    let p=get(d.buy);
-
-    if(p)
+    case 'profileShare':
 
       modal(`
 
-        <h2>Order preview.</h2>
+        <h2>Share your gallery.</h2>
 
-        <div class="art">
+        <input
+          id="link"
+          class="link"
+          readonly
+          value="${esc(urlFor('profile',id))}">
 
-          ${art(p)}
+        ${btn(
+          '프로필 링크 복사',
+          'copy',
+          '',
+          'primary'
+        )}
 
-        </div>
+        <small>
 
-        <h3>${esc(p.title)}</h3>
+          MY STUDIO의 신규 작품은 로컬에서만 표시됩니다.
 
-        <p>${money(p.price)} · 가상 가격</p>
-
-        <p class="note">
-
-          실제 주문, 결제, 제조 및 배송은 수행하지 않습니다.
-
-        </p>
+        </small>
 
       `);
 
-  // CUSTOM ORDER PREVIEW
+      break;
 
-  }else if('customOrder'in d){
+    /* COPY LINK */
 
-    if(validDraft())
+    case 'copy':
+
+      copyText($('link').value);
+
+      break;
+
+    /* COPY SNS CAPTION */
+
+    case 'caption':{
+
+      let p=get(shareId);
+
+      if(p)
+
+        copyText(
+
+          `${p.title} — ${creators[p.creator].name}\n${p.story}\n${urlFor('product',p.id)}\n#FORMVERSE #OriginalDesign`
+
+        );
+
+      break
+
+    }
+
+    /* EXPORT PNG */
+
+    case 'download':
+
+      $('promo').toBlob(blob=>{
+
+        if(!blob)return;
+
+        let u=URL.createObjectURL(blob);
+
+        let a=document.createElement('a');
+
+        a.href=u;
+
+        a.download=
+
+          'formverse-'+
+
+          shareId+'-'+
+
+          ratio.replace(':','x')+'.png';
+
+        document.body.append(a);
+
+        a.click();
+
+        a.remove();
+
+        setTimeout(
+
+          ()=>URL.revokeObjectURL(u),
+
+          1500
+
+        )
+
+      },'image/png');
+
+      break;
+
+    /* CLOSE DIALOG */
+
+    case 'close':
+
+      $('dialog').close();
+
+      break;
+
+    /* NEW CREATION */
+
+    case 'new':
+
+      draft=fresh();
+
+      nav('create');
+
+      break;
+
+    /* GLOBAL DESIGN CHALLENGE */
+
+    case 'challenge':
+
+      draft=fresh();
+
+      draft.title='Beyond the ordinary';
+
+      nav('create');
+
+      break;
+
+    /* PERSONAL CUSTOM DESIGN */
+
+    case 'remix':{
+
+      let p=get(id);
+
+      if(p?.remix){
+
+        draft={
+
+          ...fresh(),
+
+          cat:p.cat,
+
+          title:p.title+' / My version',
+
+          metal:p.metal,
+
+          bg:p.bg,
+
+          price:p.price,
+
+          source:p.id
+
+        };
+
+        nav('create')
+
+      }
+
+      break
+
+    }
+
+    /* SAVE PRIVATE DESIGN */
+
+    case 'draft':
+
+      if(valid()){
+
+        db.drafts.push({...draft});
+
+        save();
+
+        render();
+
+        toast('초안 저장')
+
+      }
+
+      break;
+
+    /* LOAD PRIVATE DESIGN */
+
+    case 'load':
+
+      if(db.drafts[Number(id)]){
+
+        draft={...db.drafts[Number(id)]};
+
+        render()
+
+      }
+
+      break;
+
+    /* PUBLISH DESIGN
+       THREE FREE ACTIVE LISTINGS */
+
+    case 'publish':
+
+      if(draft.source||!valid())break;
+
+      if(db.works.length>=3){
+
+        toast('무료 판매 등록 3개를 모두 사용했습니다.');
+
+        break
+
+      }
+
+      {
+
+        let p={
+
+          ...draft,
+
+          id:
+
+            'local-'+
+
+            Date.now().toString(36)+'-'+
+
+            Math.random().toString(36).slice(2,7),
+
+          creator:'me',
+
+          title:draft.title.trim(),
+
+          likes:0,
+
+          tag:'MY ORIGINAL',
+
+          stage:'로컬 등록 데모'
+
+        };
+
+        db.works.push(p);
+
+        save();
+
+        draft=fresh();
+
+        nav('product/'+p.id);
+
+        toast('로컬 등록 완료 · 실제 공개 아님');
+
+        break
+
+      }
+
+    /* UNPUBLISH DESIGN */
+
+    case 'unpublish':{
+
+      let p=get(id);
+
+      if(
+
+        p?.creator==='me'
+
+        &&confirm(
+
+          '등록을 해제하고 비공개 초안으로 보관할까요?'
+
+        )
+
+      ){
+
+        db.drafts.push({
+
+          ...fresh(),
+
+          cat:p.cat,
+
+          title:p.title,
+
+          story:p.story,
+
+          metal:p.metal,
+
+          bg:p.bg,
+
+          price:p.price,
+
+          remix:p.remix
+
+        });
+
+        db.works=db.works.filter(x=>x.id!==id);
+
+        delete db.likes[id];
+
+        delete db.saved[id];
+
+        save();
+
+        render()
+
+      }
+
+      break
+
+    }
+
+    /* CREATOR MEMBERSHIP */
+
+    case 'plans':
 
       modal(`
 
-        <h2>Custom preview.</h2>
+        <h2>Room to create.</h2>
 
-        <div class="art">
+        <div class="card">
 
-          ${art(draft)}
+          <h3>FREE</h3>
+
+          동시 판매 등록 3개 · 비공개 초안
 
         </div>
 
-        <p>
+        <div class="card">
 
-          ${esc(draft.title)} · ${money(draft.price)}
+          <h3>PLUS / PRO</h3>
 
-        </p>
+          추가 등록 · 가격 미확정 · 실제 결제 없음
 
-        <p class="note">
-
-          개인 커스텀 주문 예시.
-          실제 주문이나 판매 없음.
-
-        </p>
+        </div>
 
       `);
 
-  // PERSONAL INTERESTS
+      break;
 
-  }else if(d.interest){
+    /* ORIGINAL DESIGN PURCHASE */
 
-    db.interests=
+    case 'buy':{
 
-      db.interests.includes(d.interest)
+      let p=get(id);
 
-      ?db.interests.filter(k=>k!==d.interest)
+      if(p&&!p.poll)
 
-      :[...db.interests,d.interest];
+        preview(p);
 
-    save();
+      break
 
-    reRender();
+    }
+
+    /* CUSTOM PRODUCT ORDER */
+
+    case 'customOrder':
+
+      if(valid())
+
+        preview(draft);
+
+      break;
+
+    /* PERSONALIZED RECOMMENDATION */
+
+    case 'interest':
+
+      db.interests=
+
+        db.interests.includes(id)
+
+        ?db.interests.filter(x=>x!==id)
+
+        :[...db.interests,id];
+
+      save();
+
+      redraw();
+
+      break
 
   }
 
 });
 
-// ==========================================
-// LIVE DESIGN PREVIEW
-// ==========================================
+/* =========================================
+   LIVE DESIGN PREVIEW
+   ========================================= */
 
 document.addEventListener('input',e=>{
 
-  let k=e.target.dataset.field;
+  let f=e.target.dataset.field;
 
-  if(!k)return;
+  if(!f)return;
 
-  draft[k]=
+  draft[f]=
 
     e.target.type==='checkbox'
 
@@ -4954,69 +4247,59 @@ document.addEventListener('input',e=>{
 
     $('draftTitle').textContent=
 
-      draft.title||'Untitled creation';
+      draft.title||'Untitled creation'
 
 });
 
-// ==========================================
-// FEED MODE AND IMAGE ASPECT RATIO
-// ==========================================
+/* FEED SORT AND CAMPAIGN RATIO */
 
 document.addEventListener('change',e=>{
 
-  if(e.target.id==='feedMode'){
+  if(e.target.id==='mode'){
 
-    feedMode=e.target.value;
+    mode=e.target.value;
 
-    reRender();
+    redraw()
 
   }
 
   if(e.target.id==='ratio'){
 
-    shareRatio=e.target.value;
+    ratio=e.target.value;
 
-    drawPromo();
+    drawPromo()
 
   }
 
 });
 
-// ==========================================
-// SEARCH AND COMMENT FORMS
-// ==========================================
+/* =========================================
+   SEARCH AND SOCIAL COMMENTS
+   ========================================= */
 
 document.addEventListener('submit',e=>{
 
-  if(e.target.id==='searchForm'){
+  if(e.target.id==='search'){
 
     e.preventDefault();
 
-    query=$('searchInput').value.trim();
+    query=$('q').value.trim();
 
     category='all';
 
-    if(route().page==='discover'){
-
-      render();
-
-      $('feedStart')?.scrollIntoView();
-
-    }else{
-
-      nav('discover');
-
-    }
+    nav('discover')
 
   }
 
-  if(e.target.id==='commentForm'){
+  if(e.target.id==='comment'){
 
     e.preventDefault();
 
-    let id=e.target.dataset.id;
+    let t=new FormData(e.target)
+      .get('text')
+      .trim();
 
-    let t=new FormData(e.target).get('comment').trim();
+    let id=e.target.dataset.id;
 
     if(t){
 
@@ -5024,7 +4307,7 @@ document.addEventListener('submit',e=>{
 
       save();
 
-      reRender();
+      redraw()
 
     }
 
@@ -5032,25 +4315,17 @@ document.addEventListener('submit',e=>{
 
 });
 
-// ==========================================
-// HASH ROUTE CHANGES
-// ==========================================
+/* =========================================
+   PAGE ROUTER AND INITIALIZATION
+   ========================================= */
 
 window.addEventListener('hashchange',()=>{
 
   render();
 
-  scrollTo(0,0);
+  scrollTo(0,0)
 
 });
-
-// ==========================================
-// INITIALIZATION
-// ==========================================
-
-$('searchIcon').innerHTML=ico('search');
-
-$('savedTop').innerHTML=ico('bookmark');
 
 render();
 
